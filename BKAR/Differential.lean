@@ -126,172 +126,172 @@ theorem empty_activeDirection :
   · rw [empty_activeEdges]
     exact Finset.mem_univ e
 
-theorem twoParamInterp_of_inSameComponent (F : Forest V)
+theorem interpWithFill_of_inSameComponent (F : Forest V)
     (u : F.EdgeParam → ℝ) (t : ℝ) {e : Edge V}
     (he : F.inSameComponent e.left e.right) :
-    F.twoParamInterp u t e = F.pathMin u (F.pathInF e.left e.right he) := by
-  rw [twoParamInterp, dif_pos he]
+    F.interpWithFill u t e = F.pathMin u (F.pathInF e.left e.right he) := by
+  rw [interpWithFill, dif_pos he]
 
-theorem twoParamInterp_of_mem_activeEdges (F : Forest V)
+theorem interpWithFill_of_mem_activeEdges (F : Forest V)
     (u : F.EdgeParam → ℝ) (t : ℝ) {e : Edge V}
     (he : e ∈ F.activeEdges) :
-    F.twoParamInterp u t e = t :=
-  F.twoParamInterp_of_not_inSameComponent u t
+    F.interpWithFill u t e = t :=
+  F.interpWithFill_of_not_inSameComponent u t
     (F.not_inSameComponent_of_mem_activeEdges he)
 
-theorem deriv_twoParamInterp_apply_of_not_inSameComponent (F : Forest V)
+theorem deriv_interpWithFill_apply_of_not_inSameComponent (F : Forest V)
     (u : F.EdgeParam → ℝ) {e : Edge V}
     (he : ¬ F.inSameComponent e.left e.right) (t : ℝ) :
-    deriv (fun s : ℝ => F.twoParamInterp u s e) t = 1 := by
+    deriv (fun s : ℝ => F.interpWithFill u s e) t = 1 := by
   have hfun :
-      (fun s : ℝ => F.twoParamInterp u s e) = fun s : ℝ => s := by
+      (fun s : ℝ => F.interpWithFill u s e) = fun s : ℝ => s := by
     funext s
-    exact F.twoParamInterp_of_not_inSameComponent u s he
+    exact F.interpWithFill_of_not_inSameComponent u s he
   rw [hfun]
   change deriv (id : ℝ → ℝ) t = 1
   exact deriv_id (𝕜 := ℝ) (x := t)
 
-theorem deriv_twoParamInterp_apply_of_mem_activeEdges (F : Forest V)
+theorem deriv_interpWithFill_apply_of_mem_activeEdges (F : Forest V)
     (u : F.EdgeParam → ℝ) {e : Edge V}
     (he : e ∈ F.activeEdges) (t : ℝ) :
-    deriv (fun s : ℝ => F.twoParamInterp u s e) t = 1 :=
-  F.deriv_twoParamInterp_apply_of_not_inSameComponent u
+    deriv (fun s : ℝ => F.interpWithFill u s e) t = 1 :=
+  F.deriv_interpWithFill_apply_of_not_inSameComponent u
     (F.not_inSameComponent_of_mem_activeEdges he) t
 
-theorem deriv_twoParamInterp_apply_of_inSameComponent (F : Forest V)
+theorem deriv_interpWithFill_apply_of_inSameComponent (F : Forest V)
     (u : F.EdgeParam → ℝ) {e : Edge V}
     (he : F.inSameComponent e.left e.right) (t : ℝ) :
-    deriv (fun s : ℝ => F.twoParamInterp u s e) t = 0 := by
+    deriv (fun s : ℝ => F.interpWithFill u s e) t = 0 := by
   have hfun :
-      (fun s : ℝ => F.twoParamInterp u s e) =
+      (fun s : ℝ => F.interpWithFill u s e) =
         fun _ : ℝ => F.pathMin u (F.pathInF e.left e.right he) := by
     funext s
-    exact F.twoParamInterp_of_inSameComponent u s he
+    exact F.interpWithFill_of_inSameComponent u s he
   rw [hfun]
   exact deriv_const t _
 
-theorem hasDerivAt_twoParamInterp_apply_of_mem_activeEdges (F : Forest V)
+theorem hasDerivAt_interpWithFill_apply_of_mem_activeEdges (F : Forest V)
     (u : F.EdgeParam → ℝ) {e : Edge V}
     (he : e ∈ F.activeEdges) (t : ℝ) :
-    HasDerivAt (fun s : ℝ => F.twoParamInterp u s e) 1 t := by
+    HasDerivAt (fun s : ℝ => F.interpWithFill u s e) 1 t := by
   have hfun :
-      (fun s : ℝ => F.twoParamInterp u s e) = fun s : ℝ => s := by
+      (fun s : ℝ => F.interpWithFill u s e) = fun s : ℝ => s := by
     funext s
-    exact F.twoParamInterp_of_mem_activeEdges u s he
+    exact F.interpWithFill_of_mem_activeEdges u s he
   rw [hfun]
   exact hasDerivAt_id t
 
-theorem hasDerivAt_twoParamInterp_apply_of_not_mem_activeEdges (F : Forest V)
+theorem hasDerivAt_interpWithFill_apply_of_not_mem_activeEdges (F : Forest V)
     (u : F.EdgeParam → ℝ) {e : Edge V}
     (he : e ∉ F.activeEdges) (t : ℝ) :
-    HasDerivAt (fun s : ℝ => F.twoParamInterp u s e) 0 t := by
+    HasDerivAt (fun s : ℝ => F.interpWithFill u s e) 0 t := by
   have hsame : F.inSameComponent e.left e.right := by
     by_contra hdiff
     exact he ((F.mem_activeEdges_iff).mpr hdiff)
   have hfun :
-      (fun s : ℝ => F.twoParamInterp u s e) =
+      (fun s : ℝ => F.interpWithFill u s e) =
         fun _ : ℝ => F.pathMin u (F.pathInF e.left e.right hsame) := by
     funext s
-    exact F.twoParamInterp_of_inSameComponent u s hsame
+    exact F.interpWithFill_of_inSameComponent u s hsame
   rw [hfun]
   exact hasDerivAt_const t _
 
-theorem hasDerivAt_twoParamInterp (F : Forest V)
+theorem hasDerivAt_interpWithFill (F : Forest V)
     (u : F.EdgeParam → ℝ) (t : ℝ) :
-    HasDerivAt (fun s : ℝ => F.twoParamInterp u s)
+    HasDerivAt (fun s : ℝ => F.interpWithFill u s)
       F.activeDirection t := by
   rw [hasDerivAt_pi]
   intro e
   by_cases he : e ∈ F.activeEdges
   · rw [F.activeDirection_apply_of_mem he]
-    exact F.hasDerivAt_twoParamInterp_apply_of_mem_activeEdges u he t
+    exact F.hasDerivAt_interpWithFill_apply_of_mem_activeEdges u he t
   · rw [F.activeDirection_apply_of_not_mem he]
-    exact F.hasDerivAt_twoParamInterp_apply_of_not_mem_activeEdges u he t
+    exact F.hasDerivAt_interpWithFill_apply_of_not_mem_activeEdges u he t
 
-/-- Right-hand side of the Step 2 differential identity. -/
-noncomputable def differentialRhs (F : Forest V)
+/-- Right-hand side of the differential identity. -/
+noncomputable def activeEdgePartialSum (F : Forest V)
     (u : F.EdgeParam → ℝ) (ρ : (Edge V → ℝ) → ℝ) (t : ℝ) : ℝ :=
-  Finset.sum F.activeEdges fun e => partialDeriv e ρ (F.twoParamInterp u t)
+  Finset.sum F.activeEdges fun e => partialDeriv e ρ (F.interpWithFill u t)
 
-theorem differentialRhs_def (F : Forest V)
+theorem activeEdgePartialSum_def (F : Forest V)
     (u : F.EdgeParam → ℝ) (ρ : (Edge V → ℝ) → ℝ) (t : ℝ) :
-    F.differentialRhs u ρ t =
+    F.activeEdgePartialSum u ρ t =
       Finset.sum F.activeEdges
-        (fun e => partialDeriv e ρ (F.twoParamInterp u t)) :=
+        (fun e => partialDeriv e ρ (F.interpWithFill u t)) :=
   rfl
 
-theorem empty_differentialRhs
+theorem empty_activeEdgePartialSum
     (u : (Forest.empty V).EdgeParam → ℝ)
     (ρ : (Edge V → ℝ) → ℝ) (t : ℝ) :
-    (Forest.empty V).differentialRhs u ρ t =
+    (Forest.empty V).activeEdgePartialSum u ρ t =
       Finset.sum (Finset.univ : Finset (Edge V))
         (fun e => partialDeriv e ρ (constantConfig t)) := by
-  rw [differentialRhs, empty_activeEdges, Forest.empty_twoParamInterp u t]
+  rw [activeEdgePartialSum, empty_activeEdges, Forest.empty_interpWithFill u t]
 
-/-- The proposition targeted by the Step 2 chain-rule argument. -/
-def DifferentialIdentityAt (F : Forest V)
+/-- The proposition targeted by the chain-rule argument. -/
+def ActiveEdgeDerivIdentityAt (F : Forest V)
     (u : F.EdgeParam → ℝ) (ρ : (Edge V → ℝ) → ℝ) (t : ℝ) : Prop :=
-  deriv (fun s : ℝ => ρ (F.twoParamInterp u s)) t =
-    F.differentialRhs u ρ t
+  deriv (fun s : ℝ => ρ (F.interpWithFill u s)) t =
+    F.activeEdgePartialSum u ρ t
 
-theorem differentialRhs_empty_activeEdges (F : Forest V)
+theorem activeEdgePartialSum_empty_activeEdges (F : Forest V)
     (hF : F.activeEdges = ∅)
     (u : F.EdgeParam → ℝ) (ρ : (Edge V → ℝ) → ℝ) (t : ℝ) :
-    F.differentialRhs u ρ t = 0 := by
-  rw [differentialRhs, hF]
+    F.activeEdgePartialSum u ρ t = 0 := by
+  rw [activeEdgePartialSum, hF]
   exact Finset.sum_empty
 
-theorem apply_activeDirection_eq_differentialRhs (F : Forest V)
+theorem apply_activeDirection_eq_activeEdgePartialSum (F : Forest V)
     (u : F.EdgeParam → ℝ) {ρ : (Edge V → ℝ) → ℝ} {t : ℝ}
     {ρ' : (Edge V → ℝ) →L[ℝ] ℝ}
-    (hρ : HasFDerivAt ρ ρ' (F.twoParamInterp u t)) :
-    ρ' F.activeDirection = F.differentialRhs u ρ t := by
-  rw [differentialRhs]
+    (hρ : HasFDerivAt ρ ρ' (F.interpWithFill u t)) :
+    ρ' F.activeDirection = F.activeEdgePartialSum u ρ t := by
+  rw [activeEdgePartialSum]
   calc
     ρ' F.activeDirection =
         Finset.sum F.activeEdges (fun e => ρ' (edgeBasis e)) := by
           rw [activeDirection, map_sum]
     _ = Finset.sum F.activeEdges
-        (fun e => partialDeriv e ρ (F.twoParamInterp u t)) := by
+        (fun e => partialDeriv e ρ (F.interpWithFill u t)) := by
           apply Finset.sum_congr rfl
           intro e _
           rw [partialDeriv_of_hasFDerivAt e hρ]
 
-theorem hasDerivAt_rho_twoParamInterp_of_hasFDerivAt (F : Forest V)
+theorem hasDerivAt_rho_interpWithFill_of_hasFDerivAt (F : Forest V)
     (u : F.EdgeParam → ℝ) {ρ : (Edge V → ℝ) → ℝ} {t : ℝ}
     {ρ' : (Edge V → ℝ) →L[ℝ] ℝ}
-    (hρ : HasFDerivAt ρ ρ' (F.twoParamInterp u t)) :
-    HasDerivAt (fun s : ℝ => ρ (F.twoParamInterp u s))
-      (F.differentialRhs u ρ t) t := by
-  change HasDerivAt (ρ ∘ fun s : ℝ => F.twoParamInterp u s)
-    (F.differentialRhs u ρ t) t
-  rw [← F.apply_activeDirection_eq_differentialRhs u hρ]
-  exact hρ.comp_hasDerivAt t (F.hasDerivAt_twoParamInterp u t)
+    (hρ : HasFDerivAt ρ ρ' (F.interpWithFill u t)) :
+    HasDerivAt (fun s : ℝ => ρ (F.interpWithFill u s))
+      (F.activeEdgePartialSum u ρ t) t := by
+  change HasDerivAt (ρ ∘ fun s : ℝ => F.interpWithFill u s)
+    (F.activeEdgePartialSum u ρ t) t
+  rw [← F.apply_activeDirection_eq_activeEdgePartialSum u hρ]
+  exact hρ.comp_hasDerivAt t (F.hasDerivAt_interpWithFill u t)
 
-theorem hasDerivAt_rho_twoParamInterp_of_differentiableAt (F : Forest V)
+theorem hasDerivAt_rho_interpWithFill_of_differentiableAt (F : Forest V)
     (u : F.EdgeParam → ℝ) {ρ : (Edge V → ℝ) → ℝ} {t : ℝ}
-    (hρ : DifferentiableAt ℝ ρ (F.twoParamInterp u t)) :
-    HasDerivAt (fun s : ℝ => ρ (F.twoParamInterp u s))
-      (F.differentialRhs u ρ t) t :=
-  F.hasDerivAt_rho_twoParamInterp_of_hasFDerivAt u hρ.hasFDerivAt
+    (hρ : DifferentiableAt ℝ ρ (F.interpWithFill u t)) :
+    HasDerivAt (fun s : ℝ => ρ (F.interpWithFill u s))
+      (F.activeEdgePartialSum u ρ t) t :=
+  F.hasDerivAt_rho_interpWithFill_of_hasFDerivAt u hρ.hasFDerivAt
 
 theorem differentialIdentityAt_of_hasFDerivAt (F : Forest V)
     (u : F.EdgeParam → ℝ) {ρ : (Edge V → ℝ) → ℝ} {t : ℝ}
     {ρ' : (Edge V → ℝ) →L[ℝ] ℝ}
-    (hρ : HasFDerivAt ρ ρ' (F.twoParamInterp u t)) :
-    F.DifferentialIdentityAt u ρ t := by
-  rw [DifferentialIdentityAt, differentialRhs]
+    (hρ : HasFDerivAt ρ ρ' (F.interpWithFill u t)) :
+    F.ActiveEdgeDerivIdentityAt u ρ t := by
+  rw [ActiveEdgeDerivIdentityAt, activeEdgePartialSum]
   calc
-    deriv (fun s : ℝ => ρ (F.twoParamInterp u s)) t =
+    deriv (fun s : ℝ => ρ (F.interpWithFill u s)) t =
         ρ' F.activeDirection := by
-          exact (hρ.comp_hasDerivAt t (F.hasDerivAt_twoParamInterp u t)).deriv
-    _ = F.differentialRhs u ρ t :=
-          F.apply_activeDirection_eq_differentialRhs u hρ
+          exact (hρ.comp_hasDerivAt t (F.hasDerivAt_interpWithFill u t)).deriv
+    _ = F.activeEdgePartialSum u ρ t :=
+          F.apply_activeDirection_eq_activeEdgePartialSum u hρ
 
 theorem differentialIdentityAt_of_differentiableAt (F : Forest V)
     (u : F.EdgeParam → ℝ) {ρ : (Edge V → ℝ) → ℝ} {t : ℝ}
-    (hρ : DifferentiableAt ℝ ρ (F.twoParamInterp u t)) :
-    F.DifferentialIdentityAt u ρ t :=
+    (hρ : DifferentiableAt ℝ ρ (F.interpWithFill u t)) :
+    F.ActiveEdgeDerivIdentityAt u ρ t :=
   F.differentialIdentityAt_of_hasFDerivAt u hρ.hasFDerivAt
 
 theorem differentialIdentityAt_empty
@@ -302,18 +302,18 @@ theorem differentialIdentityAt_empty
       Finset.sum (Finset.univ : Finset (Edge V))
         (fun e => partialDeriv e ρ (constantConfig t)) := by
   have hρ' :
-      DifferentiableAt ℝ ρ ((Forest.empty V).twoParamInterp u t) := by
-    rw [Forest.empty_twoParamInterp u t]
+      DifferentiableAt ℝ ρ ((Forest.empty V).interpWithFill u t) := by
+    rw [Forest.empty_interpWithFill u t]
     exact hρ
   have hidentity :=
     (Forest.empty V).differentialIdentityAt_of_differentiableAt u hρ'
-  rw [DifferentialIdentityAt] at hidentity
+  rw [ActiveEdgeDerivIdentityAt] at hidentity
   have hcurve :
-      (fun s : ℝ => ρ ((Forest.empty V).twoParamInterp u s)) =
+      (fun s : ℝ => ρ ((Forest.empty V).interpWithFill u s)) =
         fun s : ℝ => ρ (constantConfig s) := by
     funext s
-    rw [Forest.empty_twoParamInterp u s]
-  rw [hcurve, empty_differentialRhs u ρ t] at hidentity
+    rw [Forest.empty_interpWithFill u s]
+  rw [hcurve, empty_activeEdgePartialSum u ρ t] at hidentity
   exact hidentity
 
 theorem differentialIdentityAt_emptyParam

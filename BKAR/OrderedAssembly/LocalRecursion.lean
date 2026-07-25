@@ -40,7 +40,7 @@ noncomputable def localFirstTailRemainder
         (partialDeriv e.val (mixedPartialList es ρ))) -
     ∫ t in 0..top,
       mixedPartialList (e.val :: es) ρ
-        ((data.extension e).forest.twoParamInterp
+        ((data.extension e).forest.interpWithFill
           ((data.extension e).extension.extendParam u t) t)
 
 theorem localFirstTailRemainder_def
@@ -55,7 +55,7 @@ theorem localFirstTailRemainder_def
             (partialDeriv e.val (mixedPartialList es ρ))) -
         ∫ t in 0..top,
           mixedPartialList (e.val :: es) ρ
-            ((data.extension e).forest.twoParamInterp
+            ((data.extension e).forest.interpWithFill
               ((data.extension e).extension.extendParam u t) t) :=
   rfl
 
@@ -71,7 +71,7 @@ theorem branchIntegralAux_eq_sum_activeExtension_integrals_add_sum_localFirstTai
       Finset.sum F.activeEdges.attach
         (fun e => ∫ t in 0..top,
           mixedPartialList (e.val :: es) ρ
-            ((data.extension e).forest.twoParamInterp
+            ((data.extension e).forest.interpWithFill
               ((data.extension e).extension.extendParam u t) t)) +
         Finset.sum F.activeEdges.attach
           (fun e => data.localFirstTailRemainder e top u es ρ) := by
@@ -88,25 +88,25 @@ Local selected-terminal recursion.  Starting from any forest and accumulated
 derivative list, one FTC layer contributes the selected terminal branch sum
 and leaves exactly the local first-tail errors.
 -/
-theorem mixedPartialList_twoParamInterp_eq_standardInterp_add_branchIntegralAux_sub_sum_localFirstTailRemainder
+theorem mixedPartialList_interpWithFill_eq_standardInterp_add_branchIntegralAux_sub_sum_localFirstTailRemainder
     (data : ActiveTerminalBranchData F)
     (es : List (Edge V)) (u : F.EdgeParam → ℝ)
     (ρ : (Edge V → ℝ) → ℝ) (b : ℝ)
     (hbound : ∀ t ∈ Set.uIcc 0 b, ∀ e : F.EdgeParam, t ≤ u e)
     (hρ : ∀ t ∈ Set.uIcc 0 b,
-      DifferentiableAt ℝ (mixedPartialList es ρ) (F.twoParamInterp u t))
+      DifferentiableAt ℝ (mixedPartialList es ρ) (F.interpWithFill u t))
     (hint : ∀ e ∈ F.activeEdges,
       IntervalIntegrable
         (fun t : ℝ => mixedPartialList (e :: es) ρ
-          (F.twoParamInterp u t))
+          (F.interpWithFill u t))
         MeasureTheory.volume 0 b) :
-    mixedPartialList es ρ (F.twoParamInterp u b) =
+    mixedPartialList es ρ (F.interpWithFill u b) =
       mixedPartialList es ρ (F.standardInterp u) +
         data.branchIntegralAux b u (mixedPartialList es ρ) -
           Finset.sum F.activeEdges.attach
             (fun e => data.localFirstTailRemainder e b u es ρ) := by
   have hstep :=
-    F.mixedPartialList_twoParamInterp_eq_standardInterp_add_sum_activeExtensions
+    F.mixedPartialList_interpWithFill_eq_standardInterp_add_sum_activeExtensions
       es u ρ b hbound hρ hint data.extension
   have hbranch :=
     data.branchIntegralAux_eq_sum_activeExtension_integrals_add_sum_localFirstTailRemainder
@@ -118,7 +118,7 @@ Prefixed sector form of the local selected-terminal recursion.  This is the
 shape needed by the finishing induction: selected terminal branches are already
 expressed using the accumulated edge order `pref`.
 -/
-theorem mixedPartialList_twoParamInterp_eq_standardInterp_add_sum_prefixed_orderedSimplexIntegralAux_sub_sum_localFirstTailRemainder
+theorem mixedPartialList_interpWithFill_eq_standardInterp_add_sum_prefixed_orderedSimplexIntegralAux_sub_sum_localFirstTailRemainder
     (data : ActiveTerminalBranchData F)
     (pref : List (Edge V)) (prefixTs : List ℝ)
     (hpref : pref.toFinset = F.edges)
@@ -128,14 +128,14 @@ theorem mixedPartialList_twoParamInterp_eq_standardInterp_add_sum_prefixed_order
       t ≤ F.paramsOfOrder pref prefixTs e)
     (hρ : ∀ t ∈ Set.uIcc 0 b,
       DifferentiableAt ℝ (mixedPartialList pref.reverse ρ)
-        (F.twoParamInterp (F.paramsOfOrder pref prefixTs) t))
+        (F.interpWithFill (F.paramsOfOrder pref prefixTs) t))
     (hint : ∀ e ∈ F.activeEdges,
       IntervalIntegrable
         (fun t : ℝ => mixedPartialList (e :: pref.reverse) ρ
-          (F.twoParamInterp (F.paramsOfOrder pref prefixTs) t))
+          (F.interpWithFill (F.paramsOfOrder pref prefixTs) t))
         MeasureTheory.volume 0 b) :
     mixedPartialList pref.reverse ρ
-        (F.twoParamInterp (F.paramsOfOrder pref prefixTs) b) =
+        (F.interpWithFill (F.paramsOfOrder pref prefixTs) b) =
       mixedPartialList pref.reverse ρ
         (F.standardInterp (F.paramsOfOrder pref prefixTs)) +
         Finset.sum F.activeEdges.attach
@@ -148,7 +148,7 @@ theorem mixedPartialList_twoParamInterp_eq_standardInterp_add_sum_prefixed_order
           Finset.sum F.activeEdges.attach
             (fun e => data.localFirstTailRemainder e b
               (F.paramsOfOrder pref prefixTs) pref.reverse ρ) := by
-  rw [data.mixedPartialList_twoParamInterp_eq_standardInterp_add_branchIntegralAux_sub_sum_localFirstTailRemainder
+  rw [data.mixedPartialList_interpWithFill_eq_standardInterp_add_branchIntegralAux_sub_sum_localFirstTailRemainder
     pref.reverse (F.paramsOfOrder pref prefixTs) ρ b hbound hρ hint]
   rw [data.branchIntegralAux_mixedPartialList_eq_sum_prefixed_orderedSimplexIntegralAux
     pref prefixTs hpref hprefixTs b ρ]
@@ -171,7 +171,7 @@ theorem localFirstTailRemainder_eq_zero_of_tail_order_eq_nil
             (partialDeriv e.val (mixedPartialList es ρ))) =
         ∫ t in 0..top,
           mixedPartialList (e.val :: es) ρ
-            ((data.extension e).forest.twoParamInterp
+            ((data.extension e).forest.interpWithFill
               ((data.extension e).extension.extendParam u t) t) := by
     apply intervalIntegral.integral_congr
     intro t _
@@ -179,14 +179,14 @@ theorem localFirstTailRemainder_eq_zero_of_tail_order_eq_nil
         ((data.extension e).extension.extendParam u t)
         (partialDeriv e.val (mixedPartialList es ρ)) =
       mixedPartialList (e.val :: es) ρ
-        ((data.extension e).forest.twoParamInterp
+        ((data.extension e).forest.interpWithFill
           ((data.extension e).extension.extendParam u t) t)
     rw [(data.tail e).branchIntegralAux_eq_standardInterp_of_order_eq_nil
       htail t
       ((data.extension e).extension.extendParam u t)
       (partialDeriv e.val (mixedPartialList es ρ))]
     rw [mixedPartialList_cons]
-    rw [← (data.extension e).forest.twoParamInterp_eq_standardInterp_of_activeEdges_eq_empty
+    rw [← (data.extension e).forest.interpWithFill_eq_standardInterp_of_activeEdges_eq_empty
       ((data.extension e).extension.extendParam u t) t
       (data.extension_activeEdges_eq_empty_of_tail_order_eq_nil e htail)]
   rw [htailIntegral, sub_self]
@@ -204,7 +204,7 @@ theorem branchIntegralAux_eq_sum_activeExtension_integrals_of_forall_tail_order_
       Finset.sum F.activeEdges.attach
         (fun e => ∫ t in 0..top,
           mixedPartialList (e.val :: es) ρ
-            ((data.extension e).forest.twoParamInterp
+            ((data.extension e).forest.interpWithFill
               ((data.extension e).extension.extendParam u t) t)) := by
   rw [data.branchIntegralAux_eq_sum_activeExtension_integrals_add_sum_localFirstTailRemainder
     top u es ρ]

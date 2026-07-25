@@ -282,29 +282,29 @@ namespace Forest
 
 variable (F : Forest V)
 
-theorem twoParamInterp_contDiff (u : F.EdgeParam → ℝ) :
-    ContDiff ℝ (⊤ : WithTop ℕ∞) (F.twoParamInterp u) := by
+theorem interpWithFill_contDiff (u : F.EdgeParam → ℝ) :
+    ContDiff ℝ (⊤ : WithTop ℕ∞) (F.interpWithFill u) := by
   rw [contDiff_pi]
   intro e
   by_cases h : F.inSameComponent e.left e.right
   · have hfun :
-        (fun t : ℝ => F.twoParamInterp u t e) =
+        (fun t : ℝ => F.interpWithFill u t e) =
           fun _ : ℝ => F.pathMin u (F.pathInF e.left e.right h) := by
       funext t
-      rw [twoParamInterp, dif_pos h]
+      rw [interpWithFill, dif_pos h]
     rw [hfun]
     exact contDiff_const
   · have hfun :
-        (fun t : ℝ => F.twoParamInterp u t e) = id := by
+        (fun t : ℝ => F.interpWithFill u t e) = id := by
       funext t
-      rw [twoParamInterp, dif_neg h]
+      rw [interpWithFill, dif_neg h]
       rfl
     rw [hfun]
     exact contDiff_id
 
-theorem twoParamInterp_continuous (u : F.EdgeParam → ℝ) :
-    Continuous (F.twoParamInterp u) :=
-  (F.twoParamInterp_contDiff u).continuous
+theorem interpWithFill_continuous (u : F.EdgeParam → ℝ) :
+    Continuous (F.interpWithFill u) :=
+  (F.interpWithFill_contDiff u).continuous
 
 theorem paramValue_continuous_comp
     {X : Type*} [TopologicalSpace X] {uPath : X → F.EdgeParam → ℝ}
@@ -400,25 +400,25 @@ theorem BKARContDiff.intervalIntegrable_comp_updateCoord
       MeasureTheory.volume a b :=
   (hρ.continuous_comp_updateCoord x e).intervalIntegrable a b
 
-theorem BKARContDiff.mixedPartialList_twoParamInterp_continuous
+theorem BKARContDiff.mixedPartialList_interpWithFill_continuous
     {ρ : (Edge V → ℝ) → ℝ}
     (hρ : BKARContDiff ρ) (es : List (Edge V))
     (F : Forest V) (u : F.EdgeParam → ℝ) :
     Continuous
       (fun t : ℝ => BKAR.mixedPartialList es ρ
-        (F.twoParamInterp u t)) :=
-  hρ.mixedPartialList_continuous_comp es (F.twoParamInterp_continuous u)
+        (F.interpWithFill u t)) :=
+  hρ.mixedPartialList_continuous_comp es (F.interpWithFill_continuous u)
 
-theorem BKARContDiff.mixedPartialList_twoParamInterp_intervalIntegrable
+theorem BKARContDiff.mixedPartialList_interpWithFill_intervalIntegrable
     {ρ : (Edge V → ℝ) → ℝ}
     (hρ : BKARContDiff ρ) (es : List (Edge V))
     (F : Forest V) (u : F.EdgeParam → ℝ) (a b : ℝ) :
     IntervalIntegrable
       (fun t : ℝ => BKAR.mixedPartialList es ρ
-        (F.twoParamInterp u t))
+        (F.interpWithFill u t))
       MeasureTheory.volume a b :=
   hρ.mixedPartialList_intervalIntegrable_comp es
-    (F.twoParamInterp_continuous u) a b
+    (F.interpWithFill_continuous u) a b
 
 theorem BKARContDiff.mixedPartialList_standardInterp_intervalIntegrable
     {ρ : (Edge V → ℝ) → ℝ}

@@ -40,7 +40,7 @@ import BKAR.OrderedAssembly.LocalRecursion
 import BKAR.OrderedBranch
 import BKAR.OrderedExpansion
 import BKAR.OrderedForest
-import BKAR.OrderedMain
+import BKAR.OrderedTerminalGrowth
 import BKAR.OrderedParams
 import BKAR.OrderedRecursion
 import BKAR.OrderedRemainder

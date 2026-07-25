@@ -64,101 +64,101 @@ theorem activeEdges_card_lt (h : EdgeExtension F F' e₀) :
 Pointwise re-interpretation of an active-edge integrand on a one-edge
 extension, under the ordered-simplex bound on the old parameters.
 -/
-theorem partialDeriv_twoParamInterp_eq_extension (h : EdgeExtension F F' e₀)
+theorem partialDeriv_interpWithFill_eq_extension (h : EdgeExtension F F' e₀)
     (u : F.EdgeParam → ℝ) (ρ : (Edge V → ℝ) → ℝ) {s : ℝ}
     (hu : ∀ e : F.EdgeParam, s ≤ u e) :
-    partialDeriv e₀ ρ (F.twoParamInterp u s) =
+    partialDeriv e₀ ρ (F.interpWithFill u s) =
       partialDeriv e₀ ρ
-        (F'.twoParamInterp (h.extendParam u s) s) := by
-  rw [h.twoParamInterp_extend_eq u hu]
+        (F'.interpWithFill (h.extendParam u s) s) := by
+  rw [h.interpWithFill_extend_eq u hu]
 
 /--
 Interval integrability transfers across the one-edge extension
 re-interpretation.
 -/
-theorem intervalIntegrable_partialDeriv_twoParamInterp_extension
+theorem intervalIntegrable_partialDeriv_interpWithFill_extension
     (h : EdgeExtension F F' e₀)
     (u : F.EdgeParam → ℝ) (ρ : (Edge V → ℝ) → ℝ) (a b : ℝ)
     (hbound : ∀ t ∈ Set.uIcc a b, ∀ e : F.EdgeParam, t ≤ u e)
     (hint : IntervalIntegrable
-      (fun t : ℝ => partialDeriv e₀ ρ (F.twoParamInterp u t))
+      (fun t : ℝ => partialDeriv e₀ ρ (F.interpWithFill u t))
       MeasureTheory.volume a b) :
     IntervalIntegrable
       (fun t : ℝ => partialDeriv e₀ ρ
-        (F'.twoParamInterp (h.extendParam u t) t))
+        (F'.interpWithFill (h.extendParam u t) t))
       MeasureTheory.volume a b := by
   refine hint.congr ?_
   intro t ht
-  exact h.partialDeriv_twoParamInterp_eq_extension u ρ
+  exact h.partialDeriv_interpWithFill_eq_extension u ρ
     (hbound t (Set.uIoc_subset_uIcc ht))
 
 /--
 The one-edge summand in the differential identity may be integrated after
 reinterpreting its configuration on the extended forest.
 -/
-theorem integral_partialDeriv_twoParamInterp_eq_extension
+theorem integral_partialDeriv_interpWithFill_eq_extension
     (h : EdgeExtension F F' e₀)
     (u : F.EdgeParam → ℝ) (ρ : (Edge V → ℝ) → ℝ) (a b : ℝ)
     (hbound : ∀ t ∈ Set.uIcc a b, ∀ e : F.EdgeParam, t ≤ u e) :
-    (∫ t in a..b, partialDeriv e₀ ρ (F.twoParamInterp u t)) =
+    (∫ t in a..b, partialDeriv e₀ ρ (F.interpWithFill u t)) =
       ∫ t in a..b, partialDeriv e₀ ρ
-        (F'.twoParamInterp (h.extendParam u t) t) := by
+        (F'.interpWithFill (h.extendParam u t) t) := by
   apply intervalIntegral.integral_congr
   intro t ht
-  exact h.partialDeriv_twoParamInterp_eq_extension u ρ (hbound t ht)
+  exact h.partialDeriv_interpWithFill_eq_extension u ρ (hbound t ht)
 
 /--
 Ordered-derivative form of the one-edge extension re-interpretation. The new
 edge is consed onto the explicit derivative list.
 -/
-theorem mixedPartialList_cons_twoParamInterp_eq_extension
+theorem mixedPartialList_cons_interpWithFill_eq_extension
     (h : EdgeExtension F F' e₀)
     (es : List (Edge V)) (u : F.EdgeParam → ℝ)
     (ρ : (Edge V → ℝ) → ℝ) {s : ℝ}
     (hu : ∀ e : F.EdgeParam, s ≤ u e) :
-    partialDeriv e₀ (mixedPartialList es ρ) (F.twoParamInterp u s) =
+    partialDeriv e₀ (mixedPartialList es ρ) (F.interpWithFill u s) =
       mixedPartialList (e₀ :: es) ρ
-        (F'.twoParamInterp (h.extendParam u s) s) := by
+        (F'.interpWithFill (h.extendParam u s) s) := by
   rw [mixedPartialList_cons_apply]
-  exact h.partialDeriv_twoParamInterp_eq_extension u
+  exact h.partialDeriv_interpWithFill_eq_extension u
     (mixedPartialList es ρ) hu
 
 /--
 Interval integrability transfers for the ordered-derivative form of the
 one-edge extension re-interpretation.
 -/
-theorem intervalIntegrable_mixedPartialList_cons_twoParamInterp_extension
+theorem intervalIntegrable_mixedPartialList_cons_interpWithFill_extension
     (h : EdgeExtension F F' e₀)
     (es : List (Edge V)) (u : F.EdgeParam → ℝ)
     (ρ : (Edge V → ℝ) → ℝ) (a b : ℝ)
     (hbound : ∀ t ∈ Set.uIcc a b, ∀ e : F.EdgeParam, t ≤ u e)
     (hint : IntervalIntegrable
       (fun t : ℝ =>
-        partialDeriv e₀ (mixedPartialList es ρ) (F.twoParamInterp u t))
+        partialDeriv e₀ (mixedPartialList es ρ) (F.interpWithFill u t))
       MeasureTheory.volume a b) :
     IntervalIntegrable
       (fun t : ℝ => mixedPartialList (e₀ :: es) ρ
-        (F'.twoParamInterp (h.extendParam u t) t))
+        (F'.interpWithFill (h.extendParam u t) t))
       MeasureTheory.volume a b := by
   simpa only [mixedPartialList_cons_apply] using
-    h.intervalIntegrable_partialDeriv_twoParamInterp_extension u
+    h.intervalIntegrable_partialDeriv_interpWithFill_extension u
       (mixedPartialList es ρ) a b hbound hint
 
 /--
 Integral congruence for the ordered-derivative form of the one-edge extension
 re-interpretation.
 -/
-theorem integral_partialDeriv_mixedPartialList_twoParamInterp_eq_extension
+theorem integral_partialDeriv_mixedPartialList_interpWithFill_eq_extension
     (h : EdgeExtension F F' e₀)
     (es : List (Edge V)) (u : F.EdgeParam → ℝ)
     (ρ : (Edge V → ℝ) → ℝ) (a b : ℝ)
     (hbound : ∀ t ∈ Set.uIcc a b, ∀ e : F.EdgeParam, t ≤ u e) :
     (∫ t in a..b,
-        partialDeriv e₀ (mixedPartialList es ρ) (F.twoParamInterp u t)) =
+        partialDeriv e₀ (mixedPartialList es ρ) (F.interpWithFill u t)) =
       ∫ t in a..b, mixedPartialList (e₀ :: es) ρ
-        (F'.twoParamInterp (h.extendParam u t) t) := by
+        (F'.interpWithFill (h.extendParam u t) t) := by
   simpa only [mixedPartialList_cons_apply] using
-    h.integral_partialDeriv_twoParamInterp_eq_extension u
+    h.integral_partialDeriv_interpWithFill_eq_extension u
       (mixedPartialList es ρ) a b hbound
 
 end EdgeExtension
@@ -289,15 +289,15 @@ theorem nonempty_activeExtension_of_mem_activeEdges
     (F.exists_forest_edges_eq_insert_of_mem_activeEdges he₀)
 
 /--
-If no edge connects two different components, the two-parameter interpolation
+If no edge connects two different components, the fill-parameter interpolation
 has already reached the standard BKAR interpolation.
 -/
-theorem twoParamInterp_eq_standardInterp_of_activeEdges_eq_empty (F : Forest V)
+theorem interpWithFill_eq_standardInterp_of_activeEdges_eq_empty (F : Forest V)
     (u : F.EdgeParam → ℝ) (t : ℝ) (hF : F.activeEdges = ∅) :
-    F.twoParamInterp u t = F.standardInterp u := by
+    F.interpWithFill u t = F.standardInterp u := by
   funext e
   by_cases he : F.inSameComponent e.left e.right
-  · rw [twoParamInterp, standardInterp, dif_pos he, dif_pos he]
+  · rw [interpWithFill, standardInterp, dif_pos he, dif_pos he]
   · have hactive : e ∈ F.activeEdges :=
       F.mem_activeEdges_of_not_inSameComponent he
     have hempty : e ∈ (∅ : Finset (Edge V)) := by
@@ -309,130 +309,130 @@ theorem twoParamInterp_eq_standardInterp_of_activeEdges_eq_empty (F : Forest V)
 Terminal ordered-derivative form: with no active edges left, the interpolation
 parameter can be replaced by the standard configuration.
 -/
-theorem mixedPartialList_twoParamInterp_eq_standardInterp_of_activeEdges_eq_empty
+theorem mixedPartialList_interpWithFill_eq_standardInterp_of_activeEdges_eq_empty
     (F : Forest V) (es : List (Edge V)) (u : F.EdgeParam → ℝ)
     (ρ : (Edge V → ℝ) → ℝ) (t : ℝ) (hF : F.activeEdges = ∅) :
-    mixedPartialList es ρ (F.twoParamInterp u t) =
+    mixedPartialList es ρ (F.interpWithFill u t) =
       mixedPartialList es ρ (F.standardInterp u) := by
-  rw [F.twoParamInterp_eq_standardInterp_of_activeEdges_eq_empty u t hF]
+  rw [F.interpWithFill_eq_standardInterp_of_activeEdges_eq_empty u t hF]
 
 /--
 The differential right-hand side is interval integrable once each active-edge
 partial derivative is interval integrable.
 -/
-theorem intervalIntegrable_differentialRhs (F : Forest V)
+theorem intervalIntegrable_activeEdgePartialSum (F : Forest V)
     (u : F.EdgeParam → ℝ) (ρ : (Edge V → ℝ) → ℝ) (a b : ℝ)
     (hint : ∀ e ∈ F.activeEdges,
       IntervalIntegrable
-        (fun t : ℝ => partialDeriv e ρ (F.twoParamInterp u t))
+        (fun t : ℝ => partialDeriv e ρ (F.interpWithFill u t))
         MeasureTheory.volume a b) :
-    IntervalIntegrable (fun t : ℝ => F.differentialRhs u ρ t)
+    IntervalIntegrable (fun t : ℝ => F.activeEdgePartialSum u ρ t)
       MeasureTheory.volume a b := by
   refine (IntervalIntegrable.sum F.activeEdges
-      (f := fun e t => partialDeriv e ρ (F.twoParamInterp u t))
+      (f := fun e t => partialDeriv e ρ (F.interpWithFill u t))
       hint).congr ?_
   intro t _
   change (∑ e ∈ F.activeEdges,
-      (fun t : ℝ => partialDeriv e ρ (F.twoParamInterp u t))) t =
-    F.differentialRhs u ρ t
-  rw [F.differentialRhs_def u ρ t, Finset.sum_apply]
+      (fun t : ℝ => partialDeriv e ρ (F.interpWithFill u t))) t =
+    F.activeEdgePartialSum u ρ t
+  rw [F.activeEdgePartialSum_def u ρ t, Finset.sum_apply]
 
 /--
-Split the integral of the Step 2 differential right-hand side into the finite
+Split the integral of the differential right-hand side into the finite
 sum of one-edge integrals over the active edges of the forest.
 -/
-theorem integral_differentialRhs_eq_sum_integrals (F : Forest V)
+theorem integral_activeEdgePartialSum_eq_sum_integrals (F : Forest V)
     (u : F.EdgeParam → ℝ) (ρ : (Edge V → ℝ) → ℝ) (a b : ℝ)
     (hint : ∀ e ∈ F.activeEdges,
       IntervalIntegrable
-        (fun t : ℝ => partialDeriv e ρ (F.twoParamInterp u t))
+        (fun t : ℝ => partialDeriv e ρ (F.interpWithFill u t))
         MeasureTheory.volume a b) :
-    (∫ t in a..b, F.differentialRhs u ρ t) =
+    (∫ t in a..b, F.activeEdgePartialSum u ρ t) =
       Finset.sum F.activeEdges
         (fun e => ∫ t in a..b,
-          partialDeriv e ρ (F.twoParamInterp u t)) := by
-  simpa only [differentialRhs] using
+          partialDeriv e ρ (F.interpWithFill u t)) := by
+  simpa only [activeEdgePartialSum] using
     (intervalIntegral.integral_finset_sum
       (a := a) (b := b) (μ := MeasureTheory.volume)
       (s := F.activeEdges)
-      (f := fun e t => partialDeriv e ρ (F.twoParamInterp u t))
+      (f := fun e t => partialDeriv e ρ (F.interpWithFill u t))
       hint)
 
 /--
 Integrated form of the differential identity over one interpolation parameter.
 This is the analytic one-step expansion behind the ordered forest recursion.
 -/
-theorem integral_differentialRhs_eq_sub (F : Forest V)
+theorem integral_activeEdgePartialSum_eq_sub (F : Forest V)
     (u : F.EdgeParam → ℝ) (ρ : (Edge V → ℝ) → ℝ) (a b : ℝ)
     (hρ : ∀ t ∈ Set.uIcc a b,
-      DifferentiableAt ℝ ρ (F.twoParamInterp u t))
-    (hint : IntervalIntegrable (fun t : ℝ => F.differentialRhs u ρ t)
+      DifferentiableAt ℝ ρ (F.interpWithFill u t))
+    (hint : IntervalIntegrable (fun t : ℝ => F.activeEdgePartialSum u ρ t)
       MeasureTheory.volume a b) :
-    (∫ t in a..b, F.differentialRhs u ρ t) =
-      ρ (F.twoParamInterp u b) - ρ (F.twoParamInterp u a) :=
+    (∫ t in a..b, F.activeEdgePartialSum u ρ t) =
+      ρ (F.interpWithFill u b) - ρ (F.interpWithFill u a) :=
   intervalIntegral.integral_eq_sub_of_hasDerivAt
     (fun t ht =>
-      F.hasDerivAt_rho_twoParamInterp_of_differentiableAt u (hρ t ht))
+      F.hasDerivAt_rho_interpWithFill_of_differentiableAt u (hρ t ht))
     hint
 
 /--
-Integrated Step 2 identity after expanding the differential right-hand side as
+Integrated differential identity after expanding the differential right-hand side as
 the active-edge sum.
 -/
 theorem sum_integrals_activeEdges_eq_sub (F : Forest V)
     (u : F.EdgeParam → ℝ) (ρ : (Edge V → ℝ) → ℝ) (a b : ℝ)
     (hρ : ∀ t ∈ Set.uIcc a b,
-      DifferentiableAt ℝ ρ (F.twoParamInterp u t))
+      DifferentiableAt ℝ ρ (F.interpWithFill u t))
     (hint : ∀ e ∈ F.activeEdges,
       IntervalIntegrable
-        (fun t : ℝ => partialDeriv e ρ (F.twoParamInterp u t))
+        (fun t : ℝ => partialDeriv e ρ (F.interpWithFill u t))
         MeasureTheory.volume a b) :
     Finset.sum F.activeEdges
       (fun e => ∫ t in a..b,
-        partialDeriv e ρ (F.twoParamInterp u t)) =
-      ρ (F.twoParamInterp u b) - ρ (F.twoParamInterp u a) := by
-  rw [← F.integral_differentialRhs_eq_sum_integrals u ρ a b hint]
-  exact F.integral_differentialRhs_eq_sub u ρ a b hρ
-    (F.intervalIntegrable_differentialRhs u ρ a b hint)
+        partialDeriv e ρ (F.interpWithFill u t)) =
+      ρ (F.interpWithFill u b) - ρ (F.interpWithFill u a) := by
+  rw [← F.integral_activeEdgePartialSum_eq_sum_integrals u ρ a b hint]
+  exact F.integral_activeEdgePartialSum_eq_sub u ρ a b hρ
+    (F.intervalIntegrable_activeEdgePartialSum u ρ a b hint)
 
 /--
-Boundary-expansion form of the integrated Step 2 identity, with the lower
+Boundary-expansion form of the integrated differential identity, with the lower
 endpoint specialized to the standard interpolation configuration.
 -/
-theorem rho_twoParamInterp_eq_standardInterp_add_sum_integrals_activeEdges
+theorem rho_interpWithFill_eq_standardInterp_add_sum_integrals_activeEdges
     (F : Forest V)
     (u : F.EdgeParam → ℝ) (ρ : (Edge V → ℝ) → ℝ) (b : ℝ)
     (hρ : ∀ t ∈ Set.uIcc 0 b,
-      DifferentiableAt ℝ ρ (F.twoParamInterp u t))
+      DifferentiableAt ℝ ρ (F.interpWithFill u t))
     (hint : ∀ e ∈ F.activeEdges,
       IntervalIntegrable
-        (fun t : ℝ => partialDeriv e ρ (F.twoParamInterp u t))
+        (fun t : ℝ => partialDeriv e ρ (F.interpWithFill u t))
         MeasureTheory.volume 0 b) :
-    ρ (F.twoParamInterp u b) =
+    ρ (F.interpWithFill u b) =
       ρ (F.standardInterp u) +
         Finset.sum F.activeEdges
           (fun e => ∫ t in 0..b,
-            partialDeriv e ρ (F.twoParamInterp u t)) := by
+            partialDeriv e ρ (F.interpWithFill u t)) := by
   have hsum :
       Finset.sum F.activeEdges
         (fun e => ∫ t in 0..b,
-          partialDeriv e ρ (F.twoParamInterp u t)) =
-        ρ (F.twoParamInterp u b) - ρ (F.standardInterp u) := by
-    simpa only [F.twoParamInterp_zero u] using
+          partialDeriv e ρ (F.interpWithFill u t)) =
+        ρ (F.interpWithFill u b) - ρ (F.standardInterp u) := by
+    simpa only [F.interpWithFill_zero u] using
       F.sum_integrals_activeEdges_eq_sub u ρ 0 b hρ hint
   calc
-    ρ (F.twoParamInterp u b) =
-        (ρ (F.twoParamInterp u b) - ρ (F.standardInterp u)) +
+    ρ (F.interpWithFill u b) =
+        (ρ (F.interpWithFill u b) - ρ (F.standardInterp u)) +
           ρ (F.standardInterp u) := by
           rw [sub_add_cancel]
     _ =
         ρ (F.standardInterp u) +
-          (ρ (F.twoParamInterp u b) - ρ (F.standardInterp u)) := by
+          (ρ (F.interpWithFill u b) - ρ (F.standardInterp u)) := by
           rw [add_comm]
     _ = ρ (F.standardInterp u) +
         Finset.sum F.activeEdges
           (fun e => ∫ t in 0..b,
-            partialDeriv e ρ (F.twoParamInterp u t)) := by
+            partialDeriv e ρ (F.interpWithFill u t)) := by
           rw [← hsum]
 
 /--
@@ -454,36 +454,36 @@ theorem rho_oneConfig_eq_zeroConfig_add_sum_integrals_empty
           (fun e => ∫ t in 0..(1 : ℝ),
             partialDeriv e ρ (constantConfig t)) := by
   have hbase :
-      ρ ((Forest.empty V).twoParamInterp emptyParam 1) =
+      ρ ((Forest.empty V).interpWithFill emptyParam 1) =
         ρ ((Forest.empty V).standardInterp emptyParam) +
           Finset.sum (Forest.empty V).activeEdges
             (fun e => ∫ t in 0..(1 : ℝ),
               partialDeriv e ρ
-                ((Forest.empty V).twoParamInterp emptyParam t)) :=
-    (Forest.empty V).rho_twoParamInterp_eq_standardInterp_add_sum_integrals_activeEdges
+                ((Forest.empty V).interpWithFill emptyParam t)) :=
+    (Forest.empty V).rho_interpWithFill_eq_standardInterp_add_sum_integrals_activeEdges
       emptyParam ρ 1
       (by
         intro t ht
-        rw [emptyParam_twoParamInterp t]
+        rw [emptyParam_interpWithFill t]
         exact hρ t ht)
       (by
         intro e _
         have hfun :
             (fun t : ℝ =>
                 partialDeriv e ρ
-                  ((Forest.empty V).twoParamInterp emptyParam t)) =
+                  ((Forest.empty V).interpWithFill emptyParam t)) =
               fun t : ℝ => partialDeriv e ρ (constantConfig t) := by
           funext t
-          rw [emptyParam_twoParamInterp t]
+          rw [emptyParam_interpWithFill t]
         rw [hfun]
         exact hint e)
-  rw [emptyParam_twoParamInterp_one, emptyParam_standardInterp,
+  rw [emptyParam_interpWithFill_one, emptyParam_standardInterp,
     empty_activeEdges] at hbase
   have hsum :
       Finset.sum (Finset.univ : Finset (Edge V))
           (fun e => ∫ t in 0..(1 : ℝ),
             partialDeriv e ρ
-              ((Forest.empty V).twoParamInterp emptyParam t)) =
+              ((Forest.empty V).interpWithFill emptyParam t)) =
         Finset.sum (Finset.univ : Finset (Edge V))
           (fun e => ∫ t in 0..(1 : ℝ),
             partialDeriv e ρ (constantConfig t)) := by
@@ -492,14 +492,14 @@ theorem rho_oneConfig_eq_zeroConfig_add_sum_integrals_empty
     apply intervalIntegral.integral_congr
     intro t _
     change partialDeriv e ρ
-        ((Forest.empty V).twoParamInterp emptyParam t) =
+        ((Forest.empty V).interpWithFill emptyParam t) =
       partialDeriv e ρ (constantConfig t)
-    rw [emptyParam_twoParamInterp t]
+    rw [emptyParam_interpWithFill t]
   rw [hsum] at hbase
   exact hbase
 
 /--
-Ordered-mixed-partial version of the integrated Step 2 identity. This is the
+Ordered-mixed-partial version of the integrated differential identity. This is the
 form used when the ordered recursion has already accumulated the derivative
 list `es` and expands by one active edge.
 -/
@@ -507,17 +507,17 @@ theorem sum_integrals_activeEdges_mixedPartialList_eq_sub (F : Forest V)
     (es : List (Edge V)) (u : F.EdgeParam → ℝ)
     (ρ : (Edge V → ℝ) → ℝ) (a b : ℝ)
     (hρ : ∀ t ∈ Set.uIcc a b,
-      DifferentiableAt ℝ (mixedPartialList es ρ) (F.twoParamInterp u t))
+      DifferentiableAt ℝ (mixedPartialList es ρ) (F.interpWithFill u t))
     (hint : ∀ e ∈ F.activeEdges,
       IntervalIntegrable
         (fun t : ℝ => mixedPartialList (e :: es) ρ
-          (F.twoParamInterp u t))
+          (F.interpWithFill u t))
         MeasureTheory.volume a b) :
     Finset.sum F.activeEdges
       (fun e => ∫ t in a..b,
-        mixedPartialList (e :: es) ρ (F.twoParamInterp u t)) =
-      mixedPartialList es ρ (F.twoParamInterp u b) -
-        mixedPartialList es ρ (F.twoParamInterp u a) := by
+        mixedPartialList (e :: es) ρ (F.interpWithFill u t)) =
+      mixedPartialList es ρ (F.interpWithFill u b) -
+        mixedPartialList es ρ (F.interpWithFill u a) := by
   simpa only [mixedPartialList_cons_apply] using
     F.sum_integrals_activeEdges_eq_sub u (mixedPartialList es ρ) a b hρ
       (by
@@ -529,33 +529,33 @@ theorem sum_integrals_activeEdges_mixedPartialList_eq_zero_of_activeEdges_eq_emp
     (ρ : (Edge V → ℝ) → ℝ) (a b : ℝ) (hF : F.activeEdges = ∅) :
     Finset.sum F.activeEdges
       (fun e => ∫ t in a..b,
-        mixedPartialList (e :: es) ρ (F.twoParamInterp u t)) = 0 := by
+        mixedPartialList (e :: es) ρ (F.interpWithFill u t)) = 0 := by
   rw [hF]
   exact Finset.sum_empty
 
 /--
-Boundary-expansion form of the ordered-mixed-partial Step 2 identity. This is
+Boundary-expansion form of the ordered-mixed-partial differential identity. This is
 the local recursion formula before the active-edge summands are reinterpreted
 as one-edge forest extensions.
 -/
-theorem mixedPartialList_twoParamInterp_eq_standardInterp_add_sum_integrals_activeEdges
+theorem mixedPartialList_interpWithFill_eq_standardInterp_add_sum_integrals_activeEdges
     (F : Forest V)
     (es : List (Edge V)) (u : F.EdgeParam → ℝ)
     (ρ : (Edge V → ℝ) → ℝ) (b : ℝ)
     (hρ : ∀ t ∈ Set.uIcc 0 b,
-      DifferentiableAt ℝ (mixedPartialList es ρ) (F.twoParamInterp u t))
+      DifferentiableAt ℝ (mixedPartialList es ρ) (F.interpWithFill u t))
     (hint : ∀ e ∈ F.activeEdges,
       IntervalIntegrable
         (fun t : ℝ => mixedPartialList (e :: es) ρ
-          (F.twoParamInterp u t))
+          (F.interpWithFill u t))
         MeasureTheory.volume 0 b) :
-    mixedPartialList es ρ (F.twoParamInterp u b) =
+    mixedPartialList es ρ (F.interpWithFill u b) =
       mixedPartialList es ρ (F.standardInterp u) +
         Finset.sum F.activeEdges
           (fun e => ∫ t in 0..b,
-            mixedPartialList (e :: es) ρ (F.twoParamInterp u t)) := by
+            mixedPartialList (e :: es) ρ (F.interpWithFill u t)) := by
   simpa only [mixedPartialList_cons_apply] using
-    F.rho_twoParamInterp_eq_standardInterp_add_sum_integrals_activeEdges
+    F.rho_interpWithFill_eq_standardInterp_add_sum_integrals_activeEdges
       u (mixedPartialList es ρ) b hρ
       (by
         simpa only [mixedPartialList_cons_apply] using hint)
@@ -564,16 +564,16 @@ theorem mixedPartialList_twoParamInterp_eq_standardInterp_add_sum_integrals_acti
 Terminal form of the ordered-recursion step: with no active edges, the boundary
 term is the whole contribution and the next remainder is zero.
 -/
-theorem mixedPartialList_twoParamInterp_eq_standardInterp_add_sum_integrals_activeEdges_of_activeEdges_eq_empty
+theorem mixedPartialList_interpWithFill_eq_standardInterp_add_sum_integrals_activeEdges_of_activeEdges_eq_empty
     (F : Forest V)
     (es : List (Edge V)) (u : F.EdgeParam → ℝ)
     (ρ : (Edge V → ℝ) → ℝ) (b : ℝ) (hF : F.activeEdges = ∅) :
-    mixedPartialList es ρ (F.twoParamInterp u b) =
+    mixedPartialList es ρ (F.interpWithFill u b) =
       mixedPartialList es ρ (F.standardInterp u) +
         Finset.sum F.activeEdges
           (fun e => ∫ t in 0..b,
-            mixedPartialList (e :: es) ρ (F.twoParamInterp u t)) := by
-  rw [F.mixedPartialList_twoParamInterp_eq_standardInterp_of_activeEdges_eq_empty
+            mixedPartialList (e :: es) ρ (F.interpWithFill u t)) := by
+  rw [F.mixedPartialList_interpWithFill_eq_standardInterp_of_activeEdges_eq_empty
     es u ρ b hF]
   rw [F.sum_integrals_activeEdges_mixedPartialList_eq_zero_of_activeEdges_eq_empty
     es u ρ 0 b hF]
@@ -592,47 +592,47 @@ theorem sum_integrals_activeEdges_eq_sum_activeExtensions
       ActiveExtension F e.val) :
     Finset.sum F.activeEdges
       (fun e => ∫ t in a..b,
-        mixedPartialList (e :: es) ρ (F.twoParamInterp u t)) =
+        mixedPartialList (e :: es) ρ (F.interpWithFill u t)) =
       Finset.sum F.activeEdges.attach
         (fun e => ∫ t in a..b,
           mixedPartialList (e.val :: es) ρ
-            ((extensions e).forest.twoParamInterp
+            ((extensions e).forest.interpWithFill
               ((extensions e).extension.extendParam u t) t)) := by
   rw [← Finset.sum_attach F.activeEdges
     (fun e => ∫ t in a..b,
-      mixedPartialList (e :: es) ρ (F.twoParamInterp u t))]
+      mixedPartialList (e :: es) ρ (F.interpWithFill u t))]
   apply Finset.sum_congr rfl
   intro e _
   simpa only [mixedPartialList_cons_apply] using
-    ((extensions e).extension.integral_partialDeriv_mixedPartialList_twoParamInterp_eq_extension
+    ((extensions e).extension.integral_partialDeriv_mixedPartialList_interpWithFill_eq_extension
         es u ρ a b hbound)
 
 /--
 Boundary-expansion form whose active-edge remainder has already been
 reinterpreted as a sum over explicitly chosen one-edge forest extensions.
 -/
-theorem mixedPartialList_twoParamInterp_eq_standardInterp_add_sum_activeExtensions
+theorem mixedPartialList_interpWithFill_eq_standardInterp_add_sum_activeExtensions
     (F : Forest V)
     (es : List (Edge V)) (u : F.EdgeParam → ℝ)
     (ρ : (Edge V → ℝ) → ℝ) (b : ℝ)
     (hbound : ∀ t ∈ Set.uIcc 0 b, ∀ e : F.EdgeParam, t ≤ u e)
     (hρ : ∀ t ∈ Set.uIcc 0 b,
-      DifferentiableAt ℝ (mixedPartialList es ρ) (F.twoParamInterp u t))
+      DifferentiableAt ℝ (mixedPartialList es ρ) (F.interpWithFill u t))
     (hint : ∀ e ∈ F.activeEdges,
       IntervalIntegrable
         (fun t : ℝ => mixedPartialList (e :: es) ρ
-          (F.twoParamInterp u t))
+          (F.interpWithFill u t))
         MeasureTheory.volume 0 b)
     (extensions : ∀ e : {e // e ∈ F.activeEdges},
       ActiveExtension F e.val) :
-    mixedPartialList es ρ (F.twoParamInterp u b) =
+    mixedPartialList es ρ (F.interpWithFill u b) =
       mixedPartialList es ρ (F.standardInterp u) +
         Finset.sum F.activeEdges.attach
           (fun e => ∫ t in 0..b,
             mixedPartialList (e.val :: es) ρ
-              ((extensions e).forest.twoParamInterp
+              ((extensions e).forest.interpWithFill
                 ((extensions e).extension.extendParam u t) t)) := by
-  rw [F.mixedPartialList_twoParamInterp_eq_standardInterp_add_sum_integrals_activeEdges
+  rw [F.mixedPartialList_interpWithFill_eq_standardInterp_add_sum_integrals_activeEdges
     es u ρ b hρ hint]
   rw [F.sum_integrals_activeEdges_eq_sum_activeExtensions
     es u ρ 0 b hbound extensions]

@@ -2,7 +2,7 @@ import Mathlib.Data.List.GetD
 import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import Mathlib.Data.Finset.Dedup
 import Mathlib.Data.List.Permutation
-import BKAR.OrderedMain
+import BKAR.OrderedTerminalGrowth
 
 /-! # Enumerations of a finite edge set
 

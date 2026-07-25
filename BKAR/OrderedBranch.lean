@@ -126,24 +126,24 @@ theorem branchPoint_mem_Icc_one (h : OrderedGrowth F order G)
     0 ≤ h.branchPoint u ts e ∧ h.branchPoint u ts e ≤ 1 :=
   h.branchPoint_mem_Icc u hu le_rfl hts e
 
-theorem branchPoint_eq_twoParamInterp_of_activeEdges_eq_empty
+theorem branchPoint_eq_interpWithFill_of_activeEdges_eq_empty
     (h : OrderedGrowth F order G) (u : F.EdgeParam → ℝ)
     (ts : List ℝ) (b : ℝ) (hG : G.activeEdges = ∅) :
-    h.branchPoint u ts = G.twoParamInterp (h.params u ts) b := by
-  rw [branchPoint_def, G.twoParamInterp_eq_standardInterp_of_activeEdges_eq_empty
+    h.branchPoint u ts = G.interpWithFill (h.params u ts) b := by
+  rw [branchPoint_def, G.interpWithFill_eq_standardInterp_of_activeEdges_eq_empty
     (h.params u ts) b hG]
 
-theorem branchIntegrand_eq_mixedPartialList_twoParamInterp_of_activeEdges_eq_empty
+theorem branchIntegrand_eq_mixedPartialList_interpWithFill_of_activeEdges_eq_empty
     (h : OrderedGrowth F order G) (u : F.EdgeParam → ℝ)
     (ρ : (Edge V → ℝ) → ℝ) (ts : List ℝ) (b : ℝ)
     (hG : G.activeEdges = ∅) :
     h.branchIntegrand u ρ ts =
       mixedPartialList h.derivativeOrder ρ
-        (G.twoParamInterp (h.params u ts) b) := by
+        (G.interpWithFill (h.params u ts) b) := by
   change mixedPartialList h.derivativeOrder ρ (h.branchPoint u ts) =
     mixedPartialList h.derivativeOrder ρ
-      (G.twoParamInterp (h.params u ts) b)
-  rw [h.branchPoint_eq_twoParamInterp_of_activeEdges_eq_empty u ts b hG]
+      (G.interpWithFill (h.params u ts) b)
+  rw [h.branchPoint_eq_interpWithFill_of_activeEdges_eq_empty u ts b hG]
 
 theorem derivativeOrder_cons {F F' G : Forest V} {e : Edge V}
     {order : List (Edge V)} (step : EdgeExtension F F' e)

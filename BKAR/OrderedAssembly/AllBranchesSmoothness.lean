@@ -62,12 +62,12 @@ theorem allBranchesAnalytic_smooth_obligations
     (hprefixTs : prefixTs.length = pref.length) :
     (∀ t ∈ Set.uIcc 0 top,
       DifferentiableAt ℝ (BKAR.mixedPartialList pref.reverse ρ)
-        (F.twoParamInterp (F.paramsOfOrder pref prefixTs) t)) ∧
+        (F.interpWithFill (F.paramsOfOrder pref prefixTs) t)) ∧
     (∀ e ∈ F.activeEdges,
       IntervalIntegrable
         (fun t : ℝ =>
           BKAR.mixedPartialList (e :: pref.reverse) ρ
-            (F.twoParamInterp (F.paramsOfOrder pref prefixTs) t))
+            (F.interpWithFill (F.paramsOfOrder pref prefixTs) t))
         MeasureTheory.volume 0 top) ∧
     (∀ e : {e // e ∈ F.activeEdges},
       IntervalIntegrable
@@ -80,10 +80,10 @@ theorem allBranchesAnalytic_smooth_obligations
   constructor
   · intro t _ht
     exact hρ.mixedPartialList_differentiableAt pref.reverse
-      (F.twoParamInterp (F.paramsOfOrder pref prefixTs) t)
+      (F.interpWithFill (F.paramsOfOrder pref prefixTs) t)
   constructor
   · intro e _he
-    exact hρ.mixedPartialList_twoParamInterp_intervalIntegrable
+    exact hρ.mixedPartialList_interpWithFill_intervalIntegrable
       (e :: pref.reverse) F (F.paramsOfOrder pref prefixTs) 0 top
   · intro e
     exact
@@ -110,7 +110,7 @@ theorem allBranchesAnalytic_of_activeEdges_eq_empty
       refine ⟨hbound, ?_, ?_, ?_, ?_, ?_⟩
       · intro t _ht
         exact hρ.mixedPartialList_differentiableAt pref.reverse
-          (F.twoParamInterp (F.paramsOfOrder pref prefixTs) t)
+          (F.interpWithFill (F.paramsOfOrder pref prefixTs) t)
       · intro e he
         have he_empty : e ∈ (∅ : Finset (Edge V)) := by
           rw [← hF]

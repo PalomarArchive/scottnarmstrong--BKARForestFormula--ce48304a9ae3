@@ -10,7 +10,7 @@ formula (see `BKAR.Formula`).  For a forest `F` with edge parameters
 forest path joining `i` to `j` when both lie in the same component of `F`,
 and `0` otherwise.  Also provides the constant, zero, and all-ones edge
 configurations, the extended parameter reading `paramValue`, the path
-minimum `pathMin`, the one-parameter family `twoParamInterp` driving the
+minimum `pathMin`, the one-parameter family `interpWithFill` driving the
 inductive proof, and one-edge extensions `EdgeExtension` with their
 parameter transport.
 -/
@@ -132,7 +132,7 @@ noncomputable def standardInterp (F : Forest V) (u : F.EdgeParam → ℝ) :
       0
 
 /-- The one-parameter family `W^F(u; t)` used in the iterative proof. -/
-noncomputable def twoParamInterp (F : Forest V) (u : F.EdgeParam → ℝ)
+noncomputable def interpWithFill (F : Forest V) (u : F.EdgeParam → ℝ)
     (t : ℝ) : Edge V → ℝ :=
   fun e =>
     if h : F.inSameComponent e.left e.right then
@@ -140,8 +140,8 @@ noncomputable def twoParamInterp (F : Forest V) (u : F.EdgeParam → ℝ)
     else
       t
 
-theorem twoParamInterp_zero (F : Forest V) (u : F.EdgeParam → ℝ) :
-    F.twoParamInterp u 0 = F.standardInterp u :=
+theorem interpWithFill_zero (F : Forest V) (u : F.EdgeParam → ℝ) :
+    F.interpWithFill u 0 = F.standardInterp u :=
   rfl
 
 theorem standardInterp_of_not_inSameComponent (F : Forest V)
@@ -150,11 +150,11 @@ theorem standardInterp_of_not_inSameComponent (F : Forest V)
     F.standardInterp u e = 0 := by
   rw [standardInterp, dif_neg he]
 
-theorem twoParamInterp_of_not_inSameComponent (F : Forest V)
+theorem interpWithFill_of_not_inSameComponent (F : Forest V)
     (u : F.EdgeParam → ℝ) (t : ℝ) {e : Edge V}
     (he : ¬ F.inSameComponent e.left e.right) :
-    F.twoParamInterp u t e = t := by
-  rw [twoParamInterp, dif_neg he]
+    F.interpWithFill u t e = t := by
+  rw [interpWithFill, dif_neg he]
 
 theorem standardInterp_of_mem (F : Forest V) (u : F.EdgeParam → ℝ)
     {e : Edge V} (he : e ∈ F.edges) :
@@ -162,10 +162,10 @@ theorem standardInterp_of_mem (F : Forest V) (u : F.EdgeParam → ℝ)
   rw [standardInterp, dif_pos (F.edge_inSameComponent he),
     F.pathInF_eq_singleton_of_edge_mem he, F.pathMin_singleton u he]
 
-theorem twoParamInterp_of_mem (F : Forest V) (u : F.EdgeParam → ℝ)
+theorem interpWithFill_of_mem (F : Forest V) (u : F.EdgeParam → ℝ)
     (t : ℝ) {e : Edge V} (he : e ∈ F.edges) :
-    F.twoParamInterp u t e = u ⟨e, he⟩ := by
-  rw [twoParamInterp, dif_pos (F.edge_inSameComponent he),
+    F.interpWithFill u t e = u ⟨e, he⟩ := by
+  rw [interpWithFill, dif_pos (F.edge_inSameComponent he),
     F.pathInF_eq_singleton_of_edge_mem he, F.pathMin_singleton u he]
 
 theorem standardInterp_mem_Icc (F : Forest V) (u : F.EdgeParam → ℝ)
@@ -177,14 +177,14 @@ theorem standardInterp_mem_Icc (F : Forest V) (u : F.EdgeParam → ℝ)
   · rw [standardInterp, dif_neg h]
     exact ⟨le_rfl, zero_le_one⟩
 
-theorem twoParamInterp_mem_Icc (F : Forest V) (u : F.EdgeParam → ℝ)
+theorem interpWithFill_mem_Icc (F : Forest V) (u : F.EdgeParam → ℝ)
     (hu : ∀ e : F.EdgeParam, 0 ≤ u e ∧ u e ≤ 1) {t : ℝ}
     (ht : 0 ≤ t ∧ t ≤ 1) (e : Edge V) :
-    0 ≤ F.twoParamInterp u t e ∧ F.twoParamInterp u t e ≤ 1 := by
+    0 ≤ F.interpWithFill u t e ∧ F.interpWithFill u t e ≤ 1 := by
   by_cases h : F.inSameComponent e.left e.right
-  · rw [twoParamInterp, dif_pos h]
+  · rw [interpWithFill, dif_pos h]
     exact F.pathMin_mem_Icc u hu (F.pathInF e.left e.right h)
-  · rw [twoParamInterp, dif_neg h]
+  · rw [interpWithFill, dif_neg h]
     exact ht
 
 theorem empty_standardInterp (u : (Forest.empty V).EdgeParam → ℝ) :
@@ -196,31 +196,31 @@ theorem empty_standardInterp (u : (Forest.empty V).EdgeParam → ℝ) :
   · intro hcomp
     exact e.left_ne_right ((Forest.empty_inSameComponent_iff.mp hcomp))
 
-theorem empty_twoParamInterp (u : (Forest.empty V).EdgeParam → ℝ)
+theorem empty_interpWithFill (u : (Forest.empty V).EdgeParam → ℝ)
     (t : ℝ) :
-    (Forest.empty V).twoParamInterp u t = constantConfig t := by
+    (Forest.empty V).interpWithFill u t = constantConfig t := by
   funext e
-  rw [twoParamInterp]
+  rw [interpWithFill]
   rw [dif_neg]
   · rfl
   · intro hcomp
     exact e.left_ne_right ((Forest.empty_inSameComponent_iff.mp hcomp))
 
-theorem empty_twoParamInterp_one (u : (Forest.empty V).EdgeParam → ℝ) :
-    (Forest.empty V).twoParamInterp u 1 = oneConfig :=
-  empty_twoParamInterp u 1
+theorem empty_interpWithFill_one (u : (Forest.empty V).EdgeParam → ℝ) :
+    (Forest.empty V).interpWithFill u 1 = oneConfig :=
+  empty_interpWithFill u 1
 
 theorem emptyParam_standardInterp :
     (Forest.empty V).standardInterp emptyParam = zeroConfig :=
   empty_standardInterp emptyParam
 
-theorem emptyParam_twoParamInterp (t : ℝ) :
-    (Forest.empty V).twoParamInterp emptyParam t = constantConfig t :=
-  empty_twoParamInterp emptyParam t
+theorem emptyParam_interpWithFill (t : ℝ) :
+    (Forest.empty V).interpWithFill emptyParam t = constantConfig t :=
+  empty_interpWithFill emptyParam t
 
-theorem emptyParam_twoParamInterp_one :
-    (Forest.empty V).twoParamInterp emptyParam 1 = oneConfig :=
-  emptyParam_twoParamInterp 1
+theorem emptyParam_interpWithFill_one :
+    (Forest.empty V).interpWithFill emptyParam 1 = oneConfig :=
+  emptyParam_interpWithFill 1
 
 theorem pathMinAux_eq_of_forall (F G : Forest V)
     (u : F.EdgeParam → ℝ) (v : G.EdgeParam → ℝ) :
@@ -413,15 +413,15 @@ theorem paramValue_extend_le (h : EdgeExtension F F' e₀)
 /--
 Ordered-step reinterpretation: if the newly-added edge receives the current
 global parameter `s`, and all old forest parameters are at least `s`, then the
-old and extended two-parameter configurations agree at `s`.
+old and extended fill-parameter configurations agree at `s`.
 -/
-theorem twoParamInterp_extend_eq (h : EdgeExtension F F' e₀)
+theorem interpWithFill_extend_eq (h : EdgeExtension F F' e₀)
     (u : F.EdgeParam → ℝ) {s : ℝ}
     (hu : ∀ e : F.EdgeParam, s ≤ u e) :
-    F.twoParamInterp u s = F'.twoParamInterp (h.extendParam u s) s := by
+    F.interpWithFill u s = F'.interpWithFill (h.extendParam u s) s := by
   funext e
   by_cases hF : F.inSameComponent e.left e.right
-  · rw [twoParamInterp, dif_pos hF, twoParamInterp,
+  · rw [interpWithFill, dif_pos hF, interpWithFill,
       dif_pos (h.old_component hF), h.old_path hF]
     apply pathMin_eq_of_forall
     intro e' he'
@@ -429,7 +429,7 @@ theorem twoParamInterp_extend_eq (h : EdgeExtension F F' e₀)
       F.edge_mem_of_isSimplePath (F.pathInF_isSimple hF) e' he'
     exact (h.paramValue_extend_old u s heF).symm
   · by_cases hF' : F'.inSameComponent e.left e.right
-    · rw [twoParamInterp, dif_neg hF, twoParamInterp, dif_pos hF']
+    · rw [interpWithFill, dif_neg hF, interpWithFill, dif_pos hF']
       have huse : e₀ ∈ F'.pathInF e.left e.right hF' :=
         h.new_path_uses hF hF'
       have hlower :
@@ -446,7 +446,7 @@ theorem twoParamInterp_extend_eq (h : EdgeExtension F F' e₀)
         F'.pathMin_le_of_mem_eq (h.extendParam u s) huse
           (h.paramValue_extend_new u s)
       exact (le_antisymm hupper hlower).symm
-    · rw [twoParamInterp, dif_neg hF, twoParamInterp, dif_neg hF']
+    · rw [interpWithFill, dif_neg hF, interpWithFill, dif_neg hF']
 
 end EdgeExtension
 

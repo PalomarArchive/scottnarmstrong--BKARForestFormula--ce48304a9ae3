@@ -279,33 +279,33 @@ theorem branchIntegral_emptyStart_eq_orderedSimplexIntegral_mixedPartialList_sta
 
 /--
 The same terminal branch integral, with the final standard interpolation
-expressed as the terminal two-parameter interpolation.
+expressed as the terminal fill-parameter interpolation.
 -/
-theorem branchIntegralAux_eq_orderedSimplexIntegralAux_mixedPartialList_twoParamInterp
+theorem branchIntegralAux_eq_orderedSimplexIntegralAux_mixedPartialList_interpWithFill
     (data : TerminalGrowth F) (top : ℝ)
     (u : F.EdgeParam → ℝ) (ρ : (Edge V → ℝ) → ℝ) (b : ℝ) :
     data.branchIntegralAux top u ρ =
       orderedSimplexIntegralAux top data.order
         (fun ts => mixedPartialList data.order.reverse ρ
-          (data.terminal.twoParamInterp (data.growth.params u ts) b)) := by
+          (data.terminal.interpWithFill (data.growth.params u ts) b)) := by
   rw [branchIntegralAux, OrderedGrowth.branchIntegralAux]
   exact orderedSimplexIntegralAux_congr top data.order
     (fun ts =>
-      data.growth.branchIntegrand_eq_mixedPartialList_twoParamInterp_of_activeEdges_eq_empty
+      data.growth.branchIntegrand_eq_mixedPartialList_interpWithFill_of_activeEdges_eq_empty
         u ρ ts b data.terminal_activeEdges_eq_empty)
 
 /--
 Unit-simplex version of
-`TerminalGrowth.branchIntegralAux_eq_orderedSimplexIntegralAux_mixedPartialList_twoParamInterp`.
+`TerminalGrowth.branchIntegralAux_eq_orderedSimplexIntegralAux_mixedPartialList_interpWithFill`.
 -/
-theorem branchIntegral_eq_orderedSimplexIntegral_mixedPartialList_twoParamInterp
+theorem branchIntegral_eq_orderedSimplexIntegral_mixedPartialList_interpWithFill
     (data : TerminalGrowth F)
     (u : F.EdgeParam → ℝ) (ρ : (Edge V → ℝ) → ℝ) (b : ℝ) :
     data.branchIntegral u ρ =
       orderedSimplexIntegral data.order
         (fun ts => mixedPartialList data.order.reverse ρ
-          (data.terminal.twoParamInterp (data.growth.params u ts) b)) :=
-  data.branchIntegralAux_eq_orderedSimplexIntegralAux_mixedPartialList_twoParamInterp
+          (data.terminal.interpWithFill (data.growth.params u ts) b)) :=
+  data.branchIntegralAux_eq_orderedSimplexIntegralAux_mixedPartialList_interpWithFill
     1 u ρ b
 
 end TerminalGrowth
@@ -532,18 +532,18 @@ theorem branchIntegralAux_eq_sum_orderedSimplexIntegralAux_mixedPartialList_stan
     top u ρ
 
 /--
-Terminal two-parameter form of the active-terminal branch sum.
+Terminal fill-parameter form of the active-terminal branch sum.
 -/
-theorem branchIntegralAux_eq_sum_orderedSimplexIntegralAux_mixedPartialList_twoParamInterp
+theorem branchIntegralAux_eq_sum_orderedSimplexIntegralAux_mixedPartialList_interpWithFill
     (data : ActiveTerminalBranchData F) (top : ℝ)
     (u : F.EdgeParam → ℝ) (ρ : (Edge V → ℝ) → ℝ) (b : ℝ) :
     data.branchIntegralAux top u ρ =
       Finset.sum F.activeEdges.attach
         (fun e => orderedSimplexIntegralAux top (e.val :: (data.tail e).order)
           (fun ts => mixedPartialList (e.val :: (data.tail e).order).reverse ρ
-            ((data.tail e).terminal.twoParamInterp
+            ((data.tail e).terminal.interpWithFill
               ((data.growth e).growth.params u ts) b))) :=
-  data.branchData.branchIntegralAux_eq_sum_orderedSimplexIntegralAux_mixedPartialList_twoParamInterp_of_activeEdges_eq_empty
+  data.branchData.branchIntegralAux_eq_sum_orderedSimplexIntegralAux_mixedPartialList_interpWithFill_of_activeEdges_eq_empty
     data.branchData_terminal_activeEdges_eq_empty top u ρ b
 
 /--
@@ -568,9 +568,9 @@ theorem singleton_branchIntegralAux_eq_sum_integrals_mixedPartialList_standardIn
     extensions es top u ρ hterm
 
 /--
-Terminal singleton active-terminal branches in the terminal two-parameter form.
+Terminal singleton active-terminal branches in the terminal fill-parameter form.
 -/
-theorem singleton_branchIntegralAux_eq_sum_integrals_mixedPartialList_twoParamInterp
+theorem singleton_branchIntegralAux_eq_sum_integrals_mixedPartialList_interpWithFill
     (extensions : ∀ e : {e // e ∈ F.activeEdges},
       ActiveExtension F e.val)
     (hterm : ∀ e : {e // e ∈ F.activeEdges},
@@ -582,9 +582,9 @@ theorem singleton_branchIntegralAux_eq_sum_integrals_mixedPartialList_twoParamIn
       Finset.sum F.activeEdges.attach
         (fun e => ∫ t in 0..top,
           mixedPartialList (e.val :: es) ρ
-            ((extensions e).forest.twoParamInterp
+            ((extensions e).forest.interpWithFill
               ((extensions e).extension.extendParam u t) t)) :=
-  ActiveBranchData.singleton_branchIntegralAux_eq_sum_integrals_mixedPartialList_twoParamInterp_of_activeEdges_eq_empty
+  ActiveBranchData.singleton_branchIntegralAux_eq_sum_integrals_mixedPartialList_interpWithFill_of_activeEdges_eq_empty
     extensions es top u ρ hterm
 
 /--

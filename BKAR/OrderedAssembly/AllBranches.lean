@@ -40,7 +40,7 @@ theorem nonempty_activeExtensionChoice (V : Type*) [Fintype V] [DecidableEq V] :
 /--
 The level-`n` all-branches expansion from a recursion node.
 
-At level zero it is the current two-parameter remainder.  At level `n + 1` it
+At level zero it is the current fill-parameter remainder.  At level `n + 1` it
 exposes the current ordered-sector boundary term and recursively expands every
 active-edge remainder one level deeper.
 -/
@@ -50,7 +50,7 @@ noncomputable def allBranchesExpansion
       ((Edge V → ℝ) → ℝ) → ℝ
   | 0, F, pref, prefixTs, top, ρ =>
       mixedPartialList pref.reverse ρ
-        (F.twoParamInterp (F.paramsOfOrder pref prefixTs) top)
+        (F.interpWithFill (F.paramsOfOrder pref prefixTs) top)
   | n + 1, F, pref, prefixTs, top, ρ =>
       mixedPartialList pref.reverse ρ
         (F.standardInterp (F.paramsOfOrder pref prefixTs)) +
@@ -65,7 +65,7 @@ theorem allBranchesExpansion_zero
     (top : ℝ) (ρ : (Edge V → ℝ) → ℝ) :
     allBranchesExpansion choices 0 F pref prefixTs top ρ =
       mixedPartialList pref.reverse ρ
-        (F.twoParamInterp (F.paramsOfOrder pref prefixTs) top) :=
+        (F.interpWithFill (F.paramsOfOrder pref prefixTs) top) :=
   rfl
 
 theorem allBranchesExpansion_succ
@@ -83,7 +83,7 @@ theorem allBranchesExpansion_succ
 
 /--
 The pure boundary-sector tree with the same branching shape as
-`allBranchesExpansion`, but with no two-parameter remainder at the leaves.
+`allBranchesExpansion`, but with no fill-parameter remainder at the leaves.
 -/
 noncomputable def allBranchesBoundaryExpansion
     (choices : ActiveExtensionChoice V) :
@@ -140,11 +140,11 @@ def allBranchesAnalytic
         t ≤ F.paramsOfOrder pref prefixTs e) ∧
       (∀ t ∈ Set.uIcc 0 top,
         DifferentiableAt ℝ (mixedPartialList pref.reverse ρ)
-          (F.twoParamInterp (F.paramsOfOrder pref prefixTs) t)) ∧
+          (F.interpWithFill (F.paramsOfOrder pref prefixTs) t)) ∧
       (∀ e ∈ F.activeEdges,
         IntervalIntegrable
           (fun t : ℝ => mixedPartialList (e :: pref.reverse) ρ
-            (F.twoParamInterp (F.paramsOfOrder pref prefixTs) t))
+            (F.interpWithFill (F.paramsOfOrder pref prefixTs) t))
           MeasureTheory.volume 0 top) ∧
       (∀ e : {e // e ∈ F.activeEdges},
         IntervalIntegrable
@@ -197,9 +197,9 @@ theorem allBranchesAnalytic_of_le
 
 /--
 The all-branches induction invariant: expanding every active edge for `n`
-layers preserves the current two-parameter remainder.
+layers preserves the current fill-parameter remainder.
 -/
-theorem mixedPartialList_twoParamInterp_eq_allBranchesExpansion
+theorem mixedPartialList_interpWithFill_eq_allBranchesExpansion
     (choices : ActiveExtensionChoice V) :
     ∀ (n : Nat) (F : Forest V) (pref : List (Edge V))
       (prefixTs : List ℝ) (top : ℝ) (ρ : (Edge V → ℝ) → ℝ),
@@ -207,25 +207,25 @@ theorem mixedPartialList_twoParamInterp_eq_allBranchesExpansion
       prefixTs.length = pref.length →
       allBranchesAnalytic choices n F pref prefixTs top ρ →
       mixedPartialList pref.reverse ρ
-        (F.twoParamInterp (F.paramsOfOrder pref prefixTs) top) =
+        (F.interpWithFill (F.paramsOfOrder pref prefixTs) top) =
         allBranchesExpansion choices n F pref prefixTs top ρ
   | 0, F, pref, prefixTs, top, ρ, _hpref, _hprefixTs, _hanalytic => by
       rw [allBranchesExpansion_zero]
   | n + 1, F, pref, prefixTs, top, ρ, hpref, hprefixTs, hanalytic => by
       rcases hanalytic with ⟨hbound, hρ, hint, _hstd, _hrec, hchild⟩
       have hstep :=
-        F.mixedPartialList_twoParamInterp_eq_standardInterp_add_sum_activeExtensions
+        F.mixedPartialList_interpWithFill_eq_standardInterp_add_sum_activeExtensions
           pref.reverse (F.paramsOfOrder pref prefixTs) ρ top
           hbound hρ hint (choices F)
       calc
         mixedPartialList pref.reverse ρ
-            (F.twoParamInterp (F.paramsOfOrder pref prefixTs) top) =
+            (F.interpWithFill (F.paramsOfOrder pref prefixTs) top) =
           mixedPartialList pref.reverse ρ
               (F.standardInterp (F.paramsOfOrder pref prefixTs)) +
             Finset.sum F.activeEdges.attach
               (fun e => ∫ t in 0..top,
                 mixedPartialList (e.val :: pref.reverse) ρ
-                  ((choices F e).forest.twoParamInterp
+                  ((choices F e).forest.interpWithFill
                     ((choices F e).extension.extendParam
                       (F.paramsOfOrder pref prefixTs) t) t)) := by
             exact hstep
@@ -264,14 +264,14 @@ theorem mixedPartialList_twoParamInterp_eq_allBranchesExpansion
               (choices F e).extension.extendParam_eq_paramsOfOrder_append_singleton
                 pref prefixTs t hpref hprefixTs
             change mixedPartialList (e.val :: pref.reverse) ρ
-                ((choices F e).forest.twoParamInterp
+                ((choices F e).forest.interpWithFill
                   ((choices F e).extension.extendParam
                     (F.paramsOfOrder pref prefixTs) t) t) =
               allBranchesExpansion choices n (choices F e).forest
                 (pref ++ [e.val]) (prefixTs ++ [t]) t ρ
             rw [← horder, hparam]
             exact
-              mixedPartialList_twoParamInterp_eq_allBranchesExpansion
+              mixedPartialList_interpWithFill_eq_allBranchesExpansion
                 choices n (choices F e).forest (pref ++ [e.val])
                 (prefixTs ++ [t]) t ρ hprefChild hprefixTsChild
                 (hchild e t ht)
@@ -316,7 +316,7 @@ theorem allBranchesExpansion_stable_of_activeEdges_card_le
       rw [allBranchesExpansion_succ_of_activeEdges_eq_empty choices 0 F
         pref prefixTs top ρ hF]
       rw [allBranchesExpansion_zero]
-      rw [F.mixedPartialList_twoParamInterp_eq_standardInterp_of_activeEdges_eq_empty
+      rw [F.mixedPartialList_interpWithFill_eq_standardInterp_of_activeEdges_eq_empty
         pref.reverse (F.paramsOfOrder pref prefixTs) ρ top hF]
   | n + 1, F, pref, prefixTs, top, ρ, hle => by
       rw [allBranchesExpansion_succ, allBranchesExpansion_succ]
@@ -363,7 +363,7 @@ theorem allBranchesExpansion_activeEdges_card_add
 
 /--
 At any depth at least the active-edge count, the all-branches expansion has no
-two-parameter leaves left: it is exactly the pure boundary-sector tree.
+fill-parameter leaves left: it is exactly the pure boundary-sector tree.
 -/
 theorem allBranchesExpansion_eq_boundaryExpansion_of_activeEdges_card_le
     (choices : ActiveExtensionChoice V) :
@@ -378,7 +378,7 @@ theorem allBranchesExpansion_eq_boundaryExpansion_of_activeEdges_card_le
       have hF : F.activeEdges = ∅ :=
         Finset.card_eq_zero.mp hcard
       rw [allBranchesExpansion_zero, allBranchesBoundaryExpansion_zero]
-      rw [F.mixedPartialList_twoParamInterp_eq_standardInterp_of_activeEdges_eq_empty
+      rw [F.mixedPartialList_interpWithFill_eq_standardInterp_of_activeEdges_eq_empty
         pref.reverse (F.paramsOfOrder pref prefixTs) ρ top hF]
   | n + 1, F, pref, prefixTs, top, ρ, hle => by
       rw [allBranchesExpansion_succ, allBranchesBoundaryExpansion_succ]
@@ -553,10 +553,10 @@ theorem allBranchesBoundaryExpansion_activeEdges_card_of_activeEdges_eq_empty
   rw [hcard, allBranchesBoundaryExpansion_zero]
 
 /--
-Exact-depth boundary expansion equals the current two-parameter remainder
+Exact-depth boundary expansion equals the current fill-parameter remainder
 under the corresponding all-branches analytic hypotheses.
 -/
-theorem mixedPartialList_twoParamInterp_eq_allBranchesBoundaryExpansion_activeEdges_card
+theorem mixedPartialList_interpWithFill_eq_allBranchesBoundaryExpansion_activeEdges_card
     (choices : ActiveExtensionChoice V)
     (F : Forest V) (pref : List (Edge V)) (prefixTs : List ℝ)
     (top : ℝ) (ρ : (Edge V → ℝ) → ℝ)
@@ -566,21 +566,21 @@ theorem mixedPartialList_twoParamInterp_eq_allBranchesBoundaryExpansion_activeEd
       allBranchesAnalytic choices F.activeEdges.card
         F pref prefixTs top ρ) :
     mixedPartialList pref.reverse ρ
-        (F.twoParamInterp (F.paramsOfOrder pref prefixTs) top) =
+        (F.interpWithFill (F.paramsOfOrder pref prefixTs) top) =
       allBranchesBoundaryExpansion choices F.activeEdges.card
         F pref prefixTs top ρ := by
   rw [← allBranchesExpansion_activeEdges_card_eq_boundaryExpansion
     choices F pref prefixTs top ρ]
   exact
-    mixedPartialList_twoParamInterp_eq_allBranchesExpansion
+    mixedPartialList_interpWithFill_eq_allBranchesExpansion
       choices F.activeEdges.card F pref prefixTs top ρ
       hpref hprefixTs hanalytic
 
 /--
-An active-edge summand in the parent two-parameter remainder is exactly the
+An active-edge summand in the parent fill-parameter remainder is exactly the
 exact-depth boundary subtree below that active child.
 -/
-theorem mixedPartialList_cons_twoParamInterp_eq_allBranchesBoundaryExpansion_child
+theorem mixedPartialList_cons_interpWithFill_eq_allBranchesBoundaryExpansion_child
     (choices : ActiveExtensionChoice V)
     (F : Forest V) (e : {e // e ∈ F.activeEdges})
     (pref : List (Edge V)) (prefixTs : List ℝ)
@@ -592,7 +592,7 @@ theorem mixedPartialList_cons_twoParamInterp_eq_allBranchesBoundaryExpansion_chi
         F pref prefixTs top ρ)
     {t : ℝ} (ht : t ∈ Set.uIcc 0 top) :
     mixedPartialList (e.val :: pref.reverse) ρ
-        (F.twoParamInterp (F.paramsOfOrder pref prefixTs) t) =
+        (F.interpWithFill (F.paramsOfOrder pref prefixTs) t) =
       allBranchesBoundaryExpansion choices
         (choices F e).forest.activeEdges.card
         (choices F e).forest (pref ++ [e.val])
@@ -637,23 +637,23 @@ theorem mixedPartialList_cons_twoParamInterp_eq_allBranchesBoundaryExpansion_chi
     allBranchesAnalytic_of_le choices hchild_le (hchild e t ht)
   calc
     mixedPartialList (e.val :: pref.reverse) ρ
-        (F.twoParamInterp (F.paramsOfOrder pref prefixTs) t) =
+        (F.interpWithFill (F.paramsOfOrder pref prefixTs) t) =
       partialDeriv e.val (mixedPartialList pref.reverse ρ)
-        (F.twoParamInterp (F.paramsOfOrder pref prefixTs) t) := by
+        (F.interpWithFill (F.paramsOfOrder pref prefixTs) t) := by
         rw [mixedPartialList_cons_apply]
     _ =
       mixedPartialList (e.val :: pref.reverse) ρ
-        ((choices F e).forest.twoParamInterp
+        ((choices F e).forest.interpWithFill
           ((choices F e).extension.extendParam
             (F.paramsOfOrder pref prefixTs) t) t) := by
         exact
-          EdgeExtension.mixedPartialList_cons_twoParamInterp_eq_extension
+          EdgeExtension.mixedPartialList_cons_interpWithFill_eq_extension
             ((choices F e).extension) pref.reverse
             (F.paramsOfOrder pref prefixTs) ρ
             (hbound t ht)
     _ =
       mixedPartialList (pref ++ [e.val]).reverse ρ
-        ((choices F e).forest.twoParamInterp
+        ((choices F e).forest.interpWithFill
           ((choices F e).forest.paramsOfOrder (pref ++ [e.val])
             (prefixTs ++ [t])) t) := by
         rw [horder, ← hparam]
@@ -663,7 +663,7 @@ theorem mixedPartialList_cons_twoParamInterp_eq_allBranchesBoundaryExpansion_chi
         (choices F e).forest (pref ++ [e.val])
         (prefixTs ++ [t]) t ρ := by
         exact
-          mixedPartialList_twoParamInterp_eq_allBranchesBoundaryExpansion_activeEdges_card
+          mixedPartialList_interpWithFill_eq_allBranchesBoundaryExpansion_activeEdges_card
             choices (choices F e).forest (pref ++ [e.val])
             (prefixTs ++ [t]) t ρ hprefChild hprefixTsChild
             hchildExactAnalytic
@@ -701,14 +701,14 @@ theorem intervalIntegrable_allBranchesBoundaryExpansion_activeEdges_card_child
   have ht_uIcc : t ∈ Set.uIcc 0 top :=
     Set.uIoc_subset_uIcc ht
   exact
-    mixedPartialList_cons_twoParamInterp_eq_allBranchesBoundaryExpansion_child
+    mixedPartialList_cons_interpWithFill_eq_allBranchesBoundaryExpansion_child
       choices F e pref prefixTs hpref hprefixTs top ρ hanalyticExact
       ht_uIcc
 
 /--
 Integral form of the parent-summand/child-boundary identification.
 -/
-theorem integral_mixedPartialList_cons_twoParamInterp_eq_integral_allBranchesBoundaryExpansion_child
+theorem integral_mixedPartialList_cons_interpWithFill_eq_integral_allBranchesBoundaryExpansion_child
     (choices : ActiveExtensionChoice V)
     (F : Forest V) (e : {e // e ∈ F.activeEdges})
     (pref : List (Edge V)) (prefixTs : List ℝ)
@@ -720,7 +720,7 @@ theorem integral_mixedPartialList_cons_twoParamInterp_eq_integral_allBranchesBou
         F pref prefixTs top ρ) :
     (∫ t in 0..top,
         mixedPartialList (e.val :: pref.reverse) ρ
-          (F.twoParamInterp (F.paramsOfOrder pref prefixTs) t)) =
+          (F.interpWithFill (F.paramsOfOrder pref prefixTs) t)) =
       ∫ t in 0..top,
         allBranchesBoundaryExpansion choices
           (choices F e).forest.activeEdges.card
@@ -729,15 +729,15 @@ theorem integral_mixedPartialList_cons_twoParamInterp_eq_integral_allBranchesBou
   apply intervalIntegral.integral_congr
   intro t ht
   exact
-    mixedPartialList_cons_twoParamInterp_eq_allBranchesBoundaryExpansion_child
+    mixedPartialList_cons_interpWithFill_eq_allBranchesBoundaryExpansion_child
       choices F e pref prefixTs hpref hprefixTs top ρ hanalytic ht
 
 /--
-Arbitrary-node exact-depth recursion: the current two-parameter remainder is
+Arbitrary-node exact-depth recursion: the current fill-parameter remainder is
 the local boundary sector plus exact-depth boundary subtrees below all active
 children.
 -/
-theorem mixedPartialList_twoParamInterp_eq_standardInterp_add_sum_allBranchesBoundaryExpansion
+theorem mixedPartialList_interpWithFill_eq_standardInterp_add_sum_allBranchesBoundaryExpansion
     (choices : ActiveExtensionChoice V)
     (F : Forest V) (pref : List (Edge V)) (prefixTs : List ℝ)
     (top : ℝ) (ρ : (Edge V → ℝ) → ℝ)
@@ -747,7 +747,7 @@ theorem mixedPartialList_twoParamInterp_eq_standardInterp_add_sum_allBranchesBou
       allBranchesAnalytic choices F.activeEdges.card
         F pref prefixTs top ρ) :
     mixedPartialList pref.reverse ρ
-        (F.twoParamInterp (F.paramsOfOrder pref prefixTs) top) =
+        (F.interpWithFill (F.paramsOfOrder pref prefixTs) top) =
       mixedPartialList pref.reverse ρ
         (F.standardInterp (F.paramsOfOrder pref prefixTs)) +
         Finset.sum F.activeEdges.attach
@@ -756,7 +756,7 @@ theorem mixedPartialList_twoParamInterp_eq_standardInterp_add_sum_allBranchesBou
               (choices F e).forest.activeEdges.card
               (choices F e).forest (pref ++ [e.val])
               (prefixTs ++ [t]) t ρ) := by
-  rw [mixedPartialList_twoParamInterp_eq_allBranchesBoundaryExpansion_activeEdges_card
+  rw [mixedPartialList_interpWithFill_eq_allBranchesBoundaryExpansion_activeEdges_card
     choices F pref prefixTs top ρ hpref hprefixTs hanalytic]
   rw [allBranchesBoundaryExpansion_activeEdges_card_eq_standard_add_sum]
 
@@ -772,10 +772,10 @@ theorem rho_oneConfig_eq_allBranchesExpansion_empty
     ρ oneConfig =
       allBranchesExpansion choices n (Forest.empty V) [] [] 1 ρ := by
   have h :=
-    mixedPartialList_twoParamInterp_eq_allBranchesExpansion
+    mixedPartialList_interpWithFill_eq_allBranchesExpansion
       choices n (Forest.empty V) [] [] 1 ρ
       (by simp [Forest.empty_edges]) rfl hanalytic
-  simpa [paramsOfOrder_empty, emptyParam_twoParamInterp_one] using h
+  simpa [paramsOfOrder_empty, emptyParam_interpWithFill_one] using h
 
 /--
 Root all-branches identity at the canonical active depth, with the expansion
@@ -887,7 +887,7 @@ One active-edge summand, after exact-depth all-branches expansion below that
 edge, is the integral of the child's local boundary sector plus its recursive
 exact-depth child subtrees.
 -/
-theorem integral_mixedPartialList_cons_twoParamInterp_eq_integral_child_standard_add_sum
+theorem integral_mixedPartialList_cons_interpWithFill_eq_integral_child_standard_add_sum
     (choices : ActiveExtensionChoice V)
     (F : Forest V) (e : {e // e ∈ F.activeEdges})
     (pref : List (Edge V)) (prefixTs : List ℝ)
@@ -899,7 +899,7 @@ theorem integral_mixedPartialList_cons_twoParamInterp_eq_integral_child_standard
         F pref prefixTs top ρ) :
     (∫ t in 0..top,
         mixedPartialList (e.val :: pref.reverse) ρ
-          (F.twoParamInterp (F.paramsOfOrder pref prefixTs) t)) =
+          (F.interpWithFill (F.paramsOfOrder pref prefixTs) t)) =
       ∫ t in 0..top,
         (mixedPartialList (pref ++ [e.val]).reverse ρ
           ((choices F e).forest.standardInterp
@@ -912,7 +912,7 @@ theorem integral_mixedPartialList_cons_twoParamInterp_eq_integral_child_standard
               (choices (choices F e).forest e').forest
               ((pref ++ [e.val]) ++ [e'.val])
               ((prefixTs ++ [t]) ++ [s]) s ρ)) := by
-  rw [integral_mixedPartialList_cons_twoParamInterp_eq_integral_allBranchesBoundaryExpansion_child
+  rw [integral_mixedPartialList_cons_interpWithFill_eq_integral_allBranchesBoundaryExpansion_child
     choices F e pref prefixTs hpref hprefixTs top ρ hanalytic]
   exact
     integral_allBranchesBoundaryExpansion_child_eq_integral_standard_add_sum

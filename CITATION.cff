@@ -20,7 +20,6 @@ keywords:
   - cluster expansions
   - constructive field theory
 license: Apache-2.0
-# TODO: confirm repository-code on GitHub creation and add the Zenodo DOI if minted.
 repository-code: "https://github.com/scottnarmstrong/BKARForestFormula"
 references:
   - type: article

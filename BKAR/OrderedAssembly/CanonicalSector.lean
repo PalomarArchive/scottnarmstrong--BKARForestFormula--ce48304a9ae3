@@ -1,0 +1,242 @@
+import BKAR.OrderedAssembly.ChosenGrowth
+import BKAR.CubePartition.SimplexSector.Finite
+
+section TypeclassCache
+
+variable (V : Type*) [Fintype V] [DecidableEq V]
+
+private instance : Fintype V := inferInstance
+private instance : DecidableEq V := inferInstance
+
+end TypeclassCache
+
+noncomputable section
+
+namespace BKAR
+
+namespace Forest
+
+open MeasureTheory
+
+variable {V : Type*} [Fintype V] [DecidableEq V]
+
+namespace OrderedGrowth
+
+variable {G : Forest V} {order : List (Edge V)}
+
+/--
+An empty-start ordered-growth sector can be read directly as a finite ordered
+simplex integral of the branch integrand carried by the growth certificate.
+-/
+theorem orderedCubeSectorContribution_eq_integral_branchIntegrand_emptyStart
+    (growth : OrderedGrowth (Forest.empty V) order G)
+    (ρ : (Edge V → ℝ) → ℝ) :
+    G.orderedCubeSectorContribution order ρ =
+      ∫ ts in orderedFinSimplex order.length,
+        growth.branchIntegrand emptyParam ρ (List.ofFn ts) := by
+  have horder : order ∈ G.edgeOrders :=
+    growth.order_mem_edgeOrders_emptyStart
+  rw [G.orderedCubeSectorContribution_eq_orderedFinSimplexIntegral horder ρ]
+  apply setIntegral_congr_fun (measurableSet_orderedFinSimplex order.length)
+  intro ts _hts
+  change
+    mixedPartialList order.reverse ρ
+        (G.standardInterp ((G.orderMeasurableEquivOfOrder horder).symm ts)) =
+      growth.branchIntegrand emptyParam ρ (List.ofFn ts)
+  rw [growth.branchIntegrand_def_standardInterp]
+  rw [growth.params_emptyStart_eq_paramsOfOrder_of_length (by simp)]
+  rw [G.paramsOfOrder_ofFn_eq_orderMeasurableEquiv_symm horder ts]
+
+end OrderedGrowth
+
+/--
+Finite-sector normal form for the reached support/order forest, expressed via
+its concrete chosen-growth branch integrand.
+-/
+theorem reachedForestForSupportOrder_orderedCubeSectorContribution_eq_integral_branchIntegrand
+    (choices : ActiveExtensionChoice V)
+    (I : ForestIndex V)
+    (order : {order : List (Edge V) // order ∈ edgeSetOrders I.edges})
+    (ρ : (Edge V → ℝ) → ℝ) :
+    (reachedForestForSupportOrder choices I order).orderedCubeSectorContribution
+        order.val ρ =
+      ∫ ts in orderedFinSimplex order.val.length,
+        (reachedForestForSupportOrder_orderedGrowth choices I order).branchIntegrand
+          emptyParam ρ (List.ofFn ts) :=
+  OrderedGrowth.orderedCubeSectorContribution_eq_integral_branchIntegrand_emptyStart
+    (reachedForestForSupportOrder_orderedGrowth choices I order) ρ
+
+/--
+Finite-coordinate form of the reached support/order cube sector, written
+directly with the reached forest's ordered-sector integrand.
+-/
+theorem reachedForestForSupportOrder_orderedCubeSectorContribution_eq_orderedFinSimplexIntegral
+    (choices : ActiveExtensionChoice V)
+    (I : ForestIndex V)
+    (order : {order : List (Edge V) // order ∈ edgeSetOrders I.edges})
+    (ρ : (Edge V → ℝ) → ℝ) :
+    (reachedForestForSupportOrder choices I order).orderedCubeSectorContribution
+        order.val ρ =
+      ∫ ts in orderedFinSimplex order.val.length,
+        mixedPartialList order.val.reverse ρ
+          ((reachedForestForSupportOrder choices I order).standardInterp
+            ((Forest.orderMeasurableEquivOfOrder
+                (reachedForestForSupportOrder choices I order)
+                (reachedForestForSupportOrder_order_mem_edgeOrders
+                  choices I order)).symm ts)) :=
+  (reachedForestForSupportOrder choices I order)
+    |>.orderedCubeSectorContribution_eq_orderedFinSimplexIntegral
+      (reachedForestForSupportOrder_order_mem_edgeOrders choices I order) ρ
+
+/--
+Per-sector F2 bridge for the root support/order fiber: the recursive ordered
+simplex contribution is the corresponding closed cube-sector integral of the
+rich forest reached by following that same support order.
+-/
+theorem rootBoundarySupportOrderContribution_eq_reachedForestForSupportOrder_orderedCubeSectorContribution
+    (choices : ActiveExtensionChoice V)
+    (I : ForestIndex V)
+    (order : {order : List (Edge V) // order ∈ edgeSetOrders I.edges})
+    (ρ : (Edge V → ℝ) → ℝ) (hρ : BKARContDiff ρ) :
+    rootBoundarySupportOrderContribution choices ρ I order.val =
+      (reachedForestForSupportOrder choices I order).orderedCubeSectorContribution
+        order.val ρ := by
+  rw [rootBoundarySupportOrderContribution_eq_reachedForestForSupportOrder
+    choices I order ρ]
+  exact
+    (reachedForestForSupportOrder choices I order)
+      |>.orderedContribution_eq_orderedCubeSectorContribution_of_contDiff
+        (reachedForestForSupportOrder_order_mem_edgeOrders choices I order)
+        ρ hρ
+
+/--
+Finite-sector normal form for the canonical reached representative in its
+canonical order.
+-/
+theorem canonicalReachedForestForSupport_orderedCubeSectorContribution_eq_integral_branchIntegrand
+    (choices : ActiveExtensionChoice V) (I : ForestIndex V)
+    (ρ : (Edge V → ℝ) → ℝ) :
+    (canonicalReachedForestForSupport choices I).orderedCubeSectorContribution
+        I.canonicalOrder.val ρ =
+      ∫ ts in orderedFinSimplex I.canonicalOrder.val.length,
+        (canonicalReachedForestForSupport_orderedGrowth choices I).branchIntegrand
+          emptyParam ρ (List.ofFn ts) :=
+  OrderedGrowth.orderedCubeSectorContribution_eq_integral_branchIntegrand_emptyStart
+    (canonicalReachedForestForSupport_orderedGrowth choices I) ρ
+
+/--
+Finite-coordinate form of the canonical reached representative's sector for
+an arbitrary order of the same support.
+-/
+theorem canonicalReachedForestForSupport_orderedCubeSectorContribution_eq_orderedFinSimplexIntegral
+    (choices : ActiveExtensionChoice V) (I : ForestIndex V)
+    (order : {order : List (Edge V) // order ∈ edgeSetOrders I.edges})
+    (ρ : (Edge V → ℝ) → ℝ) :
+    (canonicalReachedForestForSupport choices I).orderedCubeSectorContribution
+        order.val ρ =
+      ∫ ts in orderedFinSimplex order.val.length,
+        mixedPartialList order.val.reverse ρ
+          ((canonicalReachedForestForSupport choices I).standardInterp
+            ((Forest.orderMeasurableEquivOfOrder
+                (canonicalReachedForestForSupport choices I)
+                (canonicalReachedForestForSupport_order_mem_edgeOrders
+                  choices I order.property)).symm ts)) :=
+  (canonicalReachedForestForSupport choices I)
+    |>.orderedCubeSectorContribution_eq_orderedFinSimplexIntegral
+      (canonicalReachedForestForSupport_order_mem_edgeOrders
+        choices I order.property) ρ
+
+/--
+The reached forest for a support/order and the canonical reached
+representative have the same finite-coordinate interpolation point on that
+support/order sector.
+-/
+theorem reachedForestForSupportOrder_standardInterp_orderMeasurableEquiv_symm_eq_canonical
+    (choices : ActiveExtensionChoice V)
+    (I : ForestIndex V)
+    (order : {order : List (Edge V) // order ∈ edgeSetOrders I.edges})
+    (ts : Fin order.val.length → ℝ) :
+    (reachedForestForSupportOrder choices I order).standardInterp
+        ((Forest.orderMeasurableEquivOfOrder
+            (reachedForestForSupportOrder choices I order)
+            (reachedForestForSupportOrder_order_mem_edgeOrders
+              choices I order)).symm ts) =
+      (canonicalReachedForestForSupport choices I).standardInterp
+        ((Forest.orderMeasurableEquivOfOrder
+            (canonicalReachedForestForSupport choices I)
+            (canonicalReachedForestForSupport_order_mem_edgeOrders
+              choices I order.property)).symm ts) := by
+  let F : Forest V := reachedForestForSupportOrder choices I order
+  let G : Forest V := canonicalReachedForestForSupport choices I
+  have hForder : order.val ∈ F.edgeOrders := by
+    simpa [F] using reachedForestForSupportOrder_order_mem_edgeOrders choices I order
+  have hGorder : order.val ∈ G.edgeOrders := by
+    simpa [G] using
+      canonicalReachedForestForSupport_order_mem_edgeOrders
+        choices I order.property
+  have hedges : F.edges = G.edges := by
+    simp [F, G, reachedForestForSupportOrder_edges,
+      canonicalReachedForestForSupport_edges]
+  change
+    F.standardInterp
+        ((F.orderMeasurableEquivOfOrder hForder).symm ts) =
+      G.standardInterp
+        ((G.orderMeasurableEquivOfOrder hGorder).symm ts)
+  rw [← F.paramsOfOrder_ofFn_eq_orderMeasurableEquiv_symm hForder ts]
+  rw [← G.paramsOfOrder_ofFn_eq_orderMeasurableEquiv_symm hGorder ts]
+  exact F.standardInterp_paramsOfOrder_eq_of_edges_eq G hedges
+    order.val (List.ofFn ts)
+
+/--
+Pointwise finite-sector integrands agree after replacing the support/order
+reached forest by the canonical reached representative.
+-/
+theorem reachedForestForSupportOrder_orderedFinSectorIntegrand_eq_canonical
+    (choices : ActiveExtensionChoice V)
+    (I : ForestIndex V)
+    (order : {order : List (Edge V) // order ∈ edgeSetOrders I.edges})
+    (ρ : (Edge V → ℝ) → ℝ)
+    (ts : Fin order.val.length → ℝ) :
+    mixedPartialList order.val.reverse ρ
+        ((reachedForestForSupportOrder choices I order).standardInterp
+          ((Forest.orderMeasurableEquivOfOrder
+              (reachedForestForSupportOrder choices I order)
+              (reachedForestForSupportOrder_order_mem_edgeOrders
+                choices I order)).symm ts)) =
+      mixedPartialList order.val.reverse ρ
+        ((canonicalReachedForestForSupport choices I).standardInterp
+          ((Forest.orderMeasurableEquivOfOrder
+              (canonicalReachedForestForSupport choices I)
+              (canonicalReachedForestForSupport_order_mem_edgeOrders
+                choices I order.property)).symm ts)) :=
+  congrArg (mixedPartialList order.val.reverse ρ)
+    (reachedForestForSupportOrder_standardInterp_orderMeasurableEquiv_symm_eq_canonical
+      choices I order ts)
+
+/--
+Sectorwise canonicalization: the closed cube-sector contribution of the rich
+forest reached by a support/order equals the same ordered sector of the
+canonical reached representative for that support.
+-/
+theorem reachedForestForSupportOrder_orderedCubeSectorContribution_eq_canonical
+    (choices : ActiveExtensionChoice V)
+    (I : ForestIndex V)
+    (order : {order : List (Edge V) // order ∈ edgeSetOrders I.edges})
+    (ρ : (Edge V → ℝ) → ℝ) :
+    (reachedForestForSupportOrder choices I order).orderedCubeSectorContribution
+        order.val ρ =
+      (canonicalReachedForestForSupport choices I).orderedCubeSectorContribution
+        order.val ρ := by
+  rw [reachedForestForSupportOrder_orderedCubeSectorContribution_eq_orderedFinSimplexIntegral
+    choices I order ρ]
+  rw [canonicalReachedForestForSupport_orderedCubeSectorContribution_eq_orderedFinSimplexIntegral
+    choices I order ρ]
+  apply setIntegral_congr_fun (measurableSet_orderedFinSimplex order.val.length)
+  intro ts _hts
+  exact
+    reachedForestForSupportOrder_orderedFinSectorIntegrand_eq_canonical
+      choices I order ρ ts
+
+end Forest
+
+end BKAR

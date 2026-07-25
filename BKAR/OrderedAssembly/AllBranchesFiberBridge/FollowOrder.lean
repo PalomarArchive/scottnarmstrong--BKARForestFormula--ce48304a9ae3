@@ -1,13 +1,13 @@
 import BKAR.OrderedAssembly.AllBranchesFibers
 
-section TypeclassCache
+/-! # Following a prescribed order through the choice system
 
-variable (V : Type*) [Fintype V] [DecidableEq V]
-
-private instance : Fintype V := inferInstance
-private instance : DecidableEq V := inferInstance
-
-end TypeclassCache
+Defines `ChosenGrowth`, the ordered growth that follows exactly the active
+extensions selected by a fixed `ActiveExtensionChoice`, and the partial
+function `followOrder` attempting to realize a prescribed edge order as
+such a growth.  Every chosen growth arises this way, giving the canonical
+realization of a support/order fiber used by the fiber bridge.
+-/
 
 noncomputable section
 

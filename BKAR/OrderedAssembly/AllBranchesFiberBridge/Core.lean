@@ -1,13 +1,13 @@
 import BKAR.OrderedAssembly.AllBranchesFiberBridge.FollowOrder
 
-section TypeclassCache
+/-! # The fiber bridge: core identities
 
-variable (V : Type*) [Fintype V] [DecidableEq V]
-
-private instance : Fintype V := inferInstance
-private instance : DecidableEq V := inferInstance
-
-end TypeclassCache
+Identifies the boundary support/order tree fibers with intrinsic ordered
+contributions: a fiber unfolds into an integral over its child fibers,
+vanishes unless the order enumerates the support and follows active
+extensions, and, when `followOrder` succeeds, the root fiber equals the
+recursive ordered contribution of the reached forest.
+-/
 
 noncomputable section
 

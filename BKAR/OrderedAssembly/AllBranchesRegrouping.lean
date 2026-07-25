@@ -1,13 +1,13 @@
 import BKAR.OrderedAssembly.AllBranches
 
-section TypeclassCache
+/-! # Regrouping the all-branches expansion by support and order
 
-variable (V : Type*) [Fintype V] [DecidableEq V]
-
-private instance : Fintype V := inferInstance
-private instance : DecidableEq V := inferInstance
-
-end TypeclassCache
+Regroups one level of the all-branches expansion by the support reached and
+the order followed: defines the local boundary support and support/order
+contributions and proves the finite regrouping identities expressing the
+expansion's boundary terms as sums over supports and their enumerating
+orders.
+-/
 
 noncomputable section
 

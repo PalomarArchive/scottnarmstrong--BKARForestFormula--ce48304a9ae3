@@ -5,8 +5,9 @@ import BKAR.ThresholdComponents
 /-!
 # Finite layer-cake decomposition for BKAR threshold components
 
-This file proves the scalar combinatorial layer behind the component-form
-argument in Section 3.2.  For a BKAR forest point `lambda = F.standardInterp u`,
+This file proves the scalar combinatorial layer behind component-form
+arguments for the BKAR forest interpolation formula (see `BKAR.Formula`).
+For a BKAR forest point `lambda = F.standardInterp u`,
 the finitely many values of `lambda`, together with `0` and `1`, determine a
 finite set of threshold levels.  The jumps between consecutive levels form
 nonnegative weights, and the weighted sum of threshold-component indicators

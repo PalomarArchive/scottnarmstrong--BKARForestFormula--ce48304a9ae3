@@ -4,14 +4,18 @@ import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import BKAR.PartialDeriv
 
-section TypeclassCache
+/-! # The global smoothness hypothesis
 
-variable (V : Type*) [Fintype V] [DecidableEq V]
+Defines `BKARContDiff ρ`, the hypothesis that `ρ` is `C^∞` on the finite
+edge-coupling space, and derives from it the analytic facts consumed by the
+proof of the BKAR forest interpolation formula (see `BKAR.Formula`):
+continuity and differentiability of iterated mixed partials, and
+integrability of the integrands appearing in the induction.
 
-private instance : Fintype V := inferInstance
-private instance : DecidableEq V := inferInstance
-
-end TypeclassCache
+The classical formula requires only finitely many derivatives (`C^{|V|-1}`
+suffices); assuming `C^∞` is a deliberate strengthening of the hypothesis
+that keeps the analytic bookkeeping uniform in the induction.
+-/
 
 namespace BKAR
 

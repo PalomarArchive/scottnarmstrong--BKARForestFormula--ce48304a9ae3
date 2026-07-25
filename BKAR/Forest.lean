@@ -5,14 +5,18 @@ import Mathlib.Data.Fintype.Prod
 import Mathlib.Data.Fintype.Quotient
 import Mathlib.Data.Sym.Sym2
 
-section TypeclassCache
+/-! # Forests on a finite vertex set
 
-variable (V : Type*) [Fintype V] [DecidableEq V]
-
-private instance : Fintype V := inferInstance
-private instance : DecidableEq V := inferInstance
-
-end TypeclassCache
+Combinatorial foundation for the BKAR forest interpolation formula (see
+`BKAR.Formula`).  Defines `Edge V`, the off-diagonal unordered pairs of a
+finite vertex type `V` (edges of the complete graph on `V`); simple paths
+along an edge set; the acyclicity predicate `IsAcyclicEdgeSet`; the
+acyclicity API `AcyclicEdgeSetData` (component relation, canonical simple
+paths, path uniqueness); the index type `ForestIndex V` of acyclic edge
+sets, over which the final forest sum ranges; and the working type
+`Forest V`, an acyclic edge set packaged with its path API and the one-edge
+extension characterization.
+-/
 
 namespace BKAR
 

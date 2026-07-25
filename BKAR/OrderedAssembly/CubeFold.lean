@@ -1,14 +1,15 @@
 import BKAR.CubePartition.MeasureSmoothness
 import BKAR.OrderedAssembly.CanonicalSector
 
-section TypeclassCache
+/-! # Folding sectors into cube contributions
 
-variable (V : Type*) [Fintype V] [DecidableEq V]
-
-private instance : Fintype V := inferInstance
-private instance : DecidableEq V := inferInstance
-
-end TypeclassCache
+Sums the closed ordered cube-sector contributions over all enumerations of
+a support and identifies the result with the ordinary cube contribution of
+the canonical reached forest, which depends only on the underlying edge set
+and not on the choice system.  This is the final fold from per-order
+sectors to the one-cube-integral-per-forest form of the BKAR forest
+interpolation formula (see `BKAR.Formula`).
+-/
 
 noncomputable section
 

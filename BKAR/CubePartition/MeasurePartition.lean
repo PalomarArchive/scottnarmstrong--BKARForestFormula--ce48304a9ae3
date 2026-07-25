@@ -1,14 +1,16 @@
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import BKAR.CubePartition.CubeIntegral
 
-section TypeclassCache
+/-! # Almost-everywhere disjointness of the ordered sectors
 
-variable (V : Type*) [Fintype V] [DecidableEq V]
-
-private instance : Fintype V := inferInstance
-private instance : DecidableEq V := inferInstance
-
-end TypeclassCache
+The measure-theoretic half of the unit-cube partition step: coordinate
+collision hyperplanes are Lebesgue-null, distinct ordered sectors meet only
+in collisions, hence the sectors are pairwise almost-everywhere disjoint
+and the integral of an integrable function over the unit cube is the sum of
+its sector integrals.  This justifies folding the per-order sector
+integrals of the BKAR forest interpolation formula (see `BKAR.Formula`)
+into one cube integral.
+-/
 
 noncomputable section
 
@@ -283,7 +285,7 @@ theorem measurableSet_orderedCubeSimplex
     (F.measurableSet_orderedSimplexParams_map_paramValue order measurable_const)
 
 /--
-Almost-disjoint F1 integral partition: once the closed sectors are
+Almost-disjoint integral partition of the unit cube: once the closed sectors are
 measurable and the integrand is integrable on the cube, the integral over the
 unit cube is the sum of the sector integrals. The a.e. disjointness comes from
 the collision-hyperplane theorem above.

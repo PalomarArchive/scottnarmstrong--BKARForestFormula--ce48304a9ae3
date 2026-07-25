@@ -2,14 +2,18 @@ import Mathlib.Data.List.Sort
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import BKAR.CubePartition.Orders
 
-section TypeclassCache
+/-! # The unit cube and its ordered sectors
 
-variable (V : Type*) [Fintype V] [DecidableEq V]
-
-private instance : Fintype V := inferInstance
-private instance : DecidableEq V := inferInstance
-
-end TypeclassCache
+Defines the unit cube `[0,1]^{E(F)}` of a forest's edge parameters and, for
+each enumeration of the edge set, the closed ordered sector
+`orderedCubeSimplex` of parameter points whose coordinates decrease along
+that order.  Proves that ordered-simplex parameter lists land in the
+matching sector and that the sectors cover the cube: the unit cube is the
+union of its canonical ordered sectors.  This is the set-level part of the
+unit-cube partition step, which folds per-order sectors into the single
+cube integral of the BKAR forest interpolation formula (see
+`BKAR.Formula`).
+-/
 
 noncomputable section
 
@@ -143,7 +147,8 @@ theorem map_paramValue_paramsOfOrder_eq_of_mem_edgeOrders
       hlen
 
 /--
-F2 set-level bridge: ordered-simplex coordinates, sent into cube coordinates
+Set-level simplex-sector bridge: ordered-simplex coordinates, sent into cube
+coordinates
 by `paramsOfOrder`, land in the ordered cube sector for the same canonical
 edge order.
 -/
@@ -189,7 +194,8 @@ theorem orderedSimplexParams_map_paramValue_of_pairwise_ge
               exact (List.pairwise_cons.mp hpair).1 e' he')
 
 /--
-F1 set-level cube cover: every point of the unit cube lies in at least one
+Set-level cube cover for the unit-cube partition step: every point of the
+unit cube lies in at least one
 ordered cube sector indexed by a canonical edge order.
 -/
 theorem exists_mem_edgeOrders_and_mem_orderedCubeSimplex_of_mem_unitCube
@@ -245,9 +251,10 @@ theorem iUnion_orderedCubeSimplex_subset_unitCube (F : Forest V) :
   exact F.orderedCubeSimplex_subset_unitCube order.val hsector
 
 /--
-F1 set-level partition cover: the unit cube is the union of its canonical
+Set-level partition cover: the unit cube is the union of its canonical
 ordered cube sectors. Pairwise disjointness only holds away from coordinate
-collision hyperplanes, which is the remaining measure-zero part of F1.
+collision hyperplanes, which is the remaining measure-zero part of the
+unit-cube partition step.
 -/
 theorem unitCube_eq_iUnion_orderedCubeSimplex (F : Forest V) :
     F.unitCube =

@@ -2,14 +2,16 @@ import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Pi
 import BKAR.Interpolation
 
-section TypeclassCache
+/-! # Coordinate partial derivatives on the edge-coupling space
 
-variable (V : Type*) [Fintype V] [DecidableEq V]
-
-private instance : Fintype V := inferInstance
-private instance : DecidableEq V := inferInstance
-
-end TypeclassCache
+First-order calculus for functions `ρ : (Edge V → ℝ) → ℝ` of the
+edge-coupling variables.  Defines the coordinate update `updateCoord`, the
+coordinate basis directions `edgeBasis`, the single-coordinate partial
+derivative `partialDeriv`, iterated mixed partials along a list of edges
+(`mixedPartialList`), and the unordered forest mixed partial `mixedPartial`
+appearing in the integrand of the BKAR forest interpolation formula (see
+`BKAR.Formula`).
+-/
 
 namespace BKAR
 

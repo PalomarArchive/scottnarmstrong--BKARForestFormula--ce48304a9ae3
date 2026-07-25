@@ -2,14 +2,16 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import BKAR.ForestGraph
 import BKAR.Differential
 
-section TypeclassCache
+/-! # The one-edge expansion step
 
-variable (V : Type*) [Fintype V] [DecidableEq V]
-
-private instance : Fintype V := inferInstance
-private instance : DecidableEq V := inferInstance
-
-end TypeclassCache
+The fundamental-theorem-of-calculus step of the forest induction: for a
+one-edge extension of a forest, differentiating the interpolation family in
+the new edge parameter and integrating over `[0, 1]` splits a contribution
+into a boundary term and a contribution of the extended forest.  Packages
+extensions along active edges as `ActiveExtension` and proves the
+derivative and integrability lemmas consumed by the recursion behind the
+BKAR forest interpolation formula (see `BKAR.Formula`).
+-/
 
 namespace BKAR
 

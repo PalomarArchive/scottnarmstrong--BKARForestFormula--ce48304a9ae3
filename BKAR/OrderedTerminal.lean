@@ -1,13 +1,13 @@
 import BKAR.OrderedBranch
 
-section TypeclassCache
+/-! # One-edge growths and their branch integrals
 
-variable (V : Type*) [Fintype V] [DecidableEq V]
-
-private instance : Fintype V := inferInstance
-private instance : DecidableEq V := inferInstance
-
-end TypeclassCache
+A base case of the ordered recursion: the one-edge ordered growth
+`singletonGrowth` determined by a chosen active extension, and the
+identification of its branch integral with a single interval integral of
+the partial derivative along the interpolation family, when the extended
+forest has no active edges left.
+-/
 
 noncomputable section
 

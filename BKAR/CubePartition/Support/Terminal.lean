@@ -1,13 +1,14 @@
 import BKAR.CubePartition.Support.Contribution
 
-section TypeclassCache
+/-! # Vanishing and base cases for support/order contributions
 
-variable (V : Type*) [Fintype V] [DecidableEq V]
-
-private instance : Fintype V := inferInstance
-private instance : DecidableEq V := inferInstance
-
-end TypeclassCache
+Support/order contributions vanish unless the order enumerates the support;
+contributions with empty order or empty support degenerate as expected; and
+one-edge supports are characterized.  Together with the unfolding of a
+nonempty order into an integral of tail branch integrals, these are the
+boundary cases closing the support/order recursion of the BKAR forest
+interpolation formula (see `BKAR.Formula`).
+-/
 
 noncomputable section
 

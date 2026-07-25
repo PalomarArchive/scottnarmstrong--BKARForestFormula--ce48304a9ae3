@@ -1,13 +1,16 @@
 import BKAR.CubePartition.SimplexSector
 
-section TypeclassCache
+/-! # Simplex-sector conversion: arbitrary order
 
-variable (V : Type*) [Fintype V] [DecidableEq V]
-
-private instance : Fintype V := inferInstance
-private instance : DecidableEq V := inferInstance
-
-end TypeclassCache
+The general case of the simplex-sector conversion.  Develops the standard
+ordered simplices in `Fin n → ℝ` (measurability, compactness, head/tail
+decomposition), transports set integrals over ordered cube sectors through
+the ordered coordinate equivalences, proves that for continuous integrands
+the recursive nested simplex integral equals the set integral over the
+closed finite ordered simplex, and concludes that under the global
+smoothness hypothesis every recursive ordered contribution equals the
+corresponding closed ordered cube-sector contribution.
+-/
 
 noncomputable section
 
@@ -549,7 +552,7 @@ theorem orderedContribution_eq_orderedSimplexIntegral_orderMeasurableEquiv_symm
 /--
 Measure transport for arbitrary canonical orders, now for integrands written
 on forest cube coordinates. This is the sector-side form needed by the final
-F2 theorem.
+simplex-sector conversion theorem.
 -/
 theorem setIntegral_orderedCubeSimplex_eq_orderedFinSimplex_symm
     (F : Forest V) {order : List (Edge V)} (horder : order ∈ F.edgeOrders)
@@ -639,7 +642,8 @@ theorem integrableOn_orderedFinSimplex_orderedCubeSectorIntegrand
 
 omit [Fintype V] in
 /--
-Finite-dimensional F2 analytic core: for continuous integrands, the recursive
+Finite-dimensional analytic core of the simplex-sector conversion: for
+continuous integrands, the recursive
 ordered simplex integral is the set integral over the closed finite ordered
 simplex with the same top bound.
 -/
@@ -723,7 +727,7 @@ theorem orderedSimplexIntegralAux_eq_setIntegral_orderedFinSimplexWithTop_of_con
         _ = ∫ xs in orderedFinSimplexWithTop top (order.length + 1), G xs := hset.symm
 
 omit [Fintype V] in
-/-- Unit-bound finite-dimensional F2 analytic core. -/
+/-- Unit-bound finite-dimensional analytic core of the simplex-sector conversion. -/
 theorem orderedSimplexIntegral_eq_setIntegral_orderedFinSimplex_of_continuous
     (order : List (Edge V)) (G : (Fin order.length → ℝ) → ℝ)
     (hG : Continuous G) :
@@ -742,7 +746,8 @@ theorem orderedSimplexIntegral_eq_setIntegral_orderedFinSimplex_of_continuous
         rw [orderedFinSimplex_eq_orderedFinSimplexWithTop_one]
 
 /--
-Arbitrary finite-order F2 bridge: under the global BKAR smoothness hypothesis,
+Arbitrary finite-order simplex-sector conversion: under the global BKAR
+smoothness hypothesis,
 the recursive ordered contribution equals the corresponding closed ordered
 cube-sector contribution.
 -/

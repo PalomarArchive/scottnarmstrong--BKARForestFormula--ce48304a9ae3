@@ -1,13 +1,14 @@
 import BKAR.CubePartition.SimplexSector.Equiv
 
-section TypeclassCache
+/-! # Simplex-sector conversion: two edges
 
-variable (V : Type*) [Fintype V] [DecidableEq V]
-
-private instance : Fintype V := inferInstance
-private instance : DecidableEq V := inferInstance
-
-end TypeclassCache
+The two-dimensional case of the simplex-sector conversion, in explicit pair
+coordinates: the ordered pair sector `{0 ≤ t₂ ≤ t₁ ≤ 1}` in `ℝ × ℝ`, its
+identification with the two-edge ordered cube sector through a
+measure-preserving pair coordinate equivalence, and the rewriting of both
+the cube-sector contribution and the recursive nested contribution in these
+coordinates.
+-/
 
 noncomputable section
 
@@ -362,7 +363,8 @@ theorem orderedCubeSimplex_pair_eq_pairMeasurableEquiv_preimage_orderedPairSecto
     (F.ne_of_pair_mem_edgeOrders horder) u]
 
 /--
-Two-edge F2 coordinate transport: integrating over the ordered cube sector is
+Two-edge simplex-sector coordinate transport: integrating over the ordered
+cube sector is
 the same as integrating over the explicit pair-coordinate sector, with the
 integrand pulled back by the inverse coordinate equivalence.
 -/
@@ -401,7 +403,8 @@ theorem setIntegral_orderedCubeSimplex_pair_eq_orderedPairSector
 
 /--
 The two-edge ordered cube contribution, rewritten in explicit pair
-coordinates. This is the sector-side half of the two-dimensional F2 bridge.
+coordinates. This is the sector-side half of the two-dimensional
+simplex-sector bridge.
 -/
 theorem orderedCubeSectorContribution_pair_eq_orderedPairSectorIntegral
     (F : Forest V) {e₁ e₂ : Edge V} (horder : [e₁, e₂] ∈ F.edgeOrders)
@@ -419,7 +422,7 @@ theorem orderedCubeSectorContribution_pair_eq_orderedPairSectorIntegral
 
 /--
 The two-edge recursive ordered contribution in the same explicit pair
-coordinates as the cube-sector contribution. The remaining F2 work is the
+coordinates as the cube-sector contribution. The remaining conversion step is the
 ordinary triangular-domain integral theorem connecting this nested integral to
 the set integral over `orderedPairSector`.
 -/

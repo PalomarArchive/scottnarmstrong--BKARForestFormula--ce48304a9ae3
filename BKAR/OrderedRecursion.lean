@@ -1,13 +1,14 @@
 import BKAR.OrderedTerminal
 
-section TypeclassCache
+/-! # Prepending an active extension to an ordered growth
 
-variable (V : Type*) [Fintype V] [DecidableEq V]
-
-private instance : Fintype V := inferInstance
-private instance : DecidableEq V := inferInstance
-
-end TypeclassCache
+The recursion step on growth certificates: `consGrowth` prepends a chosen
+active extension to an ordered growth of the extended forest, and the
+accompanying lemmas identify the first step, tail data, and branch
+integrals of the resulting growth.  This is the combinatorial engine of the
+inductive proof of the BKAR forest interpolation formula (see
+`BKAR.Formula`).
+-/
 
 noncomputable section
 

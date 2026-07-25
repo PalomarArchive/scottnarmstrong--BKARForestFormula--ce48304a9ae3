@@ -4,14 +4,14 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.MeasureTheory.Integral.Prod
 import BKAR.CubePartition.MeasureSmoothness
 
-section TypeclassCache
+/-! # Simplex-sector conversion: one edge
 
-variable (V : Type*) [Fintype V] [DecidableEq V]
-
-private instance : Fintype V := inferInstance
-private instance : DecidableEq V := inferInstance
-
-end TypeclassCache
+The one-dimensional case of the simplex-sector conversion: for a forest
+with a single edge, the recursive ordered contribution is the set integral
+over `[0, 1]` in the unique cube coordinate, identified through the
+`funUnique` measure-preserving equivalence, and hence equals the closed
+ordered cube-sector contribution.
+-/
 
 noncomputable section
 
@@ -119,7 +119,8 @@ theorem orderedSimplexIntegral_singleton_eq_setIntegral_Icc
   rw [setIntegral_congr_set Ioc_ae_eq_Icc]
 
 /--
-F2 first step for one edge: the recursive ordered contribution is the
+First step of the simplex-sector conversion for one edge: the recursive
+ordered contribution is the
 ordinary set integral over the one-dimensional simplex coordinate. The
 remaining singleton sector bridge is exactly the `funUnique` measure-preserving
 identification of that coordinate with the one-edge cube.
@@ -158,7 +159,8 @@ theorem orderedContribution_singleton_eq_setIntegral_Icc_funUnique
           mixedPartialList [e].reverse ρ (F.standardInterp (φ.symm t)) := rfl
 
 /--
-F2 in the first nontrivial dimension: the nested ordered-simplex integral for
+The simplex-sector conversion in the first nontrivial dimension: the nested
+ordered-simplex integral for
 a one-edge canonical order is exactly the set integral over the corresponding
 closed ordered cube sector.
 -/

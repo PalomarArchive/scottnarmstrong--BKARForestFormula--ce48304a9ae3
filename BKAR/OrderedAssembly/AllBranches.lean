@@ -1,14 +1,16 @@
 import BKAR.CubePartition.Support
 import BKAR.OrderedAssembly.LocalRecursion
 
-section TypeclassCache
+/-! # The all-branches expansion
 
-variable (V : Type*) [Fintype V] [DecidableEq V]
-
-private instance : Fintype V := inferInstance
-private instance : DecidableEq V := inferInstance
-
-end TypeclassCache
+Defines `ActiveExtensionChoice`, a global choice of one-edge forest
+extension at every recursion node (nonempty by construction), and the
+depth-indexed all-branches expansion `allBranchesExpansion` with its
+boundary part and the analytic side conditions `allBranchesAnalytic`
+needed to push it one level deeper.  The mixed partial of the interpolation
+family equals the expansion at every depth — the engine driving the proof
+of the BKAR forest interpolation formula (see `BKAR.Formula`).
+-/
 
 noncomputable section
 

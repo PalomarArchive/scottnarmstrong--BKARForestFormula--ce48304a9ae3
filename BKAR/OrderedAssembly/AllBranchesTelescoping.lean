@@ -1,13 +1,14 @@
 import BKAR.OrderedAssembly.AllBranchesRegrouping
 
-section TypeclassCache
+/-! # Telescoping the recursive boundary remainder
 
-variable (V : Type*) [Fintype V] [DecidableEq V]
-
-private instance : Fintype V := inferInstance
-private instance : DecidableEq V := inferInstance
-
-end TypeclassCache
+Defines the local recursive boundary remainder and the boundary
+support/order tree contribution, and telescopes: after finitely many
+regrouping steps — bounded by the number of active edges — the recursive
+remainder is exhausted, leaving only integrals of boundary tree
+contributions.  This closes the depth induction in the proof of the BKAR
+forest interpolation formula (see `BKAR.Formula`).
+-/
 
 noncomputable section
 

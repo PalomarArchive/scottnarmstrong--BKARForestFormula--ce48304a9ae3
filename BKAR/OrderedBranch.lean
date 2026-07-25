@@ -1,13 +1,15 @@
 import BKAR.OrderedParams
 
-section TypeclassCache
+/-! # Branch integrals along ordered growths
 
-variable (V : Type*) [Fintype V] [DecidableEq V]
-
-private instance : Fintype V := inferInstance
-private instance : DecidableEq V := inferInstance
-
-end TypeclassCache
+For an ordered growth of forests, defines the accumulated derivative order
+(`derivativeOrder`), the interpolation point of a branch (`branchPoint`),
+the branch integrand obtained by applying the corresponding mixed partials,
+and the nested branch integrals `branchIntegralAux` and `branchIntegral`
+over the ordered simplex.  These are the basic objects manipulated by the
+recursion proving the BKAR forest interpolation formula (see
+`BKAR.Formula`).
+-/
 
 noncomputable section
 

@@ -1,13 +1,14 @@
 import BKAR.CubePartition.Branches
 
-section TypeclassCache
+/-! # Growth-order bookkeeping for terminal branches
 
-variable (V : Type*) [Fintype V] [DecidableEq V]
-
-private instance : Fintype V := inferInstance
-private instance : DecidableEq V := inferInstance
-
-end TypeclassCache
+For the terminal branch data of the recursion started at the empty forest,
+records how the growth order relates to the final support: the order
+enumerates the support edge set, its tail enumerates the support minus the
+first edge, and `growthOrderTail` packages this decomposition.  These facts
+index the regrouping of branch contributions by support and order in the
+BKAR forest interpolation formula (see `BKAR.Formula`).
+-/
 
 noncomputable section
 

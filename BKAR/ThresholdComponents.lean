@@ -6,8 +6,9 @@ import BKAR.Threshold
 # Threshold components for BKAR interpolation
 
 This file packages the threshold-connected vertices of a BKAR forest as an
-actual finite partition.  It is the combinatorial surface needed for the
-component-form positivity argument in Section 3.2: at threshold `s`, two
+actual finite partition.  It is the combinatorial surface needed for
+component-form positivity arguments built on the BKAR forest interpolation
+formula (see `BKAR.Formula`): at threshold `s`, two
 vertices lie in the same partition cell exactly when they are connected by
 forest edges whose parameters are at least `s`.
 -/

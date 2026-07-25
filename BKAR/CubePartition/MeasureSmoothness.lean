@@ -1,14 +1,15 @@
 import BKAR.CubePartition.MeasurePartition
 import BKAR.PartialDerivSymmetry
 
-section TypeclassCache
+/-! # From cube contributions to ordered sector contributions
 
-variable (V : Type*) [Fintype V] [DecidableEq V]
-
-private instance : Fintype V := inferInstance
-private instance : DecidableEq V := inferInstance
-
-end TypeclassCache
+Under the global smoothness hypothesis, the integrand of a forest's cube
+contribution is continuous, hence integrable on the compact unit cube, and
+the unit-cube partition step applies: the order-free cube contribution of
+the BKAR forest interpolation formula (see `BKAR.Formula`) equals the
+finite sum of its closed ordered sector contributions, with sector overlaps
+null by the collision-hyperplane theorem.
+-/
 
 noncomputable section
 
@@ -47,7 +48,7 @@ theorem integrableOn_cubeContributionIntegrand
     F.isCompact_unitCube
 
 /--
-Paper-facing F1 cube partition for the usual unordered forest contribution:
+The unit-cube partition step for the usual unordered forest contribution:
 the integral over `[0,1]^{E(F)}` is the finite sum of its closed ordered
 sectors; sector overlaps are null by the collision-hyperplane theorem.
 -/
@@ -105,7 +106,8 @@ theorem orderedCubeSectorContribution_eq_integral_mixedPartial
   rw [F.mixedPartial_eq_mixedPartialList_of_mem_edgeOrders horder hρ]
 
 /--
-F1 plus mixed-partial order independence: the usual unordered cube
+The unit-cube partition step plus mixed-partial order independence: the
+usual unordered cube
 contribution is the sum of the order-specific closed cube-sector
 contributions.
 -/

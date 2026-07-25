@@ -1,13 +1,13 @@
 import BKAR.CubePartition.Branches
 
-section TypeclassCache
+/-! # Prefix decomposition of branch integrals
 
-variable (V : Type*) [Fintype V] [DecidableEq V]
-
-private instance : Fintype V := inferInstance
-private instance : DecidableEq V := inferInstance
-
-end TypeclassCache
+A single unfolding identity: the auxiliary branch integral of an ordered
+growth, with its mixed-partial integrand, is the sum over admissible next
+edges of prefixed ordered-simplex integrals.  This is the shape in which
+the local recursion step behind the BKAR forest interpolation formula (see
+`BKAR.Formula`) consumes the branch integral.
+-/
 
 noncomputable section
 

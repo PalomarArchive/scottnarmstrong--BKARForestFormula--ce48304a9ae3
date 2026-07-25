@@ -2,14 +2,16 @@ import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import BKAR.CubePartition.Orders
 import BKAR.Smoothness
 
-section TypeclassCache
+/-! # Symmetry of mixed partial derivatives
 
-variable (V : Type*) [Fintype V] [DecidableEq V]
-
-private instance : Fintype V := inferInstance
-private instance : DecidableEq V := inferInstance
-
-end TypeclassCache
+Under the global smoothness hypothesis `BKARContDiff`, coordinate partial
+derivatives on the edge-coupling space commute.  Consequently
+`mixedPartialList` is invariant under permutations of its edge list and,
+for any enumeration of a forest's edge set, agrees with the unordered
+forest mixed partial `mixedPartial`.  This order-independence is what lets
+the order-by-order expansion be regrouped into the order-free integrand of
+the BKAR forest interpolation formula (see `BKAR.Formula`).
+-/
 
 namespace BKAR
 
@@ -22,7 +24,7 @@ variable {ρ : (Edge V → ℝ) → ℝ}
 /--
 Under the global BKAR smoothness hypothesis, coordinate partial derivatives
 commute pointwise. This is the analytic order-independence ingredient needed
-to replace recursive ordered-sector mixed partials by the paper-facing forest
+to replace recursive ordered-sector mixed partials by the order-free forest
 mixed partial.
 -/
 theorem partialDeriv_comm_apply

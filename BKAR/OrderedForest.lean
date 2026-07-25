@@ -1,13 +1,14 @@
 import BKAR.OrderedExpansion
 
-section TypeclassCache
+/-! # Ordered forest growth certificates
 
-variable (V : Type*) [Fintype V] [DecidableEq V]
-
-private instance : Fintype V := inferInstance
-private instance : DecidableEq V := inferInstance
-
-end TypeclassCache
+Defines `OrderedGrowth F order G`, the certificate that the forest `G` is
+obtained from `F` by adding the edges of the list `order` one at a time,
+each step being a valid one-edge forest extension.  Provides accessors for
+the first step and tail growth and the basic bookkeeping (edge sets,
+cardinalities) used throughout the ordered expansion of the BKAR forest
+interpolation formula (see `BKAR.Formula`).
+-/
 
 namespace BKAR
 

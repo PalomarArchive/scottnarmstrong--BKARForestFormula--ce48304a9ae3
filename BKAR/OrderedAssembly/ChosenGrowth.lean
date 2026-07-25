@@ -1,13 +1,13 @@
 import BKAR.OrderedAssembly.CanonicalForestBridge
 
-section TypeclassCache
+/-! # Chosen growths as ordered growths
 
-variable (V : Type*) [Fintype V] [DecidableEq V]
-
-private instance : Fintype V := inferInstance
-private instance : DecidableEq V := inferInstance
-
-end TypeclassCache
+Converts a chosen growth — one following the active-extension choice
+system — into an ordinary ordered growth certificate, and identifies the
+branch integrals, interpolation points, and integrands of the reached and
+canonical forests with the intrinsic ordered-contribution data of those
+forests.
+-/
 
 noncomputable section
 

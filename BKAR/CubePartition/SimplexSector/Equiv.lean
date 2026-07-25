@@ -1,13 +1,15 @@
 import BKAR.CubePartition.SimplexSector.Singleton
 
-section TypeclassCache
+/-! # Ordered coordinate equivalences
 
-variable (V : Type*) [Fintype V] [DecidableEq V]
-
-private instance : Fintype V := inferInstance
-private instance : DecidableEq V := inferInstance
-
-end TypeclassCache
+For each enumeration of a forest's edge set, constructs the measurable,
+measure-preserving equivalence between the forest's edge-parameter space
+and `Fin n → ℝ` that reads coordinates in the given order, and defines the
+standard ordered simplex `orderedFinSimplex` in `Fin n → ℝ`.  The ordered
+cube sector is the preimage of the standard ordered simplex under this
+equivalence — the change of variables underlying the simplex-sector
+conversion.
+-/
 
 noncomputable section
 
@@ -220,7 +222,8 @@ theorem map_paramValue_eq_ofFn_orderMeasurableEquiv
     simpa [i, List.getElem_map, List.getElem_ofFn] using hread.symm
 
 /--
-Set-level arbitrary-order F2 bridge: a canonical ordered cube sector is the
+Set-level arbitrary-order simplex-sector bridge: a canonical ordered cube
+sector is the
 preimage of the standard ordered finite simplex under the ordered coordinate
 equivalence.
 -/

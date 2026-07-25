@@ -1,14 +1,16 @@
 import Mathlib.Combinatorics.SimpleGraph.Acyclic
 import BKAR.Forest
 
-section TypeclassCache
+/-! # Forests and Mathlib simple graphs
 
-variable (V : Type*) [Fintype V] [DecidableEq V]
-
-private instance : Fintype V := inferInstance
-private instance : DecidableEq V := inferInstance
-
-end TypeclassCache
+Bridge between the edge-set forests of `BKAR.Forest` and Mathlib's
+`SimpleGraph` API.  Associates to a finite edge set the simple graph it
+generates, translates adjacency, walks, and acyclicity back and forth
+(`SimpleGraph.IsAcyclic`), and derives the graph-theoretic facts used
+elsewhere: existence and uniqueness of simple paths in an acyclic edge set,
+and stability of acyclicity under adding an edge between distinct
+components.
+-/
 
 noncomputable section
 

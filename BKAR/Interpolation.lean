@@ -1,14 +1,19 @@
 import Mathlib.Data.Real.Basic
 import BKAR.Forest
 
-section TypeclassCache
+/-! # Path-minimum forest interpolation
 
-variable (V : Type*) [Fintype V] [DecidableEq V]
-
-private instance : Fintype V := inferInstance
-private instance : DecidableEq V := inferInstance
-
-end TypeclassCache
+The interpolation scheme at the heart of the BKAR forest interpolation
+formula (see `BKAR.Formula`).  For a forest `F` with edge parameters
+`u : F.EdgeParam → ℝ`, the interpolation point `standardInterp` (the point
+`x^F(u)`) assigns to an edge `{i, j}` the minimum of `u` along the unique
+forest path joining `i` to `j` when both lie in the same component of `F`,
+and `0` otherwise.  Also provides the constant, zero, and all-ones edge
+configurations, the extended parameter reading `paramValue`, the path
+minimum `pathMin`, the one-parameter family `twoParamInterp` driving the
+inductive proof, and one-edge extensions `EdgeExtension` with their
+parameter transport.
+-/
 
 namespace BKAR
 

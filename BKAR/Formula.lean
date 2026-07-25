@@ -1,14 +1,35 @@
 import BKAR.OrderedAssembly.ForestIndexCube
 import BKAR.OrderedAssembly.AllBranchesSmoothness
 
-section TypeclassCache
+/-! # The BKAR forest interpolation formula
 
-variable (V : Type*) [Fintype V] [DecidableEq V]
+Main results.  For a finite vertex set `V` and `ρ : (Edge V → ℝ) → ℝ`
+smooth on the edge-coupling space (`BKARContDiff`), the flagship theorem
+`bkar_formula_forestIndex_cube_contributions` states
 
-private instance : Fintype V := inferInstance
-private instance : DecidableEq V := inferInstance
+  `ρ oneConfig = ∑ I : ForestIndex V, I.cubeContribution ρ`,
 
-end TypeclassCache
+that is: the value of `ρ` at the all-ones coupling is the sum, over all
+acyclic edge sets `F` on `V`, of `∫_{[0,1]^{E(F)}} ∂_{E(F)} ρ (x^F(u)) du`,
+where `∂_{E(F)}` is the mixed partial derivative in the edge variables of
+`F` and the interpolation point `x^F(u)` assigns to each edge the minimum
+of `u` along the unique forest path between its endpoints (`0` across
+components); the empty forest contributes `ρ zeroConfig`.  Variants:
+support/order sector forms, reached-forest sector forms with proved
+choice-independence, and the form with the empty sector split off
+(`bkar_formula_nonempty`).
+
+The formalization assumes `C^∞` smoothness where the classical statement
+needs only `C^{|V|-1}` — a deliberate strengthening of the hypothesis.
+
+## References
+
+* D. Brydges, T. Kennedy, *Mayer expansions and the Hamilton–Jacobi
+  equation*, J. Statist. Phys. 48 (1987) 19–49.
+* A. Abdesselam, V. Rivasseau, *Trees, forests and jungles: a botanical
+  garden for cluster expansions*, in Constructive Physics (Palaiseau 1994),
+  Lecture Notes in Physics 446, Springer, 1995.  arXiv:hep-th/9409094.
+-/
 
 noncomputable section
 
@@ -56,10 +77,11 @@ private theorem bkar_formula_reached_forests_with_choices
       choices I ρ
 
 /--
-Canonical-rich closed-sector form of BKAR. This is the F2-polished version of
-`bkar_formula_reached_forests_with_choices`: every recursive ordered simplex
-contribution has been converted to the corresponding ordered cube-sector set
-integral for the rich forest reached by that support/order.
+Canonical-rich closed-sector form of BKAR: via the simplex-sector conversion,
+every recursive ordered simplex contribution of
+`bkar_formula_reached_forests_with_choices` has been converted to the
+corresponding ordered cube-sector set integral for the rich forest reached by
+that support/order.
 -/
 private theorem bkar_formula_reached_forest_cube_sectors_with_choices
     (choices : Forest.ActiveExtensionChoice V)
@@ -122,9 +144,9 @@ def canonicalReachedForestCubeContributionSum
       (Forest.canonicalReachedForestForSupport choices I).cubeContribution ρ)
 
 /--
-F1/F2 folded BKAR formula: the reached support/order cube sectors have been
-sectorwise canonicalized and folded into one ordinary cube contribution for
-each support.
+Folded BKAR formula: by the unit-cube partition step, the reached
+support/order cube sectors have been sectorwise canonicalized and folded into
+one ordinary cube contribution for each support.
 -/
 private theorem bkar_formula_canonical_reached_cube_contributions_with_choices
     (choices : Forest.ActiveExtensionChoice V)
@@ -148,7 +170,7 @@ private theorem canonicalReachedForestCubeContributionSum_eq
     choices ρ hρ).symm
 
 /--
-Paper-facing support-sum form, with the right-hand side expressed directly
+Support-sum form, with the right-hand side expressed directly
 through the forest index rather than through a reached rich representative.
 -/
 private theorem bkar_formula_forestIndex_cube_contributions_with_choices
@@ -265,8 +287,9 @@ theorem bkar_formula_reached_forests
   fun choices => bkar_formula_reached_forests_with_choices choices ρ hρ
 
 /--
-Public canonical-rich closed-sector form. The remaining paper-facing polish is
-to remove or canonicalize the rich forest choice in the sector integrand.
+Public canonical-rich closed-sector form. The rich forest choice remaining in
+the sector integrand is removed by the canonicalized forms below (see
+`bkar_formula_forestIndex_cube_contributions`).
 -/
 theorem bkar_formula_reached_forest_cube_sectors
     (ρ : (Edge V → ℝ) → ℝ)
@@ -294,7 +317,7 @@ theorem bkar_formula_reached_forest_cube_sector_sum
 
 /--
 Public folded canonical-rich cube-contribution BKAR form. This is the
-paper-facing support sum, modulo the still-explicit choice of rich
+support-indexed sum, modulo the still-explicit choice of rich
 representatives used to realize each abstract forest support.
 -/
 theorem bkar_formula_canonical_reached_cube_contributions
@@ -309,8 +332,8 @@ theorem bkar_formula_canonical_reached_cube_contributions
 /--
 Forest-index cube-contribution BKAR form under the sole remaining structural
 existence witness: a global active-extension choice system. The conclusion has
-the paper-facing support-indexed RHS; the remaining public polish is to
-construct this witness from the forest API.
+the final support-indexed right-hand side; the public theorem below
+constructs this witness from the forest API.
 -/
 private theorem bkar_formula_forestIndex_cube_contributions_of_nonempty_choices
     (hchoices : Nonempty (Forest.ActiveExtensionChoice V))
@@ -323,9 +346,9 @@ private theorem bkar_formula_forestIndex_cube_contributions_of_nonempty_choices
     (Classical.choice hchoices) ρ hρ
 
 /--
-Paper-facing scalar BKAR theorem: the value at the all-ones configuration is
-the support-indexed sum of ordinary cube contributions over abstract forest
-edge sets.
+Main scalar BKAR theorem — the forest interpolation formula: the value at the
+all-ones configuration is the support-indexed sum of ordinary cube
+contributions over abstract forest edge sets.
 -/
 theorem bkar_formula_forestIndex_cube_contributions
     (ρ : (Edge V → ℝ) → ℝ)

@@ -1,14 +1,14 @@
 import BKAR.CubePartition.Orders
 import BKAR.Smoothness
 
-section TypeclassCache
+/-! # Continuity of sector parametrizations
 
-variable (V : Type*) [Fintype V] [DecidableEq V]
-
-private instance : Fintype V := inferInstance
-private instance : DecidableEq V := inferInstance
-
-end TypeclassCache
+Continuity and integrability facts for the cube-coordinate parametrization
+`paramsOfOrder` of ordered sectors: continuity in the simplex parameters,
+continuity after appending one edge, and interval-integrability of the
+mixed-partial integrand along the appended coordinate.  Analytic input for
+converting nested simplex integrals into sector set integrals.
+-/
 
 namespace BKAR
 

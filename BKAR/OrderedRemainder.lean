@@ -1,13 +1,14 @@
 import BKAR.OrderedRecursion
 
-section TypeclassCache
+/-! # Branch data over the active edges
 
-variable (V : Type*) [Fintype V] [DecidableEq V]
-
-private instance : Fintype V := inferInstance
-private instance : DecidableEq V := inferInstance
-
-end TypeclassCache
+Defines `ActiveBranchData`: for each active edge of a forest, a chosen
+one-edge active extension together with an ordered tail growth from the
+extended forest.  Its branch integrals aggregate the per-edge remainder
+terms produced by one round of the expansion step, in the form consumed by
+the telescoping argument behind the BKAR forest interpolation formula (see
+`BKAR.Formula`).
+-/
 
 noncomputable section
 

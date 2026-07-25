@@ -1,12 +1,14 @@
 import BKAR.OrderedForest
 
-section TypeclassCache
+/-! # Nested integrals over ordered simplices
 
-variable (V : Type*) [DecidableEq V]
-
-private instance : DecidableEq V := inferInstance
-
-end TypeclassCache
+Defines the nested interval integral `orderedSimplexIntegral` over the
+ordered simplex `0 ≤ tₙ ≤ … ≤ t₂ ≤ t₁ ≤ top` attached to a list of edges,
+and the predicate `OrderedSimplexParams` describing its parameter lists.
+These nested one-dimensional integrals are the raw form in which the
+ordered expansion of the BKAR forest interpolation formula (see
+`BKAR.Formula`) first produces its remainder terms.
+-/
 
 noncomputable section
 

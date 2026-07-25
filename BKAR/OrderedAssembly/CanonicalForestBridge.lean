@@ -1,13 +1,14 @@
 import BKAR.OrderedAssembly.AllBranchesFiberBridge
 
-section TypeclassCache
+/-! # Canonical forests realizing a support
 
-variable (V : Type*) [Fintype V] [DecidableEq V]
-
-private instance : Fintype V := inferInstance
-private instance : DecidableEq V := inferInstance
-
-end TypeclassCache
+For each forest index and each enumeration of its edge set, defines the
+forest reached by following that order through a fixed active-extension
+choice system (`reachedForestForSupportOrder`), and the canonical
+representative `canonicalReachedForestForSupport` obtained from the
+canonical order of the support.  Both carry the support as their edge set,
+so every abstract forest index acquires a concrete forest realizing it.
+-/
 
 noncomputable section
 

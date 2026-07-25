@@ -1,13 +1,15 @@
 import BKAR.CubePartition.Support.Growth
 
-section TypeclassCache
+/-! # Contributions grouped by support and order
 
-variable (V : Type*) [Fintype V] [DecidableEq V]
-
-private instance : Fintype V := inferInstance
-private instance : DecidableEq V := inferInstance
-
-end TypeclassCache
+Defines `supportContribution` and `supportOrderContribution`, the sums of
+terminal branch integrals whose growth reaches a prescribed support edge
+set (and, in the refined version, follows a prescribed order), and proves
+the regrouping identities expressing the total branch integral from the
+empty forest as a sum over supports, then over first edge and tail order.
+This is the combinatorial regrouping behind the sum-over-forests form of
+the BKAR forest interpolation formula (see `BKAR.Formula`).
+-/
 
 noncomputable section
 

@@ -1,13 +1,15 @@
 import BKAR.OrderedAssembly.AllBranchesTelescoping
 
-section TypeclassCache
+/-! # Fibers of the boundary tree sum
 
-variable (V : Type*) [Fintype V] [DecidableEq V]
-
-private instance : Fintype V := inferInstance
-private instance : DecidableEq V := inferInstance
-
-end TypeclassCache
+Defines `boundarySupportOrderTreeFiber`, the contribution of the boundary
+tree sum in the fiber over a prescribed final support and order, together
+with `supportOrderPairs` and the integrability certificates for these
+fibers.  Vanishing lemmas dispose of fibers whose order is too short or
+whose node has no active edges.  The root fibers assemble into the
+support/order form of the BKAR forest interpolation formula (see
+`BKAR.Formula`).
+-/
 
 noncomputable section
 

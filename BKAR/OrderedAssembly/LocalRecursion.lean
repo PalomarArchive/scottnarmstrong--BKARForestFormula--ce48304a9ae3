@@ -1,13 +1,14 @@
 import BKAR.CubePartition.Prefixed
 
-section TypeclassCache
+/-! # The local recursion step
 
-variable (V : Type*) [Fintype V] [DecidableEq V]
-
-private instance : Fintype V := inferInstance
-private instance : DecidableEq V := inferInstance
-
-end TypeclassCache
+One step of the recursion at a fixed node: the branch integral unfolds into
+a sum over active one-edge extensions plus local first-tail remainders
+(`localFirstTailRemainder`), and the mixed-partial value at the current
+interpolation point splits accordingly.  Iterating this step generates the
+all-branches expansion behind the BKAR forest interpolation formula (see
+`BKAR.Formula`).
+-/
 
 noncomputable section
 

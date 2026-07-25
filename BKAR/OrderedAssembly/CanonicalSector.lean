@@ -1,14 +1,14 @@
 import BKAR.OrderedAssembly.ChosenGrowth
 import BKAR.CubePartition.SimplexSector.Finite
 
-section TypeclassCache
+/-! # Canonicalizing the sector integrands
 
-variable (V : Type*) [Fintype V] [DecidableEq V]
-
-private instance : Fintype V := inferInstance
-private instance : DecidableEq V := inferInstance
-
-end TypeclassCache
+Rewrites each root support/order fiber as the closed ordered cube-sector
+integral of the forest reached by that order, and shows that the sector
+integrand depends only on the canonical data of the support: the
+reached-forest sector contributions agree with those of the canonical
+representative.
+-/
 
 noncomputable section
 
@@ -89,7 +89,8 @@ theorem reachedForestForSupportOrder_orderedCubeSectorContribution_eq_orderedFin
       (reachedForestForSupportOrder_order_mem_edgeOrders choices I order) ρ
 
 /--
-Per-sector F2 bridge for the root support/order fiber: the recursive ordered
+Per-sector simplex-to-cube-sector bridge for the root support/order fiber:
+the recursive ordered
 simplex contribution is the corresponding closed cube-sector integral of the
 rich forest reached by following that same support order.
 -/

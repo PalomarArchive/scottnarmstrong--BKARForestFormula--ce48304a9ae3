@@ -1,13 +1,12 @@
 import BKAR.OrderedAssembly.AllBranchesFiberBridge.Core
 
-section TypeclassCache
+/-! # The fiber bridge: order sums and low-rank cases
 
-variable (V : Type*) [Fintype V] [DecidableEq V]
-
-private instance : Fintype V := inferInstance
-private instance : DecidableEq V := inferInstance
-
-end TypeclassCache
+Sums the fiber bridge over all orders of a fixed support: the summed root
+fiber contribution equals the ordered contribution of the reached forest
+when `followOrder` succeeds and vanishes otherwise, with the empty,
+singleton, and pair supports worked out explicitly.
+-/
 
 noncomputable section
 

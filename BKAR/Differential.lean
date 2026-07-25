@@ -1,14 +1,15 @@
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import BKAR.PartialDeriv
 
-section TypeclassCache
+/-! # Active edges and one-edge forest extensions
 
-variable (V : Type*) [Fintype V] [DecidableEq V]
-
-private instance : Fintype V := inferInstance
-private instance : DecidableEq V := inferInstance
-
-end TypeclassCache
+The differential combinatorics of the forest induction.  An edge of the
+complete graph is *active* for a forest `F` when its endpoints lie in
+different `F`-components, so that inserting it yields again a forest.
+Defines `activeEdges`, the insertion characterization of acyclicity, and
+the direction data `activeDirection` used by the one-edge expansion step of
+the BKAR forest interpolation formula (see `BKAR.Formula`).
+-/
 
 namespace BKAR
 

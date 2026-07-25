@@ -1,14 +1,15 @@
 import BKAR.CubePartition.Smoothness
 import BKAR.OrderedAssembly.AllBranchesFibers
 
-section TypeclassCache
+/-! # Integrability of the boundary fibers
 
-variable (V : Type*) [Fintype V] [DecidableEq V]
-
-private instance : Fintype V := inferInstance
-private instance : DecidableEq V := inferInstance
-
-end TypeclassCache
+Under the global smoothness hypothesis, the local boundary support/order
+contributions are continuous and interval-integrable, and the boundary tree
+fibers satisfy the integrability certificates required to exchange
+integrals and finite sums in the telescoping argument.  Produces the split
+form of the identity: `ρ` at the all-ones configuration equals `ρ` at zero
+plus the sum of the nonempty-support fibers.
+-/
 
 noncomputable section
 

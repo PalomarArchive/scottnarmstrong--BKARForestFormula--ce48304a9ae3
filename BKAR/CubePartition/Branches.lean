@@ -1,13 +1,14 @@
 import BKAR.CubePartition.Orders
 
-section TypeclassCache
+/-! # Branch integrals and ordered contributions from the empty forest
 
-variable (V : Type*) [Fintype V] [DecidableEq V]
-
-private instance : Fintype V := inferInstance
-private instance : DecidableEq V := inferInstance
-
-end TypeclassCache
+For ordered growths starting at the empty forest, identifies the
+recursion's branch integrals with the intrinsic ordered contributions of
+the grown forest, and records how the growth order and its tail sit inside
+the enumerations of the final edge set.  This links the recursion's
+bookkeeping to the per-order sector integrals of the BKAR forest
+interpolation formula (see `BKAR.Formula`).
+-/
 
 noncomputable section
 

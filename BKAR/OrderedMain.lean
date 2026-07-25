@@ -1,13 +1,14 @@
 import BKAR.OrderedRemainder
 
-section TypeclassCache
+/-! # Terminal growths
 
-variable (V : Type*) [Fintype V] [DecidableEq V]
-
-private instance : Fintype V := inferInstance
-private instance : DecidableEq V := inferInstance
-
-end TypeclassCache
+Packages a terminal ordered growth (`TerminalGrowth`): an ordered branch
+starting from a given forest together with the certificate that its final
+forest has no active edges left.  Defines its branch integrals and the
+constructors (`ofActiveEdgesEqEmpty`, `cons`) and unfolding lemmas used to
+run the recursion behind the BKAR forest interpolation formula (see
+`BKAR.Formula`) to completion.
+-/
 
 noncomputable section
 

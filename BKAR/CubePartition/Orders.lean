@@ -4,14 +4,17 @@ import Mathlib.Data.Finset.Dedup
 import Mathlib.Data.List.Permutation
 import BKAR.OrderedMain
 
-section TypeclassCache
+/-! # Enumerations of a finite edge set
 
-variable (V : Type*) [Fintype V] [DecidableEq V]
-
-private instance : Fintype V := inferInstance
-private instance : DecidableEq V := inferInstance
-
-end TypeclassCache
+Defines `edgeSetOrders S`, the finite set of duplicate-free lists
+enumerating a finset of edges, and `edgeOrders F`, the enumerations of a
+forest's edge set, with membership, cardinality, and head/tail
+decomposition lemmas, together with the cube-coordinate parametrization
+`paramsOfOrder` sending an ordered simplex parameter list to the
+corresponding edge-parameter vector.  Sums over these orders convert
+between order-by-order sector contributions and the order-free contribution
+of a forest in the BKAR forest interpolation formula (see `BKAR.Formula`).
+-/
 
 noncomputable section
 

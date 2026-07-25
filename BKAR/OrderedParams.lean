@@ -1,13 +1,14 @@
 import BKAR.OrderedSimplex
 
-section TypeclassCache
+/-! # Parameter transport along ordered growths
 
-variable (V : Type*) [Fintype V] [DecidableEq V]
-
-private instance : Fintype V := inferInstance
-private instance : DecidableEq V := inferInstance
-
-end TypeclassCache
+Transports simplex parameter lists along an ordered forest growth: `params`
+assembles the edge parameters of the grown forest from a list of
+interpolation times, and the lemmas locate the resulting values in `[0, 1]`
+and compare them under the ordered-simplex constraints.  This is the
+parameter bookkeeping for the nested integrals in the ordered expansion of
+the BKAR forest interpolation formula (see `BKAR.Formula`).
+-/
 
 namespace BKAR
 

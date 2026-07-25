@@ -1,13 +1,14 @@
 import BKAR.OrderedAssembly.CubeFold
 
-section TypeclassCache
+/-! # The cube contribution of a forest index
 
-variable (V : Type*) [Fintype V] [DecidableEq V]
-
-private instance : Fintype V := inferInstance
-private instance : DecidableEq V := inferInstance
-
-end TypeclassCache
+Defines `ForestIndex.cubeContribution`, the ordinary cube contribution
+attached to an abstract forest index — the integral over `[0,1]^{E(F)}` of
+the forest mixed partial at the interpolated point — realized through a
+canonical reached forest and independent of the active-extension choice
+system used to realize it.  This is the right-hand side of the flagship
+form of the BKAR forest interpolation formula (see `BKAR.Formula`).
+-/
 
 noncomputable section
 

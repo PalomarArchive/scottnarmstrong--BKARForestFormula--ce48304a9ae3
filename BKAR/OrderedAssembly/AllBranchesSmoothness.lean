@@ -1,13 +1,14 @@
 import BKAR.OrderedAssembly.AllBranchesFiberSmoothness
 
-section TypeclassCache
+/-! # Discharging the analytic side conditions
 
-variable (V : Type*) [Fintype V] [DecidableEq V]
-
-private instance : Fintype V := inferInstance
-private instance : DecidableEq V := inferInstance
-
-end TypeclassCache
+Shows that the global smoothness hypothesis `BKARContDiff` implies the
+analytic side conditions `allBranchesAnalytic` at every node and depth, and
+concludes the two root identities of the ordered assembly: `ρ` at the
+all-ones configuration equals the sum of all root boundary support/order
+contributions, with or without the empty sector split off as `ρ` at the
+zero configuration.
+-/
 
 noncomputable section
 

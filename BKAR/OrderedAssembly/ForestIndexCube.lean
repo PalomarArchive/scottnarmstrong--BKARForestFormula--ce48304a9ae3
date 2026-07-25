@@ -5,7 +5,7 @@ import BKAR.OrderedAssembly.CubeFold
 Defines `ForestIndex.cubeContribution`, the ordinary cube contribution
 attached to an abstract forest index — the integral over `[0,1]^{E(F)}` of
 the forest mixed partial at the interpolated point — realized through a
-canonical reached forest and independent of the active-extension choice
+canonical grown forest and independent of the active-extension choice
 system used to realize it.  This is the right-hand side of the flagship
 form of the BKAR forest interpolation formula (see `BKAR.Formula`).
 -/
@@ -31,7 +31,7 @@ def cubeContribution (I : ForestIndex V) (ρ : (Edge V → ℝ) → ℝ) : ℝ :
     classical
     exact
       if hchoices : Nonempty (Forest.ActiveExtensionChoice V) then
-        (Forest.canonicalReachedForestForSupport (Classical.choice hchoices) I)
+        (Forest.canonicalGrownForestForSupport (Classical.choice hchoices) I)
           |>.cubeContribution ρ
       else
         0
@@ -40,16 +40,16 @@ def cubeContribution (I : ForestIndex V) (ρ : (Edge V → ℝ) → ℝ) : ℝ :
 Any concrete active-extension choice system realizes the same abstract
 forest-index cube contribution.
 -/
-theorem cubeContribution_eq_canonicalReachedForestForSupport
+theorem cubeContribution_eq_canonicalGrownForestForSupport
     (I : ForestIndex V) (choices : Forest.ActiveExtensionChoice V)
     (ρ : (Edge V → ℝ) → ℝ) (hρ : BKARContDiff ρ) :
     I.cubeContribution ρ =
-      (Forest.canonicalReachedForestForSupport choices I).cubeContribution ρ := by
+      (Forest.canonicalGrownForestForSupport choices I).cubeContribution ρ := by
   classical
   unfold cubeContribution
   rw [dif_pos ⟨choices⟩]
   exact
-    Forest.canonicalReachedForestForSupport_cubeContribution_eq_of_choices
+    Forest.canonicalGrownForestForSupport_cubeContribution_eq_of_choices
       (Classical.choice ⟨choices⟩) choices I ρ hρ
 
 end ForestIndex

@@ -6,7 +6,7 @@ Identifies the boundary support/order tree fibers with intrinsic ordered
 contributions: a fiber unfolds into an integral over its child fibers,
 vanishes unless the order enumerates the support and follows active
 extensions, and, when `followOrder` succeeds, the root fiber equals the
-recursive ordered contribution of the reached forest.
+recursive ordered contribution of the grown forest.
 -/
 
 noncomputable section

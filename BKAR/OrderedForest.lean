@@ -95,7 +95,7 @@ theorem tailGrowth_edges_eq_toFinset_union
     G.edges = order.toFinset ∪ h.tailForest.edges :=
   h.tailGrowth.edges_eq_toFinset_union
 
-/-- The finite forest index reached by an ordered growth. -/
+/-- The finite forest index grown by an ordered growth. -/
 def support (_h : OrderedGrowth F order G) : ForestIndex V :=
   G.support
 

@@ -4,7 +4,7 @@ import BKAR.OrderedAssembly.CanonicalForestBridge
 
 Converts a chosen growth — one following the active-extension choice
 system — into an ordinary ordered growth certificate, and identifies the
-branch integrals, interpolation points, and integrands of the reached and
+branch integrals, interpolation points, and integrands of the grown and
 canonical forests with the intrinsic ordered-contribution data of those
 forests.
 -/
@@ -85,125 +85,125 @@ theorem branchIntegral_emptyStart_eq_orderedContribution
 
 end ChosenGrowth
 
-/-- The ordered-growth certificate carried by a reached support/order forest. -/
-def reachedForestForSupportOrder_orderedGrowth
+/-- The ordered-growth certificate carried by a grown support/order forest. -/
+def grownForestForSupportOrder_orderedGrowth
     (choices : ActiveExtensionChoice V)
     (I : ForestIndex V)
     (order : {order : List (Edge V) // order ∈ edgeSetOrders I.edges}) :
     OrderedGrowth (Forest.empty V) order.val
-      (reachedForestForSupportOrder choices I order) :=
+      (grownForestForSupportOrder choices I order) :=
   (chosenGrowth_of_followOrder?_eq_some choices
-    (followOrder?_reachedForestForSupportOrder choices I order)).toOrderedGrowth
+    (followOrder?_grownForestForSupportOrder choices I order)).toOrderedGrowth
 
 /--
-The reached support/order forest's ordered contribution can be read as the
+The grown support/order forest's ordered contribution can be read as the
 branch integral of its concrete ordered-growth certificate.
 -/
-theorem reachedForestForSupportOrder_branchIntegral_eq_orderedContribution
+theorem grownForestForSupportOrder_branchIntegral_eq_orderedContribution
     (choices : ActiveExtensionChoice V)
     (I : ForestIndex V)
     (order : {order : List (Edge V) // order ∈ edgeSetOrders I.edges})
     (ρ : (Edge V → ℝ) → ℝ) :
-  (reachedForestForSupportOrder_orderedGrowth choices I order).branchIntegral
+  (grownForestForSupportOrder_orderedGrowth choices I order).branchIntegral
         emptyParam ρ =
-      (reachedForestForSupportOrder choices I order).orderedContribution
+      (grownForestForSupportOrder choices I order).orderedContribution
         order.val ρ :=
   OrderedGrowth.branchIntegral_emptyStart_eq_orderedContribution
-    (reachedForestForSupportOrder_orderedGrowth choices I order) ρ
+    (grownForestForSupportOrder_orderedGrowth choices I order) ρ
 
 /--
-The branch point attached to a reached support/order forest is exactly its
+The branch point attached to a grown support/order forest is exactly its
 standard interpolation in the same ordered-sector coordinates.
 -/
-theorem reachedForestForSupportOrder_branchPoint_eq_standardInterp_paramsOfOrder
+theorem grownForestForSupportOrder_branchPoint_eq_standardInterp_paramsOfOrder
     (choices : ActiveExtensionChoice V)
     (I : ForestIndex V)
     (order : {order : List (Edge V) // order ∈ edgeSetOrders I.edges})
     (ts : List ℝ) (hlen : ts.length = order.val.length) :
-    (reachedForestForSupportOrder_orderedGrowth choices I order).branchPoint
+    (grownForestForSupportOrder_orderedGrowth choices I order).branchPoint
         emptyParam ts =
-      (reachedForestForSupportOrder choices I order).standardInterp
-        ((reachedForestForSupportOrder choices I order).paramsOfOrder
+      (grownForestForSupportOrder choices I order).standardInterp
+        ((grownForestForSupportOrder choices I order).paramsOfOrder
           order.val ts) := by
   rw [OrderedGrowth.branchPoint_def]
   rw [OrderedGrowth.params_emptyStart_eq_paramsOfOrder_of_length
-    (reachedForestForSupportOrder_orderedGrowth choices I order) hlen]
+    (grownForestForSupportOrder_orderedGrowth choices I order) hlen]
 
 /--
-The reached support/order branch integrand is the usual ordered-sector
-integrand of the reached rich forest, in list simplex coordinates.
+The grown support/order branch integrand is the usual ordered-sector
+integrand of the grown rich forest, in list simplex coordinates.
 -/
-theorem reachedForestForSupportOrder_branchIntegrand_eq_orderedSectorIntegrand
+theorem grownForestForSupportOrder_branchIntegrand_eq_orderedSectorIntegrand
     (choices : ActiveExtensionChoice V)
     (I : ForestIndex V)
     (order : {order : List (Edge V) // order ∈ edgeSetOrders I.edges})
     (ρ : (Edge V → ℝ) → ℝ)
     (ts : List ℝ) (hlen : ts.length = order.val.length) :
-    (reachedForestForSupportOrder_orderedGrowth choices I order).branchIntegrand
+    (grownForestForSupportOrder_orderedGrowth choices I order).branchIntegrand
         emptyParam ρ ts =
       mixedPartialList order.val.reverse ρ
-        ((reachedForestForSupportOrder choices I order).standardInterp
-          ((reachedForestForSupportOrder choices I order).paramsOfOrder
+        ((grownForestForSupportOrder choices I order).standardInterp
+          ((grownForestForSupportOrder choices I order).paramsOfOrder
             order.val ts)) := by
   rw [OrderedGrowth.branchIntegrand_def_standardInterp]
   rw [OrderedGrowth.params_emptyStart_eq_paramsOfOrder_of_length
-    (reachedForestForSupportOrder_orderedGrowth choices I order) hlen]
+    (grownForestForSupportOrder_orderedGrowth choices I order) hlen]
 
 /-- The ordered-growth certificate carried by the canonical support representative. -/
-def canonicalReachedForestForSupport_orderedGrowth
+def canonicalGrownForestForSupport_orderedGrowth
     (choices : ActiveExtensionChoice V) (I : ForestIndex V) :
     OrderedGrowth (Forest.empty V) I.canonicalOrder.val
-      (canonicalReachedForestForSupport choices I) :=
-  reachedForestForSupportOrder_orderedGrowth choices I I.canonicalOrder
+      (canonicalGrownForestForSupport choices I) :=
+  grownForestForSupportOrder_orderedGrowth choices I I.canonicalOrder
 
 /--
 The canonical support representative's canonical-order contribution is the
 branch integral of its concrete ordered-growth certificate.
 -/
-theorem canonicalReachedForestForSupport_branchIntegral_eq_orderedContribution
+theorem canonicalGrownForestForSupport_branchIntegral_eq_orderedContribution
     (choices : ActiveExtensionChoice V) (I : ForestIndex V)
     (ρ : (Edge V → ℝ) → ℝ) :
-  (canonicalReachedForestForSupport_orderedGrowth choices I).branchIntegral
+  (canonicalGrownForestForSupport_orderedGrowth choices I).branchIntegral
         emptyParam ρ =
-      (canonicalReachedForestForSupport choices I).orderedContribution
+      (canonicalGrownForestForSupport choices I).orderedContribution
         I.canonicalOrder.val ρ :=
   OrderedGrowth.branchIntegral_emptyStart_eq_orderedContribution
-    (canonicalReachedForestForSupport_orderedGrowth choices I) ρ
+    (canonicalGrownForestForSupport_orderedGrowth choices I) ρ
 
 /--
 The branch point attached to the canonical support representative is exactly
 its standard interpolation in canonical-order coordinates.
 -/
-theorem canonicalReachedForestForSupport_branchPoint_eq_standardInterp_paramsOfOrder
+theorem canonicalGrownForestForSupport_branchPoint_eq_standardInterp_paramsOfOrder
     (choices : ActiveExtensionChoice V) (I : ForestIndex V)
     (ts : List ℝ) (hlen : ts.length = I.canonicalOrder.val.length) :
-    (canonicalReachedForestForSupport_orderedGrowth choices I).branchPoint
+    (canonicalGrownForestForSupport_orderedGrowth choices I).branchPoint
         emptyParam ts =
-      (canonicalReachedForestForSupport choices I).standardInterp
-        ((canonicalReachedForestForSupport choices I).paramsOfOrder
+      (canonicalGrownForestForSupport choices I).standardInterp
+        ((canonicalGrownForestForSupport choices I).paramsOfOrder
           I.canonicalOrder.val ts) := by
   rw [OrderedGrowth.branchPoint_def]
   rw [OrderedGrowth.params_emptyStart_eq_paramsOfOrder_of_length
-    (canonicalReachedForestForSupport_orderedGrowth choices I) hlen]
+    (canonicalGrownForestForSupport_orderedGrowth choices I) hlen]
 
 /--
 The canonical support representative's canonical branch integrand is the
 usual ordered-sector integrand of that representative, in list simplex
 coordinates.
 -/
-theorem canonicalReachedForestForSupport_branchIntegrand_eq_orderedSectorIntegrand
+theorem canonicalGrownForestForSupport_branchIntegrand_eq_orderedSectorIntegrand
     (choices : ActiveExtensionChoice V) (I : ForestIndex V)
     (ρ : (Edge V → ℝ) → ℝ)
     (ts : List ℝ) (hlen : ts.length = I.canonicalOrder.val.length) :
-    (canonicalReachedForestForSupport_orderedGrowth choices I).branchIntegrand
+    (canonicalGrownForestForSupport_orderedGrowth choices I).branchIntegrand
         emptyParam ρ ts =
       mixedPartialList I.canonicalOrder.val.reverse ρ
-        ((canonicalReachedForestForSupport choices I).standardInterp
-          ((canonicalReachedForestForSupport choices I).paramsOfOrder
+        ((canonicalGrownForestForSupport choices I).standardInterp
+          ((canonicalGrownForestForSupport choices I).paramsOfOrder
             I.canonicalOrder.val ts)) := by
   rw [OrderedGrowth.branchIntegrand_def_standardInterp]
   rw [OrderedGrowth.params_emptyStart_eq_paramsOfOrder_of_length
-    (canonicalReachedForestForSupport_orderedGrowth choices I) hlen]
+    (canonicalGrownForestForSupport_orderedGrowth choices I) hlen]
 
 end Forest
 

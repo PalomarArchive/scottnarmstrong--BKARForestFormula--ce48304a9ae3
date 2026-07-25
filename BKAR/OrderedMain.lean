@@ -102,7 +102,7 @@ theorem edges_eq_toFinset_union (data : TerminalGrowth F) :
     data.terminal.edges = data.order.toFinset ∪ F.edges :=
   data.growth.edges_eq_toFinset_union
 
-/-- The finite forest index reached by a terminal branch. -/
+/-- The finite forest index grown by a terminal branch. -/
 def support (data : TerminalGrowth F) : ForestIndex V :=
   data.terminal.support
 

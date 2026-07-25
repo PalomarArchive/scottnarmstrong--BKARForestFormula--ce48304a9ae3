@@ -25,7 +25,7 @@ byte-identical challenge statement.
   `sSup ∅ = 0` boundary handled by `Real.sSup_nonneg`).
 * **Q3/Q4** `mixedPartial_bridge`, `cubeContribution_bridge` — the verbatim
   mixed partial and the cube integral agree; choice-independence is discharged
-  through `cubeContribution_eq_canonicalReachedForestForSupport` and
+  through `cubeContribution_eq_canonicalGrownForestForSupport` and
   `cubeContribution_eq_of_edges_eq`.
 * `sum_bridge` transports the mirror sum to the repository sum along
   `indexEquiv`.
@@ -310,10 +310,10 @@ theorem cubeContribution_bridge (J : ForestIndex V)
     rw [standardInterp_bridge J data u hu']
     exact congrFun (mixedPartial_bridge J data ρ) _
   rw [hcore,
-    BKAR.ForestIndex.cubeContribution_eq_canonicalReachedForestForSupport
+    BKAR.ForestIndex.cubeContribution_eq_canonicalGrownForestForSupport
       (indexEquiv J) choices ρ hρ]
   apply BKAR.Forest.cubeContribution_eq_of_edges_eq
-  · rw [BKAR.Forest.canonicalReachedForestForSupport_edges]
+  · rw [BKAR.Forest.canonicalGrownForestForSupport_edges]
     rfl
   · exact hρ
 

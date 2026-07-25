@@ -5,7 +5,7 @@ import BKAR.OrderedAssembly.CanonicalSector
 
 Sums the closed ordered cube-sector contributions over all enumerations of
 a support and identifies the result with the ordinary cube contribution of
-the canonical reached forest, which depends only on the underlying edge set
+the canonical grown forest, which depends only on the underlying edge set
 and not on the choice system.  This is the final fold from per-order
 sectors to the one-cube-integral-per-forest form of the BKAR forest
 interpolation formula (see `BKAR.Formula`).
@@ -101,74 +101,74 @@ theorem sum_edgeSetOrders_orderedCubeSectorContribution_eq_cubeContribution_of_e
     F.sum_edgeOrders_orderedCubeSectorContribution_eq_cubeContribution ρ hρ
 
 /--
-The canonical reached forest over a support folds its support-indexed ordered
+The canonical grown forest over a support folds its support-indexed ordered
 cube sectors back to its unordered cube contribution.
 -/
-theorem sum_edgeSetOrders_orderedCubeSectorContribution_eq_cubeContribution_canonicalReachedForestForSupport
+theorem sum_edgeSetOrders_orderedCubeSectorContribution_eq_cubeContribution_canonicalGrownForestForSupport
     (choices : ActiveExtensionChoice V) (I : ForestIndex V)
     (ρ : (Edge V → ℝ) → ℝ) (hρ : BKARContDiff ρ) :
     Finset.sum (edgeSetOrders I.edges)
       (fun order =>
-        (canonicalReachedForestForSupport choices I).orderedCubeSectorContribution
+        (canonicalGrownForestForSupport choices I).orderedCubeSectorContribution
           order ρ) =
-      (canonicalReachedForestForSupport choices I).cubeContribution ρ :=
-  (canonicalReachedForestForSupport choices I)
+      (canonicalGrownForestForSupport choices I).cubeContribution ρ :=
+  (canonicalGrownForestForSupport choices I)
     |>.sum_edgeSetOrders_orderedCubeSectorContribution_eq_cubeContribution_of_edges_eq
-      I ρ hρ (canonicalReachedForestForSupport_edges choices I)
+      I ρ hρ (canonicalGrownForestForSupport_edges choices I)
 
 /--
-After sectorwise canonicalization, the whole support/order sum over reached
-rich forests folds to the ordinary cube contribution of the canonical reached
+After sectorwise canonicalization, the whole support/order sum over grown
+rich forests folds to the ordinary cube contribution of the canonical grown
 representative.
 -/
-theorem sum_reachedForestForSupportOrder_orderedCubeSectorContribution_eq_canonicalReachedForestForSupport_cubeContribution
+theorem sum_grownForestForSupportOrder_orderedCubeSectorContribution_eq_canonicalGrownForestForSupport_cubeContribution
     (choices : ActiveExtensionChoice V) (I : ForestIndex V)
     (ρ : (Edge V → ℝ) → ℝ) (hρ : BKARContDiff ρ) :
     Finset.sum (edgeSetOrders I.edges).attach
       (fun order =>
-        (reachedForestForSupportOrder choices I order).orderedCubeSectorContribution
+        (grownForestForSupportOrder choices I order).orderedCubeSectorContribution
           order.val ρ) =
-      (canonicalReachedForestForSupport choices I).cubeContribution ρ := by
+      (canonicalGrownForestForSupport choices I).cubeContribution ρ := by
   calc
     Finset.sum (edgeSetOrders I.edges).attach
         (fun order =>
-          (reachedForestForSupportOrder choices I order).orderedCubeSectorContribution
+          (grownForestForSupportOrder choices I order).orderedCubeSectorContribution
             order.val ρ)
         =
       Finset.sum (edgeSetOrders I.edges).attach
         (fun order =>
-          (canonicalReachedForestForSupport choices I).orderedCubeSectorContribution
+          (canonicalGrownForestForSupport choices I).orderedCubeSectorContribution
             order.val ρ) := by
         apply Finset.sum_congr rfl
         intro order _horder
         exact
-          reachedForestForSupportOrder_orderedCubeSectorContribution_eq_canonical
+          grownForestForSupportOrder_orderedCubeSectorContribution_eq_canonical
             choices I order ρ
     _ =
       Finset.sum (edgeSetOrders I.edges)
         (fun order =>
-          (canonicalReachedForestForSupport choices I).orderedCubeSectorContribution
+          (canonicalGrownForestForSupport choices I).orderedCubeSectorContribution
             order ρ) := by
         exact
           Finset.sum_attach (edgeSetOrders I.edges)
             (fun order =>
-              (canonicalReachedForestForSupport choices I).orderedCubeSectorContribution
+              (canonicalGrownForestForSupport choices I).orderedCubeSectorContribution
                 order ρ)
-    _ = (canonicalReachedForestForSupport choices I).cubeContribution ρ :=
-        sum_edgeSetOrders_orderedCubeSectorContribution_eq_cubeContribution_canonicalReachedForestForSupport
+    _ = (canonicalGrownForestForSupport choices I).cubeContribution ρ :=
+        sum_edgeSetOrders_orderedCubeSectorContribution_eq_cubeContribution_canonicalGrownForestForSupport
           choices I ρ hρ
 
 /--
-For a fixed support, the canonical reached cube contribution is independent
+For a fixed support, the canonical grown cube contribution is independent
 of the auxiliary active-extension choice system.
 -/
-theorem canonicalReachedForestForSupport_cubeContribution_eq_of_choices
+theorem canonicalGrownForestForSupport_cubeContribution_eq_of_choices
     (choices₁ choices₂ : ActiveExtensionChoice V) (I : ForestIndex V)
     (ρ : (Edge V → ℝ) → ℝ) (hρ : BKARContDiff ρ) :
-    (canonicalReachedForestForSupport choices₁ I).cubeContribution ρ =
-      (canonicalReachedForestForSupport choices₂ I).cubeContribution ρ := by
+    (canonicalGrownForestForSupport choices₁ I).cubeContribution ρ =
+      (canonicalGrownForestForSupport choices₂ I).cubeContribution ρ := by
   apply cubeContribution_eq_of_edges_eq
-  simp [canonicalReachedForestForSupport_edges]
+  simp [canonicalGrownForestForSupport_edges]
   exact hρ
 
 end Forest

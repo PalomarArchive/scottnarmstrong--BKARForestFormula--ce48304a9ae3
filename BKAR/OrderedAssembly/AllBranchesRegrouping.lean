@@ -2,7 +2,7 @@ import BKAR.OrderedAssembly.AllBranches
 
 /-! # Regrouping the all-branches expansion by support and order
 
-Regroups one level of the all-branches expansion by the support reached and
+Regroups one level of the all-branches expansion by the support grown and
 the order followed: defines the local boundary support and support/order
 contributions and proves the finite regrouping identities expressing the
 expansion's boundary terms as sums over supports and their enumerating

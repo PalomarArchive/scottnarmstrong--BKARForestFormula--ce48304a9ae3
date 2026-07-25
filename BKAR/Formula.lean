@@ -16,7 +16,7 @@ where `∂_{E(F)}` is the mixed partial derivative in the edge variables of
 `F` and the interpolation point `x^F(u)` assigns to each edge the minimum
 of `u` along the unique forest path between its endpoints (`0` across
 components); the empty forest contributes `ρ zeroConfig`.  Variants:
-support/order sector forms, reached-forest sector forms with proved
+support/order sector forms, grown-forest sector forms with proved
 choice-independence, and the form with the empty sector split off
 (`bkar_formula_nonempty`).
 
@@ -58,10 +58,10 @@ private theorem bkar_formula_with_choices
 
 /--
 Canonical-rich-forest sector form of BKAR: for each support/order sector, use
-the rich forest reached by following that order through the chosen active
+the rich forest grown by following that order through the chosen active
 extension data.
 -/
-private theorem bkar_formula_reached_forests_with_choices
+private theorem bkar_formula_grown_forests_with_choices
     (choices : Forest.ActiveExtensionChoice V)
     (ρ : (Edge V → ℝ) → ℝ)
     (hρ : BKARContDiff ρ) :
@@ -69,23 +69,23 @@ private theorem bkar_formula_reached_forests_with_choices
       Finset.sum (Finset.univ : Finset (ForestIndex V))
         (fun I => Finset.sum (Forest.edgeSetOrders I.edges).attach
           (fun order =>
-            (Forest.reachedForestForSupportOrder choices I order).orderedContribution
+            (Forest.grownForestForSupportOrder choices I order).orderedContribution
               order.val ρ)) := by
   rw [bkar_formula_with_choices choices ρ hρ]
   apply Finset.sum_congr rfl
   intro I _
   exact
-    Forest.sum_rootBoundarySupportOrderContribution_eq_sum_reachedForestForSupportOrder
+    Forest.sum_rootBoundarySupportOrderContribution_eq_sum_grownForestForSupportOrder
       choices I ρ
 
 /--
 Canonical-rich closed-sector form of BKAR: via the simplex-sector conversion,
 every recursive ordered simplex contribution of
-`bkar_formula_reached_forests_with_choices` has been converted to the
-corresponding ordered cube-sector set integral for the rich forest reached by
+`bkar_formula_grown_forests_with_choices` has been converted to the
+corresponding ordered cube-sector set integral for the rich forest grown by
 that support/order.
 -/
-private theorem bkar_formula_reached_forest_cube_sectors_with_choices
+private theorem bkar_formula_grown_forest_cube_sectors_with_choices
     (choices : Forest.ActiveExtensionChoice V)
     (ρ : (Edge V → ℝ) → ℝ)
     (hρ : BKARContDiff ρ) :
@@ -93,87 +93,87 @@ private theorem bkar_formula_reached_forest_cube_sectors_with_choices
       Finset.sum (Finset.univ : Finset (ForestIndex V))
         (fun I => Finset.sum (Forest.edgeSetOrders I.edges).attach
           (fun order =>
-            (Forest.reachedForestForSupportOrder choices I order).orderedCubeSectorContribution
+            (Forest.grownForestForSupportOrder choices I order).orderedCubeSectorContribution
               order.val ρ)) := by
-  rw [bkar_formula_reached_forests_with_choices choices ρ hρ]
+  rw [bkar_formula_grown_forests_with_choices choices ρ hρ]
   apply Finset.sum_congr rfl
   intro I _
   apply Finset.sum_congr rfl
   intro order _
   exact
     Forest.orderedContribution_eq_orderedCubeSectorContribution_of_contDiff
-      (Forest.reachedForestForSupportOrder choices I order)
-      (Forest.reachedForestForSupportOrder_order_mem_edgeOrders choices I order)
+      (Forest.grownForestForSupportOrder choices I order)
+      (Forest.grownForestForSupportOrder_order_mem_edgeOrders choices I order)
       ρ hρ
 
 /--
 The final closed-sector right-hand side, still written using the rich forest
-reached by the chosen active-extension system in each support/order sector.
+grown by the chosen active-extension system in each support/order sector.
 -/
-def reachedForestCubeSectorSum
+def grownForestCubeSectorSum
     (choices : Forest.ActiveExtensionChoice V)
     (ρ : (Edge V → ℝ) → ℝ) : ℝ :=
   Finset.sum (Finset.univ : Finset (ForestIndex V))
     (fun I => Finset.sum (Forest.edgeSetOrders I.edges).attach
       (fun order =>
-        (Forest.reachedForestForSupportOrder choices I order).orderedCubeSectorContribution
+        (Forest.grownForestForSupportOrder choices I order).orderedCubeSectorContribution
           order.val ρ))
 
-private theorem reachedForestCubeSectorSum_eq
+private theorem grownForestCubeSectorSum_eq
     (choices : Forest.ActiveExtensionChoice V)
     (ρ : (Edge V → ℝ) → ℝ)
     (hρ : BKARContDiff ρ) :
-    reachedForestCubeSectorSum choices ρ = ρ oneConfig :=
-  (bkar_formula_reached_forest_cube_sectors_with_choices choices ρ hρ).symm
+    grownForestCubeSectorSum choices ρ = ρ oneConfig :=
+  (bkar_formula_grown_forest_cube_sectors_with_choices choices ρ hρ).symm
 
-/-- Compact public form of the closed-sector reached-rich BKAR identity. -/
-private theorem bkar_formula_reached_forest_cube_sector_sum_with_choices
+/-- Compact public form of the closed-sector grown-rich BKAR identity. -/
+private theorem bkar_formula_grown_forest_cube_sector_sum_with_choices
     (choices : Forest.ActiveExtensionChoice V)
     (ρ : (Edge V → ℝ) → ℝ)
     (hρ : BKARContDiff ρ) :
-    ρ oneConfig = reachedForestCubeSectorSum choices ρ :=
-  bkar_formula_reached_forest_cube_sectors_with_choices choices ρ hρ
+    ρ oneConfig = grownForestCubeSectorSum choices ρ :=
+  bkar_formula_grown_forest_cube_sectors_with_choices choices ρ hρ
 
 /--
-Canonical reached-rich cube contribution sum: one ordinary cube integral for
+Canonical grown-rich cube contribution sum: one ordinary cube integral for
 the canonical rich representative over each support.
 -/
-def canonicalReachedForestCubeContributionSum
+def canonicalGrownForestCubeContributionSum
     (choices : Forest.ActiveExtensionChoice V)
     (ρ : (Edge V → ℝ) → ℝ) : ℝ :=
   Finset.sum (Finset.univ : Finset (ForestIndex V))
     (fun I =>
-      (Forest.canonicalReachedForestForSupport choices I).cubeContribution ρ)
+      (Forest.canonicalGrownForestForSupport choices I).cubeContribution ρ)
 
 /--
-Folded BKAR formula: by the unit-cube partition step, the reached
+Folded BKAR formula: by the unit-cube partition step, the grown
 support/order cube sectors have been sectorwise canonicalized and folded into
 one ordinary cube contribution for each support.
 -/
-private theorem bkar_formula_canonical_reached_cube_contributions_with_choices
+private theorem bkar_formula_canonical_grown_cube_contributions_with_choices
     (choices : Forest.ActiveExtensionChoice V)
     (ρ : (Edge V → ℝ) → ℝ)
     (hρ : BKARContDiff ρ) :
-    ρ oneConfig = canonicalReachedForestCubeContributionSum choices ρ := by
-  rw [bkar_formula_reached_forest_cube_sectors_with_choices choices ρ hρ]
-  rw [canonicalReachedForestCubeContributionSum]
+    ρ oneConfig = canonicalGrownForestCubeContributionSum choices ρ := by
+  rw [bkar_formula_grown_forest_cube_sectors_with_choices choices ρ hρ]
+  rw [canonicalGrownForestCubeContributionSum]
   apply Finset.sum_congr rfl
   intro I _hI
   exact
-    Forest.sum_reachedForestForSupportOrder_orderedCubeSectorContribution_eq_canonicalReachedForestForSupport_cubeContribution
+    Forest.sum_grownForestForSupportOrder_orderedCubeSectorContribution_eq_canonicalGrownForestForSupport_cubeContribution
       choices I ρ hρ
 
-private theorem canonicalReachedForestCubeContributionSum_eq
+private theorem canonicalGrownForestCubeContributionSum_eq
     (choices : Forest.ActiveExtensionChoice V)
     (ρ : (Edge V → ℝ) → ℝ)
     (hρ : BKARContDiff ρ) :
-    canonicalReachedForestCubeContributionSum choices ρ = ρ oneConfig :=
-  (bkar_formula_canonical_reached_cube_contributions_with_choices
+    canonicalGrownForestCubeContributionSum choices ρ = ρ oneConfig :=
+  (bkar_formula_canonical_grown_cube_contributions_with_choices
     choices ρ hρ).symm
 
 /--
 Support-sum form, with the right-hand side expressed directly
-through the forest index rather than through a reached rich representative.
+through the forest index rather than through a grown rich representative.
 -/
 private theorem bkar_formula_forestIndex_cube_contributions_with_choices
     (choices : Forest.ActiveExtensionChoice V)
@@ -182,58 +182,58 @@ private theorem bkar_formula_forestIndex_cube_contributions_with_choices
     ρ oneConfig =
       Finset.sum (Finset.univ : Finset (ForestIndex V))
         (fun I => I.cubeContribution ρ) := by
-  rw [bkar_formula_canonical_reached_cube_contributions_with_choices
+  rw [bkar_formula_canonical_grown_cube_contributions_with_choices
     choices ρ hρ]
-  rw [canonicalReachedForestCubeContributionSum]
+  rw [canonicalGrownForestCubeContributionSum]
   apply Finset.sum_congr rfl
   intro I _hI
-  exact (I.cubeContribution_eq_canonicalReachedForestForSupport
+  exact (I.cubeContribution_eq_canonicalGrownForestForSupport
     choices ρ hρ).symm
 
 /--
-The total reached-rich closed-sector sum is independent of the auxiliary rich
+The total grown-rich closed-sector sum is independent of the auxiliary rich
 active-extension choices. This is the honest global choice-independence fact
 available from the proved BKAR identity without assuming path-data
 proof-irrelevance for individual same-edge rich forests.
 -/
-theorem reachedForestCubeSectorSum_choice_independent
+theorem grownForestCubeSectorSum_choice_independent
     (choices₁ choices₂ : Forest.ActiveExtensionChoice V)
     (ρ : (Edge V → ℝ) → ℝ)
     (hρ : BKARContDiff ρ) :
-    reachedForestCubeSectorSum choices₁ ρ =
-      reachedForestCubeSectorSum choices₂ ρ := by
-  rw [reachedForestCubeSectorSum_eq choices₁ ρ hρ,
-    reachedForestCubeSectorSum_eq choices₂ ρ hρ]
+    grownForestCubeSectorSum choices₁ ρ =
+      grownForestCubeSectorSum choices₂ ρ := by
+  rw [grownForestCubeSectorSum_eq choices₁ ρ hρ,
+    grownForestCubeSectorSum_eq choices₂ ρ hρ]
 
 /--
-The folded canonical reached-rich cube contribution sum is also independent
+The folded canonical grown-rich cube contribution sum is also independent
 of the auxiliary active-extension choices.
 -/
-theorem canonicalReachedForestCubeContributionSum_choice_independent
+theorem canonicalGrownForestCubeContributionSum_choice_independent
     (choices₁ choices₂ : Forest.ActiveExtensionChoice V)
     (ρ : (Edge V → ℝ) → ℝ)
     (hρ : BKARContDiff ρ) :
-    canonicalReachedForestCubeContributionSum choices₁ ρ =
-      canonicalReachedForestCubeContributionSum choices₂ ρ := by
-  rw [canonicalReachedForestCubeContributionSum_eq choices₁ ρ hρ,
-    canonicalReachedForestCubeContributionSum_eq choices₂ ρ hρ]
+    canonicalGrownForestCubeContributionSum choices₁ ρ =
+      canonicalGrownForestCubeContributionSum choices₂ ρ := by
+  rw [canonicalGrownForestCubeContributionSum_eq choices₁ ρ hρ,
+    canonicalGrownForestCubeContributionSum_eq choices₂ ρ hρ]
 
 /--
-For a fixed choice system and support, the canonical reached representative's
+For a fixed choice system and support, the canonical grown representative's
 usual cube contribution is exactly the sum over all ordered sectors of that
 same representative.
 -/
-theorem canonicalReachedForestForSupport_cubeContribution_eq_sum_edgeSetOrders
+theorem canonicalGrownForestForSupport_cubeContribution_eq_sum_edgeSetOrders
     (choices : Forest.ActiveExtensionChoice V)
     (I : ForestIndex V) (ρ : (Edge V → ℝ) → ℝ)
     (hρ : BKARContDiff ρ) :
-    (Forest.canonicalReachedForestForSupport choices I).cubeContribution ρ =
+    (Forest.canonicalGrownForestForSupport choices I).cubeContribution ρ =
       Finset.sum (Forest.edgeSetOrders I.edges)
         (fun order =>
-          (Forest.canonicalReachedForestForSupport choices I).orderedCubeSectorContribution
+          (Forest.canonicalGrownForestForSupport choices I).orderedCubeSectorContribution
             order ρ) := by
   exact
-    (Forest.sum_edgeSetOrders_orderedCubeSectorContribution_eq_cubeContribution_canonicalReachedForestForSupport
+    (Forest.sum_edgeSetOrders_orderedCubeSectorContribution_eq_cubeContribution_canonicalGrownForestForSupport
       choices I ρ hρ).symm
 
 /--
@@ -273,10 +273,10 @@ theorem bkar_formula
 
 /--
 Public canonical-rich-forest sector form. This removes the existential rich
-forest bridge from each sector by choosing the forest reached by the canonical
+forest bridge from each sector by choosing the forest grown by the canonical
 order follower.
 -/
-theorem bkar_formula_reached_forests
+theorem bkar_formula_grown_forests
     (ρ : (Edge V → ℝ) → ℝ)
     (hρ : BKARContDiff ρ) :
     ∀ choices : Forest.ActiveExtensionChoice V,
@@ -284,16 +284,16 @@ theorem bkar_formula_reached_forests
         Finset.sum (Finset.univ : Finset (ForestIndex V))
           (fun I => Finset.sum (Forest.edgeSetOrders I.edges).attach
             (fun order =>
-              (Forest.reachedForestForSupportOrder choices I order).orderedContribution
+              (Forest.grownForestForSupportOrder choices I order).orderedContribution
                 order.val ρ)) :=
-  fun choices => bkar_formula_reached_forests_with_choices choices ρ hρ
+  fun choices => bkar_formula_grown_forests_with_choices choices ρ hρ
 
 /--
 Public canonical-rich closed-sector form. The rich forest choice remaining in
 the sector integrand is removed by the canonicalized forms below (see
 `bkar_formula_forestIndex_cube_contributions`).
 -/
-theorem bkar_formula_reached_forest_cube_sectors
+theorem bkar_formula_grown_forest_cube_sectors
     (ρ : (Edge V → ℝ) → ℝ)
     (hρ : BKARContDiff ρ) :
     ∀ choices : Forest.ActiveExtensionChoice V,
@@ -301,34 +301,34 @@ theorem bkar_formula_reached_forest_cube_sectors
         Finset.sum (Finset.univ : Finset (ForestIndex V))
           (fun I => Finset.sum (Forest.edgeSetOrders I.edges).attach
             (fun order =>
-              (Forest.reachedForestForSupportOrder choices I order).orderedCubeSectorContribution
+              (Forest.grownForestForSupportOrder choices I order).orderedCubeSectorContribution
                 order.val ρ)) :=
-  fun choices => bkar_formula_reached_forest_cube_sectors_with_choices choices ρ hρ
+  fun choices => bkar_formula_grown_forest_cube_sectors_with_choices choices ρ hρ
 
 /--
-Public compact reached-rich closed-sector form. The accompanying theorem
-`reachedForestCubeSectorSum_choice_independent` proves that the right-hand
+Public compact grown-rich closed-sector form. The accompanying theorem
+`grownForestCubeSectorSum_choice_independent` proves that the right-hand
 side is independent of the auxiliary rich active-extension choices.
 -/
-theorem bkar_formula_reached_forest_cube_sector_sum
+theorem bkar_formula_grown_forest_cube_sector_sum
     (ρ : (Edge V → ℝ) → ℝ)
     (hρ : BKARContDiff ρ) :
     ∀ choices : Forest.ActiveExtensionChoice V,
-      ρ oneConfig = reachedForestCubeSectorSum choices ρ :=
-  fun choices => bkar_formula_reached_forest_cube_sector_sum_with_choices choices ρ hρ
+      ρ oneConfig = grownForestCubeSectorSum choices ρ :=
+  fun choices => bkar_formula_grown_forest_cube_sector_sum_with_choices choices ρ hρ
 
 /--
 Public folded canonical-rich cube-contribution BKAR form. This is the
 support-indexed sum, modulo the still-explicit choice of rich
 representatives used to realize each abstract forest support.
 -/
-theorem bkar_formula_canonical_reached_cube_contributions
+theorem bkar_formula_canonical_grown_cube_contributions
     (ρ : (Edge V → ℝ) → ℝ)
     (hρ : BKARContDiff ρ) :
     ∀ choices : Forest.ActiveExtensionChoice V,
-      ρ oneConfig = canonicalReachedForestCubeContributionSum choices ρ :=
+      ρ oneConfig = canonicalGrownForestCubeContributionSum choices ρ :=
   fun choices =>
-    bkar_formula_canonical_reached_cube_contributions_with_choices
+    bkar_formula_canonical_grown_cube_contributions_with_choices
       choices ρ hρ
 
 /--

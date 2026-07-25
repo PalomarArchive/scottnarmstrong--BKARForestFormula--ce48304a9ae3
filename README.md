@@ -92,7 +92,7 @@ The vocabulary (`V` is any `Fintype` with `DecidableEq`):
   at the path-minimum interpolation point `standardInterp`
   ([`BKAR/Interpolation.lean`](BKAR/Interpolation.lean)), realized through a
   canonical forest representative of the edge set — with the realization
-  proved immaterial (`cubeContribution_eq_canonicalReachedForestForSupport`).
+  proved immaterial (`cubeContribution_eq_canonicalGrownForestForSupport`).
 - `BKARContDiff ρ` ([`BKAR/Smoothness.lean`](BKAR/Smoothness.lean)) — the
   regularity hypothesis, defined as `ContDiff ℝ ⊤ ρ`; the outer `⊤` of
   Mathlib's smoothness scale `WithTop ℕ∞` denotes `ω`, so this asserts
@@ -110,11 +110,11 @@ form, and no claim is made at finite regularity.
 
 **Variants.** [`BKAR/Formula.lean`](BKAR/Formula.lean) also exposes the
 identity in its ordered/sector forms: the support/order sector form
-(`bkar_formula`), the reached-forest sector and cube-sector forms
-(`bkar_formula_reached_forests`,
-`bkar_formula_reached_forest_cube_sectors`), proved independence of the
+(`bkar_formula`), the grown-forest sector and cube-sector forms
+(`bkar_formula_grown_forests`,
+`bkar_formula_grown_forest_cube_sectors`), proved independence of the
 auxiliary forest-extension choices
-(`reachedForestCubeSectorSum_choice_independent`), and the form with the
+(`grownForestCubeSectorSum_choice_independent`), and the form with the
 empty-forest term split off as `ρ zeroConfig` (`bkar_formula_nonempty`).
 The `BKAR/Threshold*.lean` files develop a threshold / layer-cake API for
 the interpolation point: threshold connectivity in the forest is equivalent

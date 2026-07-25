@@ -3,7 +3,7 @@ import BKAR.OrderedAssembly.AllBranchesFiberBridge.Core
 /-! # The fiber bridge: order sums and low-rank cases
 
 Sums the fiber bridge over all orders of a fixed support: the summed root
-fiber contribution equals the ordered contribution of the reached forest
+fiber contribution equals the ordered contribution of the grown forest
 when `followOrder` succeeds and vanishes otherwise, with the empty,
 singleton, and pair supports worked out explicitly.
 -/
@@ -130,8 +130,8 @@ theorem sum_rootBoundarySupportOrderContribution_eq_zero_of_followOrder_eq_none
 
 /--
 For a canonical support order, the root fiber is an ordered sector of the rich
-forest reached by following that order. This isolates the only remaining
-choice dependence in the sector integrand: the reached rich forest data.
+forest grown by following that order. This isolates the only remaining
+choice dependence in the sector integrand: the grown rich forest data.
 -/
 theorem exists_rootBoundarySupportOrderContribution_eq_orderedContribution_of_mem_edgeSetOrders
     (choices : ActiveExtensionChoice V)
@@ -166,7 +166,7 @@ theorem exists_rootBoundarySupportOrderContribution_eq_orderedContribution_of_me
 
 /--
 After summing over all support indices, a canonical order leaves the ordered
-sector of the rich forest reached by following that order.
+sector of the rich forest grown by following that order.
 -/
 theorem exists_sum_rootBoundarySupportOrderContribution_eq_orderedContribution_of_mem_edgeSetOrders
     (choices : ActiveExtensionChoice V)
@@ -360,7 +360,7 @@ theorem rootBoundarySupportOrderContribution_pair_eq_orderedContribution
 
 /--
 After summing over all support indices, a fixed active two-edge order leaves
-only the support reached by the corresponding two chosen extensions.
+only the support grown by the corresponding two chosen extensions.
 -/
 theorem sum_rootBoundarySupportOrderContribution_pair
     (choices : ActiveExtensionChoice V)

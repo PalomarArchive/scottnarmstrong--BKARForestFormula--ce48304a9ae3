@@ -145,13 +145,18 @@ alignment:
     - source: "Mathlib-only challenge restatement of the flagship"
       lean: "BKARMirror.bkar_formula_forestIndex_cube_contributions"
       module: "Audit.ForestFormula.Challenge / Audit.ForestFormula.Solution"
-      status: "proved"
+      status: "comparator-checked"
       note: >-
         Challenge imports only Mathlib (forests via SimpleGraph.IsAcyclic,
         interpolation via the threshold sSup characterization) and contains
         one intentional theorem-body sorry; the solution proves the
-        byte-identical statement from the repository flagship.
+        byte-identical statement from the repository flagship. Checked by
+        running leanprover/comparator on Audit/ForestFormula/comparator.json
+        (statements agree, axiom allowlist respected, Lean kernel accepts
+        the solution).
 
 acknowledgements: >-
-  Built on Lean 4, Mathlib, and Lake; the audit in Audit/ follows the
-  leanprover/comparator challenge/solution format.
+  The author was supported by the European Research Council (ERC) under the
+  European Union's Horizon Europe research and innovation programme (grant
+  agreement No. 101200828). Built on Lean 4, Mathlib, Lake, and
+  leanprover/comparator.

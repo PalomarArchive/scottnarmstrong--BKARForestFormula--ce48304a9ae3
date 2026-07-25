@@ -153,7 +153,11 @@ differs) from the repository flagship through explicit bridge lemmas, and
 `#print axioms` on the proved endpoint
 `BKARMirror.bkar_formula_forestIndex_cube_contributions` reports exactly
 `[propext, Classical.choice, Quot.sound]`. The comparator configuration is
-[`Audit/ForestFormula/comparator.json`](Audit/ForestFormula/comparator.json).
+[`Audit/ForestFormula/comparator.json`](Audit/ForestFormula/comparator.json),
+and the comparator has been executed against it
+(`lake env comparator Audit/ForestFormula/comparator.json`): it exports both
+modules, confirms the challenge and solution statements agree, checks the
+axiom allowlist, and the Lean kernel accepts the solution.
 
 ## Building
 
@@ -222,6 +226,17 @@ This formalization is built on [Lean 4](https://lean-lang.org) and
 The Lean development is by **Scott Armstrong**. If you use this
 formalization, please cite it using the metadata in
 [`CITATION.cff`](CITATION.cff).
+
+## Acknowledgements
+
+The author was supported by the European Research Council (ERC) under the
+European Union's Horizon Europe research and innovation programme, grant
+agreement No. 101200828.
+
+This formalization is built on [Lean 4](https://lean-lang.org) and
+[Mathlib](https://github.com/leanprover-community/mathlib4); the comparator
+audit in [`Audit/`](Audit/) uses
+[`leanprover/comparator`](https://github.com/leanprover/comparator).
 
 ## License
 

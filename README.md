@@ -11,7 +11,7 @@ built on [`mathlib`](https://github.com/leanprover-community/mathlib4).
 Let `V` be a finite vertex set and write `Edge V` for the edges of the
 complete graph on `V` (the off-diagonal unordered pairs of vertices). The
 BKAR forest interpolation formula states that for every function
-`ρ : (Edge V → ℝ) → ℝ` smooth on the edge-coupling space,
+`ρ : (Edge V → ℝ) → ℝ` real-analytic on the edge-coupling space,
 
 > `ρ(1,…,1) = Σ_F ∫_{[0,1]^{E(F)}} ∂_{E(F)} ρ (x^F(u)) du ,`
 
@@ -94,13 +94,17 @@ The vocabulary (`V` is any `Fintype` with `DecidableEq`):
   canonical forest representative of the edge set — with the realization
   proved immaterial (`cubeContribution_eq_canonicalReachedForestForSupport`).
 - `BKARContDiff ρ` ([`BKAR/Smoothness.lean`](BKAR/Smoothness.lean)) — the
-  smoothness hypothesis, defined as `ContDiff ℝ ⊤ ρ` (that is, `C^∞`).
+  regularity hypothesis, defined as `ContDiff ℝ ⊤ ρ`; the outer `⊤` of
+  Mathlib's smoothness scale `WithTop ℕ∞` denotes `ω`, so this asserts
+  real-analyticity (`C^ω`).
 
-**On the smoothness hypothesis.** The classical BKAR formula requires only
+**On the regularity hypothesis.** The classical BKAR formula requires only
 `C^{|V|−1}` regularity of `ρ` (a forest on `V` has at most `|V|−1` edges, so
-at most `|V|−1` derivatives are ever taken). The formalization assumes `C^∞`
-(`BKARContDiff = ContDiff ℝ ⊤`). This is a deliberate strengthening of the
-hypothesis, made to streamline the analytic side conditions of the induction;
+at most `|V|−1` derivatives are ever taken). The formalization assumes
+`BKARContDiff = ContDiff ℝ ⊤`, which in Mathlib's smoothness scale is
+real-analyticity (`C^ω`), stronger even than `C^∞`. This is a deliberate
+strengthening of the hypothesis, made to streamline the analytic side
+conditions of the induction;
 the statement proved is correspondingly weaker than the sharpest classical
 form, and no claim is made at finite regularity.
 

@@ -31,9 +31,10 @@ The mirror design choices (validated in the X0 design gate) are:
 The formula asserts that the value of `ρ` at the all-ones coupling is the sum,
 over all acyclic edge subsets `F` of the complete graph on `V`, of
 `∫_{[0,1]^{E(F)}} ∂_{E(F)} ρ (x^F(u)) du` (the empty forest contributing
-`ρ(0,…,0) = ρ 0`).  The smoothness hypothesis `ContDiffHyp` mirrors the
-repository's `BKARContDiff = ContDiff ℝ ⊤` (a `C^∞` strengthening of the
-classical `C^{|V|-1}` hypothesis).
+`ρ(0,…,0) = ρ 0`).  The regularity hypothesis `ContDiffHyp` mirrors the
+repository's `BKARContDiff = ContDiff ℝ ⊤` — real-analyticity (`C^ω`, the
+top of Mathlib's smoothness scale), a strengthening of the classical
+`C^{|V|-1}` hypothesis.
 
 ## References
 

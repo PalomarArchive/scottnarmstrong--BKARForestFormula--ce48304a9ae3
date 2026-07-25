@@ -4,17 +4,19 @@ import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import BKAR.PartialDeriv
 
-/-! # The global smoothness hypothesis
+/-! # The global regularity hypothesis
 
-Defines `BKARContDiff ρ`, the hypothesis that `ρ` is `C^∞` on the finite
-edge-coupling space, and derives from it the analytic facts consumed by the
-proof of the BKAR forest interpolation formula (see `BKAR.Formula`):
-continuity and differentiability of iterated mixed partials, and
-integrability of the integrands appearing in the induction.
+Defines `BKARContDiff ρ`, the hypothesis `ContDiff ℝ ⊤ ρ` on the finite
+edge-coupling space — the outer `⊤` of Mathlib's smoothness scale
+`WithTop ℕ∞` denotes `ω`, so this is real-analyticity (`C^ω`) — and derives
+from it the analytic facts consumed by the proof of the BKAR forest
+interpolation formula (see `BKAR.Formula`): continuity and differentiability
+of iterated mixed partials, and integrability of the integrands appearing in
+the induction.
 
 The classical formula requires only finitely many derivatives (`C^{|V|-1}`
-suffices); assuming `C^∞` is a deliberate strengthening of the hypothesis
-that keeps the analytic bookkeeping uniform in the induction.
+suffices); assuming analyticity is a deliberate strengthening of the
+hypothesis that keeps the analytic bookkeeping uniform in the induction.
 -/
 
 namespace BKAR
@@ -22,11 +24,12 @@ namespace BKAR
 variable {V : Type*} [Fintype V] [DecidableEq V]
 
 /--
-The global smoothness hypothesis intended to discharge the analytic side
+The global regularity hypothesis intended to discharge the analytic side
 conditions in the BKAR induction.
 
-It is deliberately only `C^∞` smoothness on the finite edge-parameter space;
-the order/support conditions remain separate combinatorial obligations.
+It is deliberately a single global analyticity hypothesis (`C^ω`, the top
+`⊤` of Mathlib's smoothness scale) on the finite edge-parameter space; the
+order/support conditions remain separate combinatorial obligations.
 -/
 def BKARContDiff (ρ : (Edge V → ℝ) → ℝ) : Prop :=
   ContDiff ℝ (⊤ : WithTop ℕ∞) ρ

@@ -4,7 +4,8 @@ import BKAR.OrderedAssembly.AllBranchesSmoothness
 /-! # The BKAR forest interpolation formula
 
 Main results.  For a finite vertex set `V` and `ρ : (Edge V → ℝ) → ℝ`
-smooth on the edge-coupling space (`BKARContDiff`), the flagship theorem
+real-analytic on the edge-coupling space (`BKARContDiff`), the flagship
+theorem
 `bkar_formula_forestIndex_cube_contributions` states
 
   `ρ oneConfig = ∑ I : ForestIndex V, I.cubeContribution ρ`,
@@ -19,8 +20,9 @@ support/order sector forms, reached-forest sector forms with proved
 choice-independence, and the form with the empty sector split off
 (`bkar_formula_nonempty`).
 
-The formalization assumes `C^∞` smoothness where the classical statement
-needs only `C^{|V|-1}` — a deliberate strengthening of the hypothesis.
+The formalization assumes real-analyticity (`ContDiff ℝ ⊤`, that is `C^ω`)
+where the classical statement needs only `C^{|V|-1}` — a deliberate
+strengthening of the hypothesis.
 
 ## References
 

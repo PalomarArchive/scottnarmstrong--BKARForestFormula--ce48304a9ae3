@@ -256,7 +256,7 @@ private theorem bkar_formula_nonempty_with_choices
 
 /--
 Public scalar BKAR theorem. The statement is uniform in the auxiliary rich
-forest-extension choices used internally by the ordered assembly.
+forest-extension choices made by the ordered assembly.
 -/
 theorem bkar_formula
     (ρ : (Edge V → ℝ) → ℝ)

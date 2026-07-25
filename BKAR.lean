@@ -57,8 +57,8 @@ import BKAR.ThresholdLayerCake
 
 Root facade: importing this module brings in the whole development.
 
-For a finite vertex set `V` and a function `ρ : (Edge V → ℝ) → ℝ`
-real-analytic on the edge-coupling space (`BKARContDiff`), the BKAR forest
+For a finite vertex set `V` and a function `ρ : (Edge V → ℝ) → ℝ` smooth
+(`C^∞`) on the edge-coupling space (`BKARContDiff`), the BKAR forest
 interpolation formula states
 
   `ρ(1,…,1) = ∑_{forests F} ∫_{[0,1]^{E(F)}} ∂_{E(F)} ρ (x^F(u)) du`,

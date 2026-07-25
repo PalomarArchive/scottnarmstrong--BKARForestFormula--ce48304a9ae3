@@ -22,8 +22,8 @@ open MeasureTheory
 variable {V : Type*} [Fintype V] [DecidableEq V]
 
 /--
-Closed ordered cube-sector contributions are invariant under replacing a rich
-forest by another rich forest with the same underlying edge set.
+Closed ordered cube-sector contributions are invariant under replacing a `Forest` representative
+by another `Forest` representative with the same underlying edge set.
 -/
 theorem orderedCubeSectorContribution_eq_of_edges_eq
     (F G : Forest V) (hedges : F.edges = G.edges)
@@ -55,8 +55,8 @@ theorem sum_edgeOrders_orderedCubeSectorContribution_eq_cubeContribution
   (F.cubeContribution_eq_sum_orderedCubeSectorContribution ρ hρ).symm
 
 /--
-The unordered cube contribution depends only on the edge set, not on the rich
-forest path data.
+The unordered cube contribution depends only on the edge set, not on the
+path data stored in the `Forest` representative.
 -/
 theorem cubeContribution_eq_of_edges_eq
     (F G : Forest V) (hedges : F.edges = G.edges)
@@ -118,7 +118,7 @@ theorem sum_edgeSetOrders_orderedCubeSectorContribution_eq_cubeContribution_cano
 
 /--
 After sectorwise canonicalization, the whole support/order sum over grown
-rich forests folds to the ordinary cube contribution of the canonical grown
+`Forest` representatives folds to the ordinary cube contribution of the canonical grown
 representative.
 -/
 theorem sum_grownForestForSupportOrder_orderedCubeSectorContribution_eq_canonicalGrownForestForSupport_cubeContribution

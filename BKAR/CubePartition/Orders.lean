@@ -444,7 +444,7 @@ theorem paramValue_paramsOfOrder_eq_of_edges_eq
 
 /--
 In a common edge order, `paramsOfOrder` gives the same standard interpolation
-point for any two rich forests with the same underlying edge set.
+point for any two `Forest` representatives with the same underlying edge set.
 -/
 theorem standardInterp_paramsOfOrder_eq_of_edges_eq
     (F G : Forest V) (hedges : F.edges = G.edges)

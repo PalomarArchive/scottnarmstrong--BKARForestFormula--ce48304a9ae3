@@ -52,7 +52,7 @@ variable {G : Forest V} {order : List (Edge V)}
 
 /--
 An ordered growth from the empty forest computes the same integral as the
-ordered contribution of its terminal rich forest in that growth order.
+ordered contribution of its terminal `Forest` representative in that growth order.
 -/
 theorem branchIntegral_emptyStart_eq_orderedContribution
     (growth : OrderedGrowth (Forest.empty V) order G)
@@ -131,7 +131,7 @@ theorem grownForestForSupportOrder_branchPoint_eq_standardInterp_paramsOfOrder
 
 /--
 The grown support/order branch integrand is the usual ordered-sector
-integrand of the grown rich forest, in list simplex coordinates.
+integrand of the grown `Forest` representative, in list simplex coordinates.
 -/
 theorem grownForestForSupportOrder_branchIntegrand_eq_orderedSectorIntegrand
     (choices : ActiveExtensionChoice V)

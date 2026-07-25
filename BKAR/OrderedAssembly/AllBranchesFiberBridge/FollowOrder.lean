@@ -86,8 +86,8 @@ theorem chosenGrowth_of_followOrder?_eq_some
 
 /--
 Canonical orders of an acyclic target support can be followed through any
-choice of rich active extensions. The invariant says that the current rich
-forest carries the already-consumed prefix, while `order` is the remaining
+choice of active extensions. The invariant says that the current
+`Forest` representative carries the already-consumed prefix, while `order` is the remaining
 suffix and `S` is the final edge set.
 -/
 theorem exists_followOrder?_eq_some_of_acyclic_union
@@ -158,8 +158,8 @@ theorem exists_followOrder?_eq_some_of_acyclic_union
       exact hfollow
 
 /--
-Every canonical order of a forest index follows to some rich forest whose
-support is exactly that index, independently of the rich extension choices.
+Every canonical order of a forest index follows to some `Forest` representative whose
+support is exactly that index, independently of the extension choices.
 -/
 theorem exists_followOrder?_eq_some_support_of_mem_edgeSetOrders
     (choices : ActiveExtensionChoice V)

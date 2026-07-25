@@ -33,6 +33,7 @@ byte-identical challenge statement.
 
 noncomputable section
 open MeasureTheory
+open scoped ContDiff
 
 namespace BKARMirror
 
@@ -117,7 +118,7 @@ def cubeContribution (J : ForestIndex V) (ρ : (Edge V → ℝ) → ℝ) : ℝ :
   ∫ u in unitCube J, mixedPartial J ρ (standardInterp J u)
 
 /-- BKAR smoothness hypothesis (mirror of `BKARContDiff`). -/
-def ContDiffHyp (ρ : (Edge V → ℝ) → ℝ) : Prop := ContDiff ℝ (⊤ : WithTop ℕ∞) ρ
+def ContDiffHyp (ρ : (Edge V → ℝ) → ℝ) : Prop := ContDiff ℝ (∞ : WithTop ℕ∞) ρ
 
 /-! ## Q1 bridge: mirror graph acyclicity ↔ repository certificate -/
 
@@ -297,7 +298,7 @@ theorem cubeContribution_bridge (J : ForestIndex V)
   classical
   obtain ⟨data⟩ := (acyclic_bridge J.edges).mp J.acyclic
   obtain ⟨choices⟩ := BKAR.Forest.nonempty_activeExtensionChoice V
-  -- Core: the mirror integral equals the rich-forest cube contribution.
+  -- Core: the mirror integral equals the repository cube contribution.
   have hcore : cubeContribution J ρ = (data.toForest).cubeContribution ρ := by
     unfold cubeContribution BKAR.Forest.cubeContribution
     apply setIntegral_congr_fun

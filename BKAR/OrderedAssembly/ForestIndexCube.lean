@@ -22,7 +22,7 @@ variable {V : Type*} [Fintype V] [DecidableEq V]
 The ordinary cube contribution attached to an abstract forest index.
 
 The value is independent of the active-extension choice system used to realize
-the support as a rich forest; if no such system is available, this definition
+the support as a `Forest` representative; if no such system is available, this definition
 uses `0` as a harmless fallback. The public BKAR theorem will remove that
 fallback by constructing a global choice system.
 -/

@@ -29,9 +29,8 @@ sources:
 status:
   scope: >-
     A Lean 4 / Mathlib formalization of the Brydges-Kennedy-Abdesselam-Rivasseau
-    forest interpolation formula: for a finite vertex set V and a real-analytic
-    (C-omega) function rho on the edge-coupling space of the complete graph on
-    V, the
+    forest interpolation formula: for a finite vertex set V and a C-infinity
+    function rho on the edge-coupling space of the complete graph on V, the
     value of rho at the all-ones coupling equals the sum, over all acyclic edge
     subsets F, of the integral over the unit cube [0,1]^E(F) of the mixed
     partial derivative of rho in the edge variables of F, evaluated at the
@@ -111,12 +110,12 @@ automation:
 
 fidelity:
   divergences: >-
-    The formalization assumes real-analyticity of rho (BKARContDiff =
-    ContDiff R top; the top of Mathlib's smoothness scale WithTop(NatInf)
-    denotes omega, i.e. C-omega) where the classical BKAR formula requires
-    only C^(|V|-1) regularity (a forest on V has at most |V|-1 edges). This
-    is a deliberate strengthening of the hypothesis; no claim is made at
-    finite regularity.
+    The formalization assumes C-infinity smoothness of rho (BKARContDiff =
+    ContDiff R infinity, deliberately the C-infinity exponent and not the
+    analytic top of Mathlib's smoothness scale) where the classical BKAR
+    formula requires only C^(|V|-1) regularity (a forest on V has at most
+    |V|-1 edges). This is a deliberate strengthening of the hypothesis; no
+    claim is made at finite regularity.
     The formula is otherwise stated in its standard scalar form on the
     edge-coupling space of the complete graph on a finite vertex set.
 
@@ -140,9 +139,9 @@ alignment:
       module: "BKAR.Formula"
       status: "proved"
       note: >-
-        Real-analytic (C-omega) hypothesis in place of the classical
-        C^(|V|-1); sector-form and empty-split variants proved alongside in
-        the same module.
+        C-infinity hypothesis in place of the classical C^(|V|-1);
+        sector-form and empty-split variants proved alongside in the same
+        module.
     - source: "Mathlib-only challenge restatement of the flagship"
       lean: "BKARMirror.bkar_formula_forestIndex_cube_contributions"
       module: "Audit.ForestFormula.Challenge / Audit.ForestFormula.Solution"

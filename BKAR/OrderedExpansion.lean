@@ -185,9 +185,9 @@ theorem activeEdges_card_lt (h : ActiveExtension F e) :
 end ActiveExtension
 
 /--
-Any rich forest whose edge set is obtained by inserting an active edge gives the
+Any `Forest` representative whose edge set is obtained by inserting an active edge gives the
 corresponding one-edge extension certificate.  Thus the hard existence problem
-for active extensions is exactly the construction of the inserted rich forest.
+for active extensions is exactly the construction of the inserted `Forest` representative.
 -/
 theorem edgeExtension_of_edges_eq_insert
     {F F' : Forest V} {e₀ : Edge V}
@@ -253,7 +253,7 @@ theorem edgeExtension_of_edges_eq_insert
 
 /--
 Packaging form of `edgeExtension_of_edges_eq_insert`: to produce an active
-extension, it is enough to produce a rich forest with the inserted edge set.
+extension, it is enough to produce a `Forest` representative with the inserted edge set.
 -/
 def activeExtensionOfEdgesEqInsert
     {F F' : Forest V} {e₀ : Edge V}
@@ -265,7 +265,7 @@ def activeExtensionOfEdgesEqInsert
 
 /--
 Existential packaging form for the final choice-removal step.  The remaining
-hard graph obligation is now isolated as existence of a rich forest whose
+hard graph obligation is now isolated as existence of a `Forest` representative whose
 support is the inserted active edge set.
 -/
 theorem nonempty_activeExtension_of_exists_forest_edges_eq_insert

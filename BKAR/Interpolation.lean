@@ -259,7 +259,7 @@ theorem pathMin_eq_of_forall (F G : Forest V)
 
 /--
 The standard BKAR interpolation point only depends on the underlying edge set
-and the ambient edge-parameter values, not on the particular rich path data
+and the ambient edge-parameter values, not on the particular path data
 stored in a `Forest`.
 -/
 theorem standardInterp_eq_of_edges_eq (F G : Forest V)

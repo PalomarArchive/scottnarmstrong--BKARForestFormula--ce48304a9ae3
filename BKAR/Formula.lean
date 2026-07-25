@@ -4,8 +4,7 @@ import BKAR.OrderedAssembly.AllBranchesSmoothness
 /-! # The BKAR forest interpolation formula
 
 Main results.  For a finite vertex set `V` and `ρ : (Edge V → ℝ) → ℝ`
-real-analytic on the edge-coupling space (`BKARContDiff`), the flagship
-theorem
+smooth on the edge-coupling space (`BKARContDiff`), the flagship theorem
 `bkar_formula_forestIndex_cube_contributions` states
 
   `ρ oneConfig = ∑ I : ForestIndex V, I.cubeContribution ρ`,
@@ -20,9 +19,8 @@ support/order sector forms, grown-forest sector forms with proved
 choice-independence, and the form with the empty sector split off
 (`bkar_formula_nonempty`).
 
-The formalization assumes real-analyticity (`ContDiff ℝ ⊤`, that is `C^ω`)
-where the classical statement needs only `C^{|V|-1}` — a deliberate
-strengthening of the hypothesis.
+The formalization assumes `C^∞` smoothness where the classical statement
+needs only `C^{|V|-1}` — a deliberate strengthening of the hypothesis.
 
 ## References
 
@@ -57,8 +55,8 @@ private theorem bkar_formula_with_choices
     hρ choices
 
 /--
-Canonical-rich-forest sector form of BKAR: for each support/order sector, use
-the rich forest grown by following that order through the chosen active
+Canonical-representative sector form of BKAR: for each support/order sector, use
+the `Forest` representative grown by following that order through the chosen active
 extension data.
 -/
 private theorem bkar_formula_grown_forests_with_choices
@@ -79,10 +77,10 @@ private theorem bkar_formula_grown_forests_with_choices
       choices I ρ
 
 /--
-Canonical-rich closed-sector form of BKAR: via the simplex-sector conversion,
+Canonical-representative closed-sector form of BKAR: via the simplex-sector conversion,
 every recursive ordered simplex contribution of
 `bkar_formula_grown_forests_with_choices` has been converted to the
-corresponding ordered cube-sector set integral for the rich forest grown by
+corresponding ordered cube-sector set integral for the `Forest` representative grown by
 that support/order.
 -/
 private theorem bkar_formula_grown_forest_cube_sectors_with_choices
@@ -107,7 +105,7 @@ private theorem bkar_formula_grown_forest_cube_sectors_with_choices
       ρ hρ
 
 /--
-The final closed-sector right-hand side, still written using the rich forest
+The final closed-sector right-hand side, still written using the `Forest` representative
 grown by the chosen active-extension system in each support/order sector.
 -/
 def grownForestCubeSectorSum
@@ -126,7 +124,7 @@ private theorem grownForestCubeSectorSum_eq
     grownForestCubeSectorSum choices ρ = ρ oneConfig :=
   (bkar_formula_grown_forest_cube_sectors_with_choices choices ρ hρ).symm
 
-/-- Compact public form of the closed-sector grown-rich BKAR identity. -/
+/-- Compact public form of the closed-sector grown-representative BKAR identity. -/
 private theorem bkar_formula_grown_forest_cube_sector_sum_with_choices
     (choices : Forest.ActiveExtensionChoice V)
     (ρ : (Edge V → ℝ) → ℝ)
@@ -135,8 +133,8 @@ private theorem bkar_formula_grown_forest_cube_sector_sum_with_choices
   bkar_formula_grown_forest_cube_sectors_with_choices choices ρ hρ
 
 /--
-Canonical grown-rich cube contribution sum: one ordinary cube integral for
-the canonical rich representative over each support.
+Canonical grown-representative cube contribution sum: one ordinary cube integral for
+the canonical `Forest` representative over each support.
 -/
 def canonicalGrownForestCubeContributionSum
     (choices : Forest.ActiveExtensionChoice V)
@@ -173,7 +171,7 @@ private theorem canonicalGrownForestCubeContributionSum_eq
 
 /--
 Support-sum form, with the right-hand side expressed directly
-through the forest index rather than through a grown rich representative.
+through the forest index rather than through a grown `Forest` representative.
 -/
 private theorem bkar_formula_forestIndex_cube_contributions_with_choices
     (choices : Forest.ActiveExtensionChoice V)
@@ -191,10 +189,10 @@ private theorem bkar_formula_forestIndex_cube_contributions_with_choices
     choices ρ hρ).symm
 
 /--
-The total grown-rich closed-sector sum is independent of the auxiliary rich
+The total grown-representative closed-sector sum is independent of the auxiliary
 active-extension choices. This is the honest global choice-independence fact
 available from the proved BKAR identity without assuming path-data
-proof-irrelevance for individual same-edge rich forests.
+proof-irrelevance for individual same-edge `Forest` representatives.
 -/
 theorem grownForestCubeSectorSum_choice_independent
     (choices₁ choices₂ : Forest.ActiveExtensionChoice V)
@@ -206,7 +204,7 @@ theorem grownForestCubeSectorSum_choice_independent
     grownForestCubeSectorSum_eq choices₂ ρ hρ]
 
 /--
-The folded canonical grown-rich cube contribution sum is also independent
+The folded canonical grown-representative cube contribution sum is also independent
 of the auxiliary active-extension choices.
 -/
 theorem canonicalGrownForestCubeContributionSum_choice_independent
@@ -257,7 +255,7 @@ private theorem bkar_formula_nonempty_with_choices
     hρ choices
 
 /--
-Public scalar BKAR theorem. The statement is uniform in the auxiliary rich
+Public scalar BKAR theorem. The statement is uniform in the auxiliary
 forest-extension choices made by the ordered assembly.
 -/
 theorem bkar_formula
@@ -272,8 +270,8 @@ theorem bkar_formula
   fun choices => bkar_formula_with_choices choices ρ hρ
 
 /--
-Public canonical-rich-forest sector form. This removes the existential rich
-forest bridge from each sector by choosing the forest grown by the canonical
+Public canonical-representative sector form. This removes the existential
+`Forest`-representative bridge from each sector by choosing the forest grown by the canonical
 order follower.
 -/
 theorem bkar_formula_grown_forests
@@ -289,7 +287,7 @@ theorem bkar_formula_grown_forests
   fun choices => bkar_formula_grown_forests_with_choices choices ρ hρ
 
 /--
-Public canonical-rich closed-sector form. The rich forest choice remaining in
+Public canonical-representative closed-sector form. The `Forest` representative choice remaining in
 the sector integrand is removed by the canonicalized forms below (see
 `bkar_formula_forestIndex_cube_contributions`).
 -/
@@ -306,9 +304,9 @@ theorem bkar_formula_grown_forest_cube_sectors
   fun choices => bkar_formula_grown_forest_cube_sectors_with_choices choices ρ hρ
 
 /--
-Public compact grown-rich closed-sector form. The accompanying theorem
+Public compact grown-representative closed-sector form. The accompanying theorem
 `grownForestCubeSectorSum_choice_independent` proves that the right-hand
-side is independent of the auxiliary rich active-extension choices.
+side is independent of the auxiliary active-extension choices.
 -/
 theorem bkar_formula_grown_forest_cube_sector_sum
     (ρ : (Edge V → ℝ) → ℝ)
@@ -318,8 +316,8 @@ theorem bkar_formula_grown_forest_cube_sector_sum
   fun choices => bkar_formula_grown_forest_cube_sector_sum_with_choices choices ρ hρ
 
 /--
-Public folded canonical-rich cube-contribution BKAR form. This is the
-support-indexed sum, modulo the still-explicit choice of rich
+Public folded canonical-representative cube-contribution BKAR form. This is the
+support-indexed sum, modulo the still-explicit choice of `Forest`
 representatives used to realize each abstract forest support.
 -/
 theorem bkar_formula_canonical_grown_cube_contributions

@@ -92,7 +92,7 @@ theorem grownForestForSupportOrder_orderedCubeSectorContribution_eq_orderedFinSi
 Per-sector simplex-to-cube-sector bridge for the root support/order fiber:
 the recursive ordered
 simplex contribution is the corresponding closed cube-sector integral of the
-rich forest grown by following that same support order.
+`Forest` representative grown by following that same support order.
 -/
 theorem rootBoundarySupportOrderContribution_eq_grownForestForSupportOrder_orderedCubeSectorContribution
     (choices : ActiveExtensionChoice V)
@@ -215,8 +215,8 @@ theorem grownForestForSupportOrder_orderedFinSectorIntegrand_eq_canonical
       choices I order ts)
 
 /--
-Sectorwise canonicalization: the closed cube-sector contribution of the rich
-forest grown by a support/order equals the same ordered sector of the
+Sectorwise canonicalization: the closed cube-sector contribution of the
+`Forest` representative grown by a support/order equals the same ordered sector of the
 canonical grown representative for that support.
 -/
 theorem grownForestForSupportOrder_orderedCubeSectorContribution_eq_canonical

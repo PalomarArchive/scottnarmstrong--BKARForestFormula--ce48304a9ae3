@@ -11,7 +11,7 @@ built on [`mathlib`](https://github.com/leanprover-community/mathlib4).
 Let `V` be a finite vertex set and write `Edge V` for the edges of the
 complete graph on `V` (the off-diagonal unordered pairs of vertices). The
 BKAR forest interpolation formula states that for every function
-`ρ : (Edge V → ℝ) → ℝ` real-analytic on the edge-coupling space,
+`ρ : (Edge V → ℝ) → ℝ` smooth (`C^∞`) on the edge-coupling space,
 
 > `ρ(1,…,1) = Σ_F ∫_{[0,1]^{E(F)}} ∂_{E(F)} ρ (x^F(u)) du ,`
 
@@ -43,8 +43,8 @@ theory and cluster expansions:
 Repository statistics (all measured on this tree):
 
 - **55 Lean source files** in the library (54 modules under `BKAR/` plus the
-  root facade `BKAR.lean`), **18,234 lines**; the Mathlib-only comparator
-  audit in `Audit/` adds 3 files, 512 lines.
+  root facade `BKAR.lean`), **18,242 lines**; the Mathlib-only comparator
+  audit in `Audit/` adds 3 files, 514 lines.
 - **No `sorry`** in the library. The single intentional statement-level
   `sorry` in the repository is the theorem body of the comparator challenge
   `Audit/ForestFormula/Challenge.lean`, filled by
@@ -94,19 +94,18 @@ The vocabulary (`V` is any `Fintype` with `DecidableEq`):
   canonical forest representative of the edge set — with the realization
   proved immaterial (`cubeContribution_eq_canonicalGrownForestForSupport`).
 - `BKARContDiff ρ` ([`BKAR/Smoothness.lean`](BKAR/Smoothness.lean)) — the
-  regularity hypothesis, defined as `ContDiff ℝ ⊤ ρ`; the outer `⊤` of
-  Mathlib's smoothness scale `WithTop ℕ∞` denotes `ω`, so this asserts
-  real-analyticity (`C^ω`).
+  smoothness hypothesis, defined as `ContDiff ℝ (∞ : WithTop ℕ∞) ρ` (that
+  is, `C^∞`; deliberately `∞` and not the analytic top `ω` of Mathlib's
+  smoothness scale).
 
-**On the regularity hypothesis.** The classical BKAR formula requires only
+**On the smoothness hypothesis.** The classical BKAR formula requires only
 `C^{|V|−1}` regularity of `ρ` (a forest on `V` has at most `|V|−1` edges, so
-at most `|V|−1` derivatives are ever taken). The formalization assumes
-`BKARContDiff = ContDiff ℝ ⊤`, which in Mathlib's smoothness scale is
-real-analyticity (`C^ω`), stronger even than `C^∞`. This is a deliberate
+at most `|V|−1` derivatives are ever taken). The formalization assumes `C^∞`
+(`BKARContDiff = ContDiff ℝ (∞ : WithTop ℕ∞)`). This is a deliberate
 strengthening of the hypothesis, made to streamline the analytic side
-conditions of the induction;
-the statement proved is correspondingly weaker than the sharpest classical
-form, and no claim is made at finite regularity.
+conditions of the induction; the statement proved is correspondingly weaker
+than the sharpest classical form, and no claim is made at finite
+regularity.
 
 **Variants.** [`BKAR/Formula.lean`](BKAR/Formula.lean) also exposes the
 identity in its ordered/sector forms: the support/order sector form
@@ -145,7 +144,8 @@ theorem bkar_formula_forestIndex_cube_contributions (ρ : (Edge V → ℝ) → �
   sorry
 ```
 
-(`ContDiffHyp` mirrors `BKARContDiff = ContDiff ℝ ⊤`; the `sorry` is the
+(`ContDiffHyp` mirrors `BKARContDiff = ContDiff ℝ (∞ : WithTop ℕ∞)`; the
+`sorry` is the
 challenge's intentional placeholder — the only `sorry` in the repository.)
 [`Audit/ForestFormula/Solution.lean`](Audit/ForestFormula/Solution.lean)
 proves the **character-for-character identical statement** (only the proof

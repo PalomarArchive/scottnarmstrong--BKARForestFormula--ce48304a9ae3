@@ -68,7 +68,7 @@ variable {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable section
 
-/-- The rich forest carried by the threshold edge set. -/
+/-- The `Forest` representative carried by the threshold edge set. -/
 def thresholdForest (F : Forest V) (u : F.EdgeParam → ℝ) (s : ℝ) :
     Forest V :=
   (Classical.choice (F.thresholdIndex u s).acyclic).toForest

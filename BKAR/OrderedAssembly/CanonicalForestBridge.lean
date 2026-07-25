@@ -40,7 +40,7 @@ namespace Forest
 variable {V : Type*} [Fintype V] [DecidableEq V]
 
 /--
-The rich forest grown by following a canonical order of a forest index from
+The `Forest` representative grown by following a canonical order of a forest index from
 the empty forest through the selected active-extension choices.
 -/
 def grownForestForSupportOrder
@@ -92,7 +92,7 @@ theorem grownForestForSupportOrder_order_mem_edgeOrders
   · exact nodup_of_mem_edgeSetOrders order.property
 
 /--
-The rich forest grown through the canonical order of the support. This is a
+The `Forest` representative grown through the canonical order of the support. This is a
 fixed representative for the support once an active-extension choice system is
 fixed.
 -/
@@ -131,8 +131,8 @@ theorem canonicalGrownForestForSupport_edgeOrders
     canonicalGrownForestForSupport_edges choices I]
 
 /--
-Canonical-rich bridge for one support/order sector: the root support fiber is
-the ordered contribution of the rich forest grown by following that order.
+Canonical-representative bridge for one support/order sector: the root support fiber is
+the ordered contribution of the `Forest` representative grown by following that order.
 -/
 theorem rootBoundarySupportOrderContribution_eq_grownForestForSupportOrder
     (choices : ActiveExtensionChoice V)

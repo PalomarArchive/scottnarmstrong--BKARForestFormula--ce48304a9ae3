@@ -385,7 +385,7 @@ theorem acyclic_insert_iff
       hacyclic
   · exact data.isAcyclicEdgeSet_insert_of_not_inSameComponent
 
-/-- Upgrade any acyclicity certificate to a rich forest certificate. -/
+/-- Upgrade any acyclicity certificate to a `Forest` representative certificate. -/
 def toForest {S : Finset (Edge V)} (data : AcyclicEdgeSetData S) :
     Forest V where
   edges := S

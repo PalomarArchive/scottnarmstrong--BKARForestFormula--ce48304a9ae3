@@ -29,8 +29,8 @@ this is the one piece of structural data needed to name the next forest.
 abbrev ActiveExtensionChoice (V : Type*) [Fintype V] [DecidableEq V] :=
   ∀ F : Forest V, ∀ e : {e // e ∈ F.activeEdges}, ActiveExtension F e.val
 
-/-- A global active-extension choice exists by noncomputably choosing the rich
-forest obtained by inserting each active edge. -/
+/-- A global active-extension choice exists by noncomputably choosing the `Forest`
+representative obtained by inserting each active edge. -/
 theorem nonempty_activeExtensionChoice (V : Type*) [Fintype V] [DecidableEq V] :
     Nonempty (ActiveExtensionChoice V) := by
   classical

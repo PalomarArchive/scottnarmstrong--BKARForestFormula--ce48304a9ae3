@@ -129,9 +129,9 @@ theorem sum_rootBoundarySupportOrderContribution_eq_zero_of_followOrder_eq_none
           choices (e :: tail) (Forest.empty V) [] [] 1 I ρ horder
 
 /--
-For a canonical support order, the root fiber is an ordered sector of the rich
-forest grown by following that order. This isolates the only remaining
-choice dependence in the sector integrand: the grown rich forest data.
+For a canonical support order, the root fiber is an ordered sector of the
+`Forest` representative grown by following that order. This isolates the only remaining
+choice dependence in the sector integrand: the grown `Forest` representative data.
 -/
 theorem exists_rootBoundarySupportOrderContribution_eq_orderedContribution_of_mem_edgeSetOrders
     (choices : ActiveExtensionChoice V)
@@ -166,7 +166,7 @@ theorem exists_rootBoundarySupportOrderContribution_eq_orderedContribution_of_me
 
 /--
 After summing over all support indices, a canonical order leaves the ordered
-sector of the rich forest grown by following that order.
+sector of the `Forest` representative grown by following that order.
 -/
 theorem exists_sum_rootBoundarySupportOrderContribution_eq_orderedContribution_of_mem_edgeSetOrders
     (choices : ActiveExtensionChoice V)

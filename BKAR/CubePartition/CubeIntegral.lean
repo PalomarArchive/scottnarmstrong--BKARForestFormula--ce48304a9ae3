@@ -265,7 +265,7 @@ theorem unitCube_eq_iUnion_orderedCubeSimplex (F : Forest V) :
     (F.iUnion_orderedCubeSimplex_subset_unitCube)
 
 /--
-The usual unordered BKAR cube contribution for one rich forest, using the
+The usual unordered BKAR cube contribution for one `Forest` representative, using the
 mixed partial attached to `F.edges.toList`.
 -/
 def cubeContribution (F : Forest V) (ρ : (Edge V → ℝ) → ℝ) : ℝ :=

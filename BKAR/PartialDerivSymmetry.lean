@@ -13,6 +13,8 @@ the order-by-order expansion be regrouped into the order-free integrand of
 the BKAR forest interpolation formula (see `BKAR.Formula`).
 -/
 
+open scoped ContDiff
+
 namespace BKAR
 
 variable {V : Type*} [Fintype V] [DecidableEq V]
@@ -95,7 +97,9 @@ theorem partialDeriv_comm_apply
           (edgeBasis f) : (Edge V → ℝ) →L[ℝ] ℝ) (edgeBasis e) := by
     exact
       ((hρ.contDiff.contDiffAt (x := x)).isSymmSndFDerivAt
-        (n := (⊤ : WithTop ℕ∞)) (by simp)).eq
+        (n := (∞ : WithTop ℕ∞))
+        (by simp only [minSmoothness_of_isRCLikeNormedField]
+            exact WithTop.coe_le_coe.mpr le_top)).eq
           (edgeBasis e) (edgeBasis f)
   calc
     BKAR.partialDeriv e (BKAR.partialDeriv f ρ) x

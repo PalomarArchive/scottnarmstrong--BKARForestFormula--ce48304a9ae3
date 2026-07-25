@@ -31,10 +31,9 @@ The mirror design choices (validated in the X0 design gate) are:
 The formula asserts that the value of `ρ` at the all-ones coupling is the sum,
 over all acyclic edge subsets `F` of the complete graph on `V`, of
 `∫_{[0,1]^{E(F)}} ∂_{E(F)} ρ (x^F(u)) du` (the empty forest contributing
-`ρ(0,…,0) = ρ 0`).  The regularity hypothesis `ContDiffHyp` mirrors the
-repository's `BKARContDiff = ContDiff ℝ ⊤` — real-analyticity (`C^ω`, the
-top of Mathlib's smoothness scale), a strengthening of the classical
-`C^{|V|-1}` hypothesis.
+`ρ(0,…,0) = ρ 0`).  The smoothness hypothesis `ContDiffHyp` mirrors the
+repository's `BKARContDiff = ContDiff ℝ (∞ : WithTop ℕ∞)` (a `C^∞`
+strengthening of the classical `C^{|V|-1}` hypothesis).
 
 ## References
 
@@ -47,6 +46,7 @@ top of Mathlib's smoothness scale), a strengthening of the classical
 
 noncomputable section
 open MeasureTheory
+open scoped ContDiff
 
 namespace BKARMirror
 
@@ -129,7 +129,7 @@ def cubeContribution (J : ForestIndex V) (ρ : (Edge V → ℝ) → ℝ) : ℝ :
   ∫ u in unitCube J, mixedPartial J ρ (standardInterp J u)
 
 /-- BKAR smoothness hypothesis (mirror of `BKARContDiff`). -/
-def ContDiffHyp (ρ : (Edge V → ℝ) → ℝ) : Prop := ContDiff ℝ (⊤ : WithTop ℕ∞) ρ
+def ContDiffHyp (ρ : (Edge V → ℝ) → ℝ) : Prop := ContDiff ℝ (∞ : WithTop ℕ∞) ρ
 
 /-- **Challenge statement** (Mathlib-only): the BKAR forest interpolation formula. -/
 theorem bkar_formula_forestIndex_cube_contributions (ρ : (Edge V → ℝ) → ℝ)

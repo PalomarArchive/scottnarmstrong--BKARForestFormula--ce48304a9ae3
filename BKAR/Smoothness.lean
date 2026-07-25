@@ -4,42 +4,42 @@ import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import BKAR.PartialDeriv
 
-/-! # The global regularity hypothesis
+/-! # The global smoothness hypothesis
 
-Defines `BKARContDiff ρ`, the hypothesis `ContDiff ℝ ⊤ ρ` on the finite
-edge-coupling space — the outer `⊤` of Mathlib's smoothness scale
-`WithTop ℕ∞` denotes `ω`, so this is real-analyticity (`C^ω`) — and derives
-from it the analytic facts consumed by the proof of the BKAR forest
+Defines `BKARContDiff ρ`, the hypothesis that `ρ` is `C^∞`
+(`ContDiff ℝ (∞ : WithTop ℕ∞)`) on the finite edge-coupling space, and
+derives from it the analytic facts consumed by the proof of the BKAR forest
 interpolation formula (see `BKAR.Formula`): continuity and differentiability
 of iterated mixed partials, and integrability of the integrands appearing in
 the induction.
 
 The classical formula requires only finitely many derivatives (`C^{|V|-1}`
-suffices); assuming analyticity is a deliberate strengthening of the
-hypothesis that keeps the analytic bookkeeping uniform in the induction.
+suffices); assuming `C^∞` is a deliberate strengthening of the hypothesis
+that keeps the analytic bookkeeping uniform in the induction.
 -/
+
+open scoped ContDiff
 
 namespace BKAR
 
 variable {V : Type*} [Fintype V] [DecidableEq V]
 
 /--
-The global regularity hypothesis intended to discharge the analytic side
+The global smoothness hypothesis intended to discharge the analytic side
 conditions in the BKAR induction.
 
-It is deliberately a single global analyticity hypothesis (`C^ω`, the top
-`⊤` of Mathlib's smoothness scale) on the finite edge-parameter space; the
-order/support conditions remain separate combinatorial obligations.
+It is deliberately only `C^∞` smoothness on the finite edge-parameter space;
+the order/support conditions remain separate combinatorial obligations.
 -/
 def BKARContDiff (ρ : (Edge V → ℝ) → ℝ) : Prop :=
-  ContDiff ℝ (⊤ : WithTop ℕ∞) ρ
+  ContDiff ℝ (∞ : WithTop ℕ∞) ρ
 
 namespace BKARContDiff
 
 variable {ρ : (Edge V → ℝ) → ℝ}
 
 theorem contDiff (hρ : BKARContDiff ρ) :
-    ContDiff ℝ (⊤ : WithTop ℕ∞) ρ :=
+    ContDiff ℝ (∞ : WithTop ℕ∞) ρ :=
   hρ
 
 theorem continuous (hρ : BKARContDiff ρ) :
@@ -55,12 +55,12 @@ theorem differentiableAt (hρ : BKARContDiff ρ) (x : Edge V → ℝ) :
   hρ.differentiable.differentiableAt
 
 theorem fderiv_contDiff (hρ : BKARContDiff ρ) :
-    ContDiff ℝ (⊤ : WithTop ℕ∞) (fderiv ℝ ρ) :=
+    ContDiff ℝ (∞ : WithTop ℕ∞) (fderiv ℝ ρ) :=
   hρ.contDiff.fderiv_right
-    (m := (⊤ : WithTop ℕ∞)) (n := (⊤ : WithTop ℕ∞)) (by simp)
+    (m := (∞ : WithTop ℕ∞)) (n := (∞ : WithTop ℕ∞)) (by simp)
 
 theorem fderiv_apply_contDiff (hρ : BKARContDiff ρ) (e : Edge V) :
-    ContDiff ℝ (⊤ : WithTop ℕ∞)
+    ContDiff ℝ (∞ : WithTop ℕ∞)
       (fun x : Edge V → ℝ =>
         (fderiv ℝ ρ x : (Edge V → ℝ) →L[ℝ] ℝ) (edgeBasis e)) :=
   hρ.fderiv_contDiff.clm_apply contDiff_const
@@ -211,19 +211,19 @@ theorem append_singleton {X : Type*} [TopologicalSpace X]
 end ListPathContinuous
 
 theorem constantConfig_contDiff :
-    ContDiff ℝ (⊤ : WithTop ℕ∞) (constantConfig (V := V)) := by
+    ContDiff ℝ (∞ : WithTop ℕ∞) (constantConfig (V := V)) := by
   rw [contDiff_pi]
   intro e
-  simpa [constantConfig] using (contDiff_id : ContDiff ℝ (⊤ : WithTop ℕ∞) (id : ℝ → ℝ))
+  simpa [constantConfig] using (contDiff_id : ContDiff ℝ (∞ : WithTop ℕ∞) (id : ℝ → ℝ))
 
 theorem constantConfig_continuous :
     Continuous (constantConfig (V := V)) :=
   constantConfig_contDiff.continuous
 
 theorem updateCoord_contDiff (x : Edge V → ℝ) (e : Edge V) :
-    ContDiff ℝ (⊤ : WithTop ℕ∞) (updateCoord x e) := by
+    ContDiff ℝ (∞ : WithTop ℕ∞) (updateCoord x e) := by
   simpa [updateCoord] using
-    (contDiff_update (𝕜 := ℝ) (k := (⊤ : WithTop ℕ∞)) x e)
+    (contDiff_update (𝕜 := ℝ) (k := (∞ : WithTop ℕ∞)) x e)
 
 namespace Forest.EdgeExtension
 
@@ -283,7 +283,7 @@ namespace Forest
 variable (F : Forest V)
 
 theorem interpWithFill_contDiff (u : F.EdgeParam → ℝ) :
-    ContDiff ℝ (⊤ : WithTop ℕ∞) (F.interpWithFill u) := by
+    ContDiff ℝ (∞ : WithTop ℕ∞) (F.interpWithFill u) := by
   rw [contDiff_pi]
   intro e
   by_cases h : F.inSameComponent e.left e.right
@@ -382,7 +382,7 @@ end Forest
 theorem BKARContDiff.comp_updateCoord
     {ρ : (Edge V → ℝ) → ℝ} (hρ : BKARContDiff ρ)
     (x : Edge V → ℝ) (e : Edge V) :
-    ContDiff ℝ (⊤ : WithTop ℕ∞)
+    ContDiff ℝ (∞ : WithTop ℕ∞)
       (fun t : ℝ => ρ (updateCoord x e t)) :=
   hρ.contDiff.comp (updateCoord_contDiff x e)
 

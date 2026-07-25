@@ -588,7 +588,7 @@ theorem empty_edges (V : Type*) [Fintype V] [DecidableEq V] :
 theorem isAcyclicEdgeSet (F : Forest V) : IsAcyclicEdgeSet F.edges :=
   ⟨F.acyclic⟩
 
-/-- Forget the path data of a rich forest, retaining only its finite edge-set index. -/
+/-- Forget the path data of a `Forest` representative, retaining only its finite edge-set index. -/
 def support (F : Forest V) : ForestIndex V where
   edges := F.edges
   acyclic := F.isAcyclicEdgeSet
@@ -664,7 +664,7 @@ theorem pathInF_eq_singleton_of_edge_mem (F : Forest V) {e : Edge V}
     F.pathInF e.left e.right (F.edge_inSameComponent he) = [e] :=
   (F.pathInF_unique (F.edge_inSameComponent he) [e] (F.edge_isSimplePath he)).symm
 
-/-- Simple paths are invariant under replacing the rich forest data by another
+/-- Simple paths are invariant under replacing the `Forest` representative data by another
 forest with the same underlying edge set. -/
 theorem isSimplePath_of_edges_eq
     (F G : Forest V) (hedges : F.edges = G.edges)
@@ -676,7 +676,7 @@ theorem isSimplePath_of_edges_eq
   rw [← hedges]
   exact F.acyclic.isSimplePath_iff.mp hγ
 
-/-- The component relation is invariant under changing only the rich path data. -/
+/-- The component relation is invariant under changing only the auxiliary path data. -/
 theorem inSameComponent_of_edges_eq
     (F G : Forest V) (hedges : F.edges = G.edges)
     {i j : V} (h : F.inSameComponent i j) :
@@ -692,7 +692,7 @@ theorem inSameComponent_iff_of_edges_eq
     G.inSameComponent_of_edges_eq F hedges.symm⟩
 
 /--
-Canonical paths are invariant under changing only the rich forest data, once
+Canonical paths are invariant under changing only the `Forest` representative data, once
 the underlying edge set is fixed.
 -/
 theorem pathInF_eq_of_edges_eq

@@ -376,18 +376,21 @@ theorem standardInterp_continuous_comp
 
 end Forest
 
-theorem BKARContDiff.comp_updateCoord (hρ : BKARContDiff ρ)
+theorem BKARContDiff.comp_updateCoord
+    {ρ : (Edge V → ℝ) → ℝ} (hρ : BKARContDiff ρ)
     (x : Edge V → ℝ) (e : Edge V) :
     ContDiff ℝ (⊤ : WithTop ℕ∞)
       (fun t : ℝ => ρ (updateCoord x e t)) :=
   hρ.contDiff.comp (updateCoord_contDiff x e)
 
-theorem BKARContDiff.continuous_comp_updateCoord (hρ : BKARContDiff ρ)
+theorem BKARContDiff.continuous_comp_updateCoord
+    {ρ : (Edge V → ℝ) → ℝ} (hρ : BKARContDiff ρ)
     (x : Edge V → ℝ) (e : Edge V) :
     Continuous (fun t : ℝ => ρ (updateCoord x e t)) :=
   (hρ.comp_updateCoord x e).continuous
 
 theorem BKARContDiff.intervalIntegrable_comp_updateCoord
+    {ρ : (Edge V → ℝ) → ℝ}
     (hρ : BKARContDiff ρ) (x : Edge V → ℝ) (e : Edge V)
     (a b : ℝ) :
     IntervalIntegrable (fun t : ℝ => ρ (updateCoord x e t))
@@ -395,6 +398,7 @@ theorem BKARContDiff.intervalIntegrable_comp_updateCoord
   (hρ.continuous_comp_updateCoord x e).intervalIntegrable a b
 
 theorem BKARContDiff.mixedPartialList_twoParamInterp_continuous
+    {ρ : (Edge V → ℝ) → ℝ}
     (hρ : BKARContDiff ρ) (es : List (Edge V))
     (F : Forest V) (u : F.EdgeParam → ℝ) :
     Continuous
@@ -403,6 +407,7 @@ theorem BKARContDiff.mixedPartialList_twoParamInterp_continuous
   hρ.mixedPartialList_continuous_comp es (F.twoParamInterp_continuous u)
 
 theorem BKARContDiff.mixedPartialList_twoParamInterp_intervalIntegrable
+    {ρ : (Edge V → ℝ) → ℝ}
     (hρ : BKARContDiff ρ) (es : List (Edge V))
     (F : Forest V) (u : F.EdgeParam → ℝ) (a b : ℝ) :
     IntervalIntegrable
@@ -413,6 +418,7 @@ theorem BKARContDiff.mixedPartialList_twoParamInterp_intervalIntegrable
     (F.twoParamInterp_continuous u) a b
 
 theorem BKARContDiff.mixedPartialList_standardInterp_intervalIntegrable
+    {ρ : (Edge V → ℝ) → ℝ}
     (hρ : BKARContDiff ρ) (es : List (Edge V))
     (F : Forest V) {uPath : ℝ → F.EdgeParam → ℝ}
     (hu : Continuous uPath) (a b : ℝ) :

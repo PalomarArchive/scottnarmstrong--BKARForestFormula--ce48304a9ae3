@@ -10,6 +10,24 @@ require mathlib from git
 lean_lib «BKAR» where
   roots := #[`BKAR]
   globs := #[`BKAR, `BKAR.+]
+  leanOptions := #[
+    ⟨`autoImplicit, false⟩,
+    ⟨`relaxedAutoImplicit, false⟩,
+    ⟨`linter.unusedVariables, true⟩,
+    ⟨`linter.unusedSectionVars, true⟩,
+    ⟨`linter.unusedSimpArgs, true⟩,
+    ⟨`linter.unnecessarySimpa, true⟩,
+    ⟨`linter.deprecated, true⟩
+  ]
 
 lean_lib «Audit» where
   globs := #[`Audit.+]
+  leanOptions := #[
+    ⟨`autoImplicit, false⟩,
+    ⟨`relaxedAutoImplicit, false⟩,
+    ⟨`linter.unusedVariables, true⟩,
+    ⟨`linter.unusedSectionVars, true⟩,
+    ⟨`linter.unusedSimpArgs, true⟩,
+    ⟨`linter.unnecessarySimpa, true⟩,
+    ⟨`linter.deprecated, true⟩
+  ]

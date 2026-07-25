@@ -121,6 +121,7 @@ def ContDiffHyp (ρ : (Edge V → ℝ) → ℝ) : Prop := ContDiff ℝ (⊤ : Wi
 
 /-! ## Q1 bridge: mirror graph acyclicity ↔ repository certificate -/
 
+omit [Fintype V] in
 /-- The mirror graph on an edge set is byte-identical to the repository's
 `EdgePath.edgeSetGraph`. -/
 theorem edgeGraph_eq (S : Finset (Edge V)) :
@@ -172,6 +173,7 @@ def indexEquiv : ForestIndex V ≃ BKAR.ForestIndex V where
 
 /-! ## Q2 bridge: threshold `sSup` interpolation ↔ repository path-minimum -/
 
+omit [Fintype V] in
 /-- Reachability in `edgeSetGraph S` is the existence of a simple edge path. -/
 theorem edgeSetGraph_reachable_iff_exists_isSimplePath
     (S : Finset (Edge V)) (i j : V) :
@@ -269,6 +271,7 @@ theorem standardInterp_bridge (J : ForestIndex V)
 
 /-! ## Q3/Q4 bridges and choice removal -/
 
+omit [Fintype V] in
 /-- Q3: the mirror iterated mixed partial coincides with the repository one. -/
 theorem mixedPartialList_bridge :
     ∀ (l : List (Edge V)) (ρ : (Edge V → ℝ) → ℝ),
@@ -316,6 +319,7 @@ theorem cubeContribution_bridge (J : ForestIndex V)
 
 /-! ## Configuration and sum bridges -/
 
+omit [Fintype V] in
 /-- The all-ones config agrees (definitional). -/
 theorem oneConfig_bridge :
     (fun _ : Edge V => (1 : ℝ)) = BKAR.oneConfig := rfl

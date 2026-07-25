@@ -46,13 +46,13 @@ the remaining growth order is a canonical ordering of the terminal edge set
 with that first edge erased.
 -/
 theorem tail_order_mem_edgeSetOrders_erase_of_initial_edges_eq_empty
-    (h : OrderedGrowth F (e :: order) G) (hF : F.edges = ∅) :
+    {e : Edge V} (h : OrderedGrowth F (e :: order) G) (hF : F.edges = ∅) :
     order ∈ edgeSetOrders (G.edges.erase e) :=
   ((cons_mem_edgeOrders_iff G).mp
     (h.order_mem_edgeOrders_of_initial_edges_eq_empty hF)).2
 
 theorem tail_order_mem_edgeSetOrders_erase_emptyStart
-    (h : OrderedGrowth (Forest.empty V) (e :: order) G) :
+    {e : Edge V} (h : OrderedGrowth (Forest.empty V) (e :: order) G) :
     order ∈ edgeSetOrders (G.edges.erase e) :=
   h.tail_order_mem_edgeSetOrders_erase_of_initial_edges_eq_empty
     (Forest.empty_edges V)

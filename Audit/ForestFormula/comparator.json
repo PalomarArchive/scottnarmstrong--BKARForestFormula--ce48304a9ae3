@@ -1,0 +1,9 @@
+{
+  "challenge_module": "Audit.ForestFormula.Challenge",
+  "solution_module": "Audit.ForestFormula.Solution",
+  "theorem_names": [
+    "BKARMirror.bkar_formula_forestIndex_cube_contributions"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": false
+}

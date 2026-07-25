@@ -1,0 +1,154 @@
+version: "v0.3"
+
+project:
+  name: "BKARForestFormula"
+  authors:
+    - "Scott Armstrong"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Mayer expansions and the Hamilton-Jacobi equation"
+    authors:
+      - "David C. Brydges"
+      - "Tom Kennedy"
+    id: "doi:10.1007/BF01010398"
+    type: "journal article"
+    license: ""
+    author_contacted: "no"
+    prior_work: ""
+  - title: "Trees, forests and jungles: a botanical garden for cluster expansions"
+    authors:
+      - "Abdelmalek Abdesselam"
+      - "Vincent Rivasseau"
+    id: "doi:10.1007/3-540-59190-7_20"
+    type: "book chapter"
+    license: ""
+    author_contacted: "no"
+    prior_work: ""
+
+status:
+  scope: >-
+    A Lean 4 / Mathlib formalization of the Brydges-Kennedy-Abdesselam-Rivasseau
+    forest interpolation formula: for a finite vertex set V and a C-infinity
+    function rho on the edge-coupling space of the complete graph on V, the
+    value of rho at the all-ones coupling equals the sum, over all acyclic edge
+    subsets F, of the integral over the unit cube [0,1]^E(F) of the mixed
+    partial derivative of rho in the edge variables of F, evaluated at the
+    path-minimum interpolation point x^F(u); the empty forest contributes
+    rho(0). The flagship theorem is
+    BKAR.bkar_formula_forestIndex_cube_contributions (BKAR/Formula.lean), with
+    ordered/sector variants, choice-independence theorems, an empty-sector
+    split form, and a threshold / layer-cake API for the interpolation points.
+    The flagship statement is additionally restated Mathlib-only and re-proved
+    in the leanprover/comparator challenge/solution format (Audit/).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "BKAR.bkar_formula_forestIndex_cube_contributions"
+      file: "BKAR/Formula.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "Audit/ForestFormula/comparator.json"
+      literature_dependencies: []
+    - declaration: "BKARMirror.bkar_formula_forestIndex_cube_contributions"
+      file: "Audit/ForestFormula/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "Audit/ForestFormula/comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "gpt-5.5"
+        - "claude-opus-4-6"
+        - "claude-opus-4-7"
+        - "claude-opus-4-8"
+      framework: "Claude Code (Anthropic) and Codex (OpenAI) agentic coding harnesses"
+      tool_setup: >-
+        Original development of the BKAR library: Lake builds under
+        leanprover/lean4:v4.26.0 with Mathlib v4.26.0, with strict per-file
+        elaboration options (autoImplicit off, unused-variable and simp
+        linters on). Read-only subagents were used for internal audit of
+        definition faithfulness and theorem dependency order.
+      cost:
+        wall_time: "not separately tracked"
+        spend_usd: "not separately tracked (ChatGPT Pro and Claude Max subscriptions)"
+      prompting_notes: >-
+        Human-directed agent work, closely supervised by the author.
+    - method: "agent"
+      models:
+        - "claude-fable-5"
+      framework: "Claude Code (Anthropic) agentic coding harness"
+      tool_setup: >-
+        Extraction into this standalone repository, the Mathlib-only
+        comparator challenge/solution (Audit/), module documentation, and
+        publication packaging. Same toolchain as above; axiom sets of the
+        flagship and of the comparator endpoint checked via #print axioms;
+        the comparator configuration for leanprover/comparator is
+        Audit/ForestFormula/comparator.json. Read-only subagents were used
+        for statement-fidelity and packaging audits.
+      cost:
+        wall_time: "not separately tracked"
+        spend_usd: "not separately tracked (part of the same Claude Max subscription)"
+      prompting_notes: >-
+        Human-directed agent work, closely supervised by the author.
+  spend_usd: "not separately tracked (ChatGPT Pro and Claude Max subscriptions)"
+  notes: >-
+    All Lean code in this repository was written by the listed models under
+    the close supervision of the author. Every proof is checked by the Lean
+    kernel and Mathlib; the verified library contains no sorry and no custom
+    axiom. The Mathlib-only comparator challenge file
+    (Audit/ForestFormula/Challenge.lean) contains exactly one intentional
+    statement-level sorry (the theorem body), which is filled by the
+    byte-identical statement proved in Audit/ForestFormula/Solution.lean.
+
+fidelity:
+  divergences: >-
+    The formalization assumes C-infinity smoothness of rho (BKARContDiff =
+    ContDiff R top) where the classical BKAR formula requires only C^(|V|-1)
+    regularity (a forest on V has at most |V|-1 edges). This is a deliberate
+    strengthening of the hypothesis; no claim is made at finite regularity.
+    The formula is otherwise stated in its standard scalar form on the
+    edge-coupling space of the complete graph on a finite vertex set.
+
+review:
+  status: "author-verified"
+  reviewers:
+    - "Scott Armstrong"
+  notes: >-
+    Correctness of every proof is guaranteed by the Lean kernel and Mathlib
+    (no sorry, no custom axiom). The author reviewed that the public
+    statements are the intended theorems; the flagship was additionally
+    restated from Mathlib primitives alone in the comparator challenge and
+    re-proved byte-identically in the solution, with the axiom set checked
+    via #print axioms. This is not external peer review.
+
+alignment:
+  namespace: "BKAR"
+  statements:
+    - source: "BKAR forest interpolation formula (Brydges-Kennedy 1987; Abdesselam-Rivasseau 1995)"
+      lean: "BKAR.bkar_formula_forestIndex_cube_contributions"
+      module: "BKAR.Formula"
+      status: "proved"
+      note: >-
+        C-infinity hypothesis in place of the classical C^(|V|-1); sector-form
+        and empty-split variants proved alongside in the same module.
+    - source: "Mathlib-only challenge restatement of the flagship"
+      lean: "BKARMirror.bkar_formula_forestIndex_cube_contributions"
+      module: "Audit.ForestFormula.Challenge / Audit.ForestFormula.Solution"
+      status: "proved"
+      note: >-
+        Challenge imports only Mathlib (forests via SimpleGraph.IsAcyclic,
+        interpolation via the threshold sSup characterization) and contains
+        one intentional theorem-body sorry; the solution proves the
+        byte-identical statement from the repository flagship.
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, and Lake; the audit in Audit/ follows the
+  leanprover/comparator challenge/solution format.

@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# Cancel superseded runs on the same ref.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      # Installs the toolchain from `lean-toolchain`, runs `lake exe cache get`
+      # to fetch prebuilt mathlib oleans, then `lake build` for the default
+      # target (the BKAR library).
+      - name: Build (lean-action)
+        uses: leanprover/lean-action@v1
+        with:
+          use-mathlib-cache: true
+
+      # Build the Mathlib-only comparator surface (challenge + solution).
+      # The challenge's single intentional statement-level sorry surfaces as
+      # a warning; the solution must elaborate without sorry.
+      - name: Build comparator surface
+        run: lake build Audit
+
+      # Surface `#print axioms` for the flagship and the comparator endpoint
+      # in the log, confirming they use only the standard mathlib axioms.
+      - name: Axiom audit
+        run: |
+          printf 'import BKAR\nimport Audit.ForestFormula.Solution\n#print axioms BKAR.bkar_formula_forestIndex_cube_contributions\n#print axioms BKARMirror.bkar_formula_forestIndex_cube_contributions\n' > axioms_audit.lean
+          lake env lean axioms_audit.lean

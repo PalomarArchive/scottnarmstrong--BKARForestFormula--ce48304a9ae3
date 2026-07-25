@@ -1,0 +1,52 @@
+cff-version: 1.2.0
+message: "If you use this formalization, please cite it as below."
+title: "BKARForestFormula: a Lean 4 formalization of the BKAR forest interpolation formula"
+abstract: >-
+  A machine-checked Lean 4 / mathlib formalization of the
+  Brydges-Kennedy-Abdesselam-Rivasseau forest interpolation formula, with the
+  main theorem additionally verified against a Mathlib-only restatement in the
+  leanprover/comparator challenge/solution format. The library contains no
+  sorry and no custom axiom.
+type: software
+authors:
+  - family-names: Armstrong
+    given-names: Scott
+keywords:
+  - Lean
+  - mathlib
+  - formal verification
+  - BKAR formula
+  - forest interpolation
+  - cluster expansions
+  - constructive field theory
+license: Apache-2.0
+# TODO: confirm repository-code on GitHub creation and add the Zenodo DOI if minted.
+repository-code: "https://github.com/scottnarmstrong/BKARForestFormula"
+references:
+  - type: article
+    title: "Mayer expansions and the Hamilton-Jacobi equation"
+    authors:
+      - family-names: Brydges
+        given-names: David C.
+      - family-names: Kennedy
+        given-names: Tom
+    journal: "Journal of Statistical Physics"
+    volume: 48
+    start: 19
+    end: 49
+    year: 1987
+    doi: "10.1007/BF01010398"
+    notes: "Origin of the forest interpolation formula formalized here."
+  - type: conference-paper
+    title: "Trees, forests and jungles: a botanical garden for cluster expansions"
+    authors:
+      - family-names: Abdesselam
+        given-names: Abdelmalek
+      - family-names: Rivasseau
+        given-names: Vincent
+    collection-title: "Constructive Physics (Palaiseau 1994), Lecture Notes in Physics 446"
+    publisher:
+      name: "Springer"
+    year: 1995
+    doi: "10.1007/3-540-59190-7_20"
+    notes: "The general BKAR form of the formula. arXiv:hep-th/9409094."

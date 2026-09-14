@@ -29,7 +29,8 @@ theorem edges_eq_singleton_of_singleton_mem_edgeOrders
   have hset := F.toFinset_eq_of_mem_edgeOrders horder
   simpa using hset.symm
 
-instance uniqueEdgeParamOfEdgesSingleton
+set_option warn.classDefReducibility false in
+def uniqueEdgeParamOfEdgesSingleton
     (F : Forest V) {e : Edge V} (hedges : F.edges = {e}) :
     Unique F.EdgeParam where
   default := ⟨e, by rw [hedges]; exact Finset.mem_singleton_self e⟩
@@ -47,7 +48,7 @@ theorem paramsOfOrder_singleton_eq_funUnique_symm
     F.paramsOfOrder [e] [t] =
       (@MeasurableEquiv.funUnique F.EdgeParam ℝ
         (F.uniqueEdgeParamOfEdgesSingleton hedges) inferInstance).symm t := by
-  letI : Unique F.EdgeParam := F.uniqueEdgeParamOfEdgesSingleton hedges
+  let : Unique F.EdgeParam := F.uniqueEdgeParamOfEdgesSingleton hedges
   funext p
   have hp : p.val = e := by
     have hp_mem : p.val ∈ ({e} : Finset (Edge V)) := by
@@ -74,7 +75,7 @@ theorem orderedCubeSimplex_singleton_eq_funUnique_preimage_Icc
       (@MeasurableEquiv.funUnique F.EdgeParam ℝ
         (F.uniqueEdgeParamOfEdgesSingleton hedges) inferInstance) ⁻¹'
         Set.Icc (0 : ℝ) 1 := by
-  letI : Unique F.EdgeParam := F.uniqueEdgeParamOfEdgesSingleton hedges
+  let : Unique F.EdgeParam := F.uniqueEdgeParamOfEdgesSingleton hedges
   ext u
   have he : e ∈ F.edges := by
     rw [hedges]
@@ -102,9 +103,9 @@ theorem measurePreserving_funUnique_edgeParam_singleton
       (@MeasurableEquiv.funUnique F.EdgeParam ℝ
         (F.uniqueEdgeParamOfEdgesSingleton hedges) inferInstance)
       (volume : Measure (F.EdgeParam → ℝ)) (volume : Measure ℝ) := by
-  letI : Unique F.EdgeParam := F.uniqueEdgeParamOfEdgesSingleton hedges
+  let : Unique F.EdgeParam := F.uniqueEdgeParamOfEdgesSingleton hedges
   rw [volume_pi]
-  convert measurePreserving_funUnique (volume : Measure ℝ) F.EdgeParam
+  convert measurePreserving_funUnique (volume : Measure ℝ) F.EdgeParam using 2; rfl
 
 omit [Fintype V] in
 /-- The one-dimensional ordered simplex integral is the set integral over `[0, 1]`. -/
@@ -134,7 +135,7 @@ theorem orderedContribution_singleton_eq_setIntegral_Icc_funUnique
           (F.standardInterp
             ((@MeasurableEquiv.funUnique F.EdgeParam ℝ
               (F.uniqueEdgeParamOfEdgesSingleton hedges) inferInstance).symm t)) := by
-  letI : Unique F.EdgeParam := F.uniqueEdgeParamOfEdgesSingleton hedges
+  let : Unique F.EdgeParam := F.uniqueEdgeParamOfEdgesSingleton hedges
   let φ : (F.EdgeParam → ℝ) ≃ᵐ ℝ :=
     @MeasurableEquiv.funUnique F.EdgeParam ℝ
       (F.uniqueEdgeParamOfEdgesSingleton hedges) inferInstance
@@ -170,7 +171,7 @@ theorem orderedContribution_singleton_eq_orderedCubeSectorContribution
     F.orderedContribution [e] ρ =
       F.orderedCubeSectorContribution [e] ρ := by
   let hedges := F.edges_eq_singleton_of_singleton_mem_edgeOrders horder
-  letI : Unique F.EdgeParam := F.uniqueEdgeParamOfEdgesSingleton hedges
+  let : Unique F.EdgeParam := F.uniqueEdgeParamOfEdgesSingleton hedges
   let φ : (F.EdgeParam → ℝ) ≃ᵐ ℝ :=
     @MeasurableEquiv.funUnique F.EdgeParam ℝ
       (F.uniqueEdgeParamOfEdgesSingleton hedges) inferInstance

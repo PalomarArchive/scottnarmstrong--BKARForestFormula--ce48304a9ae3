@@ -214,7 +214,8 @@ theorem constantConfig_contDiff :
     ContDiff ℝ (∞ : WithTop ℕ∞) (constantConfig (V := V)) := by
   rw [contDiff_pi]
   intro e
-  simpa [constantConfig] using (contDiff_id : ContDiff ℝ (∞ : WithTop ℕ∞) (id : ℝ → ℝ))
+  simpa [constantConfig] using!
+    (contDiff_id : ContDiff ℝ (∞ : WithTop ℕ∞) (id : ℝ → ℝ))
 
 theorem constantConfig_continuous :
     Continuous (constantConfig (V := V)) :=
@@ -222,7 +223,7 @@ theorem constantConfig_continuous :
 
 theorem updateCoord_contDiff (x : Edge V → ℝ) (e : Edge V) :
     ContDiff ℝ (∞ : WithTop ℕ∞) (updateCoord x e) := by
-  simpa [updateCoord] using
+  simpa [updateCoord] using!
     (contDiff_update (𝕜 := ℝ) (k := (∞ : WithTop ℕ∞)) x e)
 
 namespace Forest.EdgeExtension

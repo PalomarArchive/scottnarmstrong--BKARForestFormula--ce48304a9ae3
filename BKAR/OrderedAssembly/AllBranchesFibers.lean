@@ -498,7 +498,7 @@ theorem boundarySupportOrderTreeContribution_eq_sum_supportOrderPairs_treeFiber_
                     (prefixTs ++ [t]) t x.1 x.2 ρ)) := by
             apply Finset.sum_congr rfl
             intro e _
-            rw [intervalIntegral.integral_finset_sum (hInt e)]
+            rw [intervalIntegral.integral_finsetSum (hInt e)]
         _ =
           Finset.sum (supportOrderPairs V)
             (fun x =>

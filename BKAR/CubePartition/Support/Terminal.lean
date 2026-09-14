@@ -110,7 +110,7 @@ theorem supportOrderContribution_cons_eq_integral_tail_branchIntegralAux_of_supp
   rw [data.supportOrderContribution_cons_eq_orderedContribution_of_support_eq_and_tail_eq
     I a tail hsupport htail ρ]
   rw [← htail]
-  simpa only [emptyActiveEdge_val] using
+  simpa only [emptyActiveEdge_val] using!
     TerminalGrowth.cons_orderedContribution_eq_integral_tail_branchIntegralAux_emptyStart
       (data.extension (emptyActiveEdge a)) (data.tail (emptyActiveEdge a)) ρ
 

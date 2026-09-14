@@ -209,7 +209,7 @@ theorem allBranchesBoundaryExpansion_continuous_comp
                 F.standardInterp (F.paramsOfOrder pref (tsPath x))) :=
           F.standardInterp_continuous_comp hparam
         exact (hρ.mixedPartialList pref.reverse).continuous.comp hpath
-      · apply continuous_finset_sum
+      · apply continuous_finsetSum
         intro e _he
         have htsChild :
             BKAR.ListPathContinuous (pref ++ [e.val]).length
@@ -234,7 +234,7 @@ theorem allBranchesBoundaryExpansion_continuous_comp
                   Forest.allBranchesBoundaryExpansion choices n
                     (choices F e).forest (pref ++ [e.val])
                     (tsPath x ++ [t]) t ρ)) := by
-          simpa [Function.uncurry] using hchild
+          simpa [Function.uncurry] using! hchild
         exact
           intervalIntegral.continuous_parametric_intervalIntegral_of_continuous
             (μ := MeasureTheory.volume) (a₀ := 0)
@@ -265,7 +265,7 @@ theorem allBranchesAnalytic_child_recursive_sum_intervalIntegrable
               ((prefixTs ++ [t]) ++ [s]) s ρ))
       MeasureTheory.volume 0 top := by
   apply Continuous.intervalIntegrable
-  apply continuous_finset_sum
+  apply continuous_finsetSum
   intro e' _he'
   have htsBase :
       BKAR.ListPathContinuous pref.length
@@ -307,7 +307,7 @@ theorem allBranchesAnalytic_child_recursive_sum_intervalIntegrable
               (choices (choices F e).forest e').forest
               ((pref ++ [e.val]) ++ [e'.val])
               ((prefixTs ++ [t]) ++ [s]) s ρ)) := by
-    simpa [Function.uncurry] using hchild
+    simpa [Function.uncurry] using! hchild
   exact
     intervalIntegral.continuous_parametric_intervalIntegral_of_continuous
       (μ := MeasureTheory.volume) (a₀ := 0)

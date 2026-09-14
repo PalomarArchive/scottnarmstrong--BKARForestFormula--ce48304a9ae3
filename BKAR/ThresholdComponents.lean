@@ -172,7 +172,7 @@ theorem mem_thresholdComponent (F : Forest V) (u : F.EdgeParam → ℝ)
     j ∈ F.thresholdComponent u s i ↔
       F.thresholdConnected u s i j := by
   classical
-  simpa [thresholdComponent, thresholdPartition, thresholdSetoid] using
+  simpa [thresholdComponent, thresholdPartition, thresholdSetoid] using!
     (Finpartition.mem_part_ofSetoid_iff_rel
       (s := F.thresholdSetoid u s) (a := i) (b := j))
 
@@ -206,7 +206,7 @@ theorem sum_thresholdPartition_parts_indicator_pair
     (∑ c : {c : Finset V // c ∈ (F.thresholdPartition u s).parts},
         if z ∈ c.1 ∧ w ∈ c.1 then r else 0) =
       if w ∈ F.thresholdComponent u s z then r else 0 := by
-  simpa [thresholdComponent] using
+  simpa [thresholdComponent] using!
     (Finpartition.sum_parts_indicator_pair
       (P := F.thresholdPartition u s) (r := r) (z := z) (w := w))
 

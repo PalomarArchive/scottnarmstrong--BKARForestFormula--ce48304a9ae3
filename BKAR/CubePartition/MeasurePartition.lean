@@ -107,7 +107,7 @@ def sectorOrderRel (F : Forest V) (u : F.EdgeParam → ℝ) :
 theorem sectorOrderRel_isAntisymm_of_notMem_collisionSet
     (F : Forest V) {u : F.EdgeParam → ℝ}
     (hno : u ∉ F.collisionSet) :
-    IsAntisymm (Edge V) (F.sectorOrderRel u) := by
+    Std.Antisymm (F.sectorOrderRel u) := by
   classical
   constructor
   intro e e' hee' he'e
@@ -165,7 +165,7 @@ theorem eq_of_mem_orderedCubeSimplex_of_notMem_collisionSet
     order₁ = order₂ := by
   classical
   let r := F.sectorOrderRel u
-  haveI : IsAntisymm (Edge V) r :=
+  have : Std.Antisymm r :=
     F.sectorOrderRel_isAntisymm_of_notMem_collisionSet hno
   have hmem₁ : ∀ e ∈ order₁, e ∈ F.edges := by
     intro e he
@@ -267,7 +267,7 @@ theorem measurableSet_orderedSimplexParams_map_paramValue
   | e :: order, topFn, htop => by
       have hparam : Measurable fun u : F.EdgeParam → ℝ => F.paramValue u e :=
         F.measurable_paramValue e
-      simp only [List.map_cons, orderedSimplexParams_cons, Set.setOf_and]
+      simp only [List.map_cons, orderedSimplexParams_cons, Set.ofPred_and]
       simpa [Set.inter_assoc] using
         (((measurableSet_le
               (measurable_const :

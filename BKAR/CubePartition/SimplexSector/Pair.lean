@@ -245,7 +245,7 @@ theorem measurePreserving_pairMeasurableEquivOfPair
   have hpair : MeasurePreserving (@MeasurableEquiv.finTwoArrow ℝ _)
       (volume : Measure (Fin 2 → ℝ)) (volume : Measure (ℝ × ℝ)) :=
     volume_preserving_finTwoArrow ℝ
-  simpa [pairMeasurableEquivOfPair, φ₀, Function.comp_def] using hpair.comp hφ₀symm
+  simpa [pairMeasurableEquivOfPair, φ₀, Function.comp_def] using! hpair.comp hφ₀symm
 
 theorem pairCoordOfOrder_pairMeasurableEquivOfPair_symm
     (F : Forest V) {e₁ e₂ : Edge V}

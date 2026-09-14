@@ -205,9 +205,9 @@ theorem exists_mem_edgeOrders_and_mem_orderedCubeSimplex_of_mem_unitCube
   classical
   let r : Edge V → Edge V → Prop :=
     fun e e' => F.paramValue u e' ≤ F.paramValue u e
-  haveI : DecidableRel r := Classical.decRel r
-  haveI : IsTrans (Edge V) r := ⟨fun _ _ _ hab hbc => hbc.trans hab⟩
-  haveI : IsTotal (Edge V) r := ⟨fun e e' =>
+  have : DecidableRel r := Classical.decRel r
+  have : IsTrans (Edge V) r := ⟨fun _ _ _ hab hbc => hbc.trans hab⟩
+  have : Std.Total r := ⟨fun e e' =>
     le_total (F.paramValue u e') (F.paramValue u e)⟩
   let order : List (Edge V) := F.edges.toList.mergeSort (r · ·)
   refine ⟨order, ?_, ?_⟩

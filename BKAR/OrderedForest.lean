@@ -49,7 +49,7 @@ def tailForest (h : OrderedGrowth F (e :: order) G) : Forest V :=
   h.consData.forest
 
 /-- The first one-edge extension in a nonempty ordered growth. -/
-def firstStep (h : OrderedGrowth F (e :: order) G) :
+theorem firstStep (h : OrderedGrowth F (e :: order) G) :
     EdgeExtension F h.tailForest e :=
   h.consData.step
 

@@ -1,10 +1,27 @@
-version: "v0.3"
+version: "v0.4"
 
 project:
   name: "BKARForestFormula"
+  description: >-
+    A Lean 4 / Mathlib formalization of the Brydges-Kennedy-Abdesselam-Rivasseau
+    forest interpolation formula: for a finite vertex set V and a C-infinity
+    function rho on the edge-coupling space of the complete graph on V, the
+    value of rho at the all-ones coupling equals the sum, over all acyclic
+    edge subsets (forests) F, of the integral over the unit cube [0,1]^E(F) of
+    the mixed partial derivative of rho in the edge variables of F, evaluated
+    at the path-minimum interpolation point x^F(u); the empty forest
+    contributes rho(0). The flagship theorem is additionally restated
+    Mathlib-only and re-proved in the leanprover/comparator challenge/solution
+    format using Audit/ForestFormula/comparator.json.
   authors:
     - "Scott Armstrong"
+  responsible_maintainers:
+    - "Scott Armstrong"
   license: "Apache-2.0"
+
+classification:
+  arxiv: ["math-ph", "math.PR"]
+  msc2020: ["82B05", "81T15", "05C05"]
 
 sources:
   - title: "Mayer expansions and the Hamilton-Jacobi equation"
@@ -13,6 +30,13 @@ sources:
       - "Tom Kennedy"
     id: "doi:10.1007/BF01010398"
     type: "journal article"
+    relationship: "adapts"
+    note: >-
+      Origin of the forest interpolation formula formalized here, for a
+      C^(|V|-1) function on the edge-coupling space of the complete graph on
+      a finite vertex set V. The formalization strengthens the hypothesis to
+      C-infinity smoothness (BKARContDiff); no claim is made at the sharp
+      finite regularity of the source.
     license: ""
     author_contacted: "no"
     prior_work: ""
@@ -22,9 +46,16 @@ sources:
       - "Vincent Rivasseau"
     id: "doi:10.1007/3-540-59190-7_20"
     type: "book chapter"
+    relationship: "background"
+    note: >-
+      Source of the "BKAR" attribution and the general jungle-formula
+      generalization of the forest formula; the jungle generalization itself
+      is not formalized here.
     license: ""
     author_contacted: "no"
     prior_work: ""
+
+related_formalizations: []
 
 status:
   scope: >-
@@ -72,7 +103,8 @@ automation:
       framework: "Claude Code (Anthropic) and Codex (OpenAI) agentic coding harnesses"
       tool_setup: >-
         Original development of the BKAR library: Lake builds under
-        leanprover/lean4:v4.26.0 with Mathlib v4.26.0, with strict per-file
+        leanprover/lean4:v4.33.0 with Mathlib v4.33.0 (commit
+        db584cd6d46c92f209a44c0f1c829460d327499d), with strict per-file
         elaboration options (autoImplicit off, unused-variable and simp
         linters on). Read-only subagents were used for internal audit of
         definition faithfulness and theorem dependency order.
@@ -88,9 +120,13 @@ automation:
       tool_setup: >-
         Extraction into this standalone repository, the Mathlib-only
         comparator challenge/solution (Audit/), module documentation, and
-        publication packaging. Same toolchain as above; axiom sets of the
-        flagship and of the comparator endpoint checked via #print axioms;
-        the comparator configuration for leanprover/comparator is
+        publication packaging. Same toolchain as above; the Lean comparator
+        was run locally on the audit pair (comparator commit
+        575674928e239f5bc452aab72d1dd7b0f1326494, lean4export tag v4.33.0
+        (commit 15f6055e299ad5b89345e533cc2192f4cc00f659) built under the
+        v4.33.0 toolchain, landrun 0.1.18); axiom sets of the flagship and of
+        the comparator endpoint checked via #print axioms; the comparator
+        configuration for leanprover/comparator is
         Audit/ForestFormula/comparator.json. Read-only subagents were used
         for statement-fidelity and packaging audits.
       cost:

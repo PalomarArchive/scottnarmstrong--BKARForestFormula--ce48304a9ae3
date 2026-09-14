@@ -42,7 +42,7 @@ theorem measurableSet_orderedSimplexParams_map
           ∀ g ∈ fs, Measurable g := by
         intro g hg
         exact hfs g (List.mem_cons_of_mem f hg)
-      simp only [List.map_cons, orderedSimplexParams_cons, Set.setOf_and]
+      simp only [List.map_cons, orderedSimplexParams_cons, Set.ofPred_and]
       simpa [Set.inter_assoc] using
         (((measurableSet_le
               (measurable_const : Measurable fun _ : α => (0 : ℝ))
@@ -70,7 +70,7 @@ theorem isClosed_orderedSimplexParams_map
           ∀ g ∈ fs, Continuous g := by
         intro g hg
         exact hfs g (List.mem_cons_of_mem f hg)
-      simp only [List.map_cons, orderedSimplexParams_cons, Set.setOf_and]
+      simp only [List.map_cons, orderedSimplexParams_cons, Set.ofPred_and]
       simpa [Set.inter_assoc] using
         (((isClosed_le
               (continuous_const : Continuous fun _ : α => (0 : ℝ))
@@ -477,7 +477,7 @@ theorem measurableSet_orderedFinSimplex (n : ℕ) :
       MeasurableSet.univ_pi fun _ => measurableSet_Icc
     simpa [Set.pi, Set.mem_Icc] using hpi
   have hsimplex := measurableSet_orderedSimplexParams_ofFn n
-  simpa [orderedFinSimplex, Set.setOf_and] using hcube.inter hsimplex
+  simpa [orderedFinSimplex, Set.ofPred_and] using hcube.inter hsimplex
 
 omit [Fintype V] [DecidableEq V] in
 /-- A list of the right length is recovered from its `getD` finite tuple. -/

@@ -236,7 +236,7 @@ theorem supportContribution_eq_sum_support_edges_filter_tail_order
     rw [Finset.mem_filter]
     exact ⟨Finset.mem_attach _ _, by
       have htail := (Finset.mem_filter.mp he).2.2
-      simpa only [emptyActiveEdge_val] using htail⟩
+      simpa only [emptyActiveEdge_val] using! htail⟩
   · intro e₁ _ e₂ _ heq
     apply Subtype.ext
     exact congrArg
@@ -280,7 +280,7 @@ theorem supportContribution_eq_sum_support_edges_filter_tail_branchIntegralAux
   apply Finset.sum_congr rfl
   intro e _
   rw [data.growthOrder_eq (emptyActiveEdge e.val)]
-  simpa only [emptyActiveEdge_val] using
+  simpa only [emptyActiveEdge_val] using!
     TerminalGrowth.cons_orderedContribution_eq_integral_tail_branchIntegralAux_emptyStart
       (data.extension (emptyActiveEdge e.val))
       (data.tail (emptyActiveEdge e.val)) ρ

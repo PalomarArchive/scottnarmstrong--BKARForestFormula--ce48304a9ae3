@@ -87,7 +87,7 @@ theorem partialDeriv_of_hasFDerivAt [Fintype V] (e : Edge V)
     partialDeriv e ρ x = ρ' (edgeBasis e) := by
   have hupdate :
       HasDerivAt (updateCoord x e) (edgeBasis e) (x e) := by
-    simpa [updateCoord] using hasDerivAt_update (𝕜 := ℝ) x e (x e)
+    simpa [updateCoord] using! hasDerivAt_update (𝕜 := ℝ) x e (x e)
   have hcomp :
       HasDerivAt (ρ ∘ updateCoord x e)
         (ρ' (edgeBasis e)) (x e) :=

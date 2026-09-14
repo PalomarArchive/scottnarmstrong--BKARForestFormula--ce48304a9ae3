@@ -352,7 +352,7 @@ theorem integral_activeEdgePartialSum_eq_sum_integrals (F : Forest V)
         (fun e => ∫ t in a..b,
           partialDeriv e ρ (F.interpWithFill u t)) := by
   simpa only [activeEdgePartialSum] using
-    (intervalIntegral.integral_finset_sum
+    (intervalIntegral.integral_finsetSum
       (a := a) (b := b) (μ := MeasureTheory.volume)
       (s := F.activeEdges)
       (f := fun e t => partialDeriv e ρ (F.interpWithFill u t))

@@ -50,7 +50,7 @@ theorem localBoundarySupportOrderContribution_continuous
                   ((choices F e).forest.standardInterp
                     ((choices F e).forest.paramsOfOrder order
                       (prefixTs ++ ts))))))
-  apply continuous_finset_sum
+  apply continuous_finsetSum
   intro e he
   have horder : pref ++ [e.val] = order :=
     (Finset.mem_filter.mp he).2.2
@@ -130,7 +130,7 @@ theorem localBoundarySupportOrderContribution_continuous_comp
                   ((choices F e).forest.standardInterp
                     ((choices F e).forest.paramsOfOrder order
                       (tsPath x ++ ts))))))
-  apply continuous_finset_sum
+  apply continuous_finsetSum
   intro e _he
   have htsProd :
       BKAR.ListPathContinuous (pref.length + 1)
@@ -229,7 +229,7 @@ theorem boundarySupportOrderTreeFiber_continuous_comp_of_order_length_eq_pref_le
       · exact
           hρ.localBoundarySupportOrderContribution_continuous_comp
             choices F pref hts htop I order
-      · apply continuous_finset_sum
+      · apply continuous_finsetSum
         intro e _he
         have htsChild :
             BKAR.ListPathContinuous (pref ++ [e.val]).length
@@ -258,7 +258,7 @@ theorem boundarySupportOrderTreeFiber_continuous_comp_of_order_length_eq_pref_le
                   Forest.boundarySupportOrderTreeFiber choices
                     (choices F e).forest (pref ++ [e.val])
                     (tsPath x ++ [t]) t I order ρ)) := by
-          simpa [Function.uncurry] using hchild
+          simpa [Function.uncurry] using! hchild
         exact
           intervalIntegral.continuous_parametric_intervalIntegral_of_continuous
             (μ := MeasureTheory.volume) (a₀ := 0)

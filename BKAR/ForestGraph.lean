@@ -23,17 +23,17 @@ theorem simpleGraph_isAcyclic_sup_edge_of_not_reachable
   by_cases hdiag : x = y
   · exact False.elim (hxy (hdiag ▸ SimpleGraph.Reachable.rfl))
   intro u c hc
-  by_cases hmem : Sym2.mk (x, y) ∈ c.edges
+  by_cases hmem : Sym2.mk x y ∈ c.edges
   · let H : SimpleGraph V := G ⊔ SimpleGraph.edge x y
     have hcycle :
         ∃ u : V, ∃ p : H.Walk u u,
-          p.IsCycle ∧ Sym2.mk (x, y) ∈ p.edges :=
+          p.IsCycle ∧ Sym2.mk x y ∈ p.edges :=
       ⟨u, c, hc, hmem⟩
     have hreach :
-        (H \ SimpleGraph.fromEdgeSet {Sym2.mk (x, y)}).Reachable x y :=
+        (H \ SimpleGraph.fromEdgeSet {Sym2.mk x y}).Reachable x y :=
       ((SimpleGraph.adj_and_reachable_delete_edges_iff_exists_cycle
         (G := H) (v := x) (w := y)).mpr hcycle).2
-    have hle : H \ SimpleGraph.fromEdgeSet {Sym2.mk (x, y)} ≤ G := by
+    have hle : H \ SimpleGraph.fromEdgeSet {Sym2.mk x y} ≤ G := by
       intro a b hab
       rw [SimpleGraph.sdiff_adj, SimpleGraph.sup_adj] at hab
       rcases hab.1 with hGab | hedge
@@ -49,8 +49,8 @@ theorem simpleGraph_isAcyclic_sup_edge_of_not_reachable
       rw [SimpleGraph.edgeSet_sup] at hzH
       rcases hzH with hzG | hzEdge
       · exact hzG
-      · have hzxy : z = Sym2.mk (x, y) := by
-          rw [SimpleGraph.edge_edgeSet_of_ne hdiag] at hzEdge
+      · have hzxy : z = Sym2.mk x y := by
+          rw [SimpleGraph.edgeSet_edge_of_ne hdiag] at hzEdge
           exact Set.mem_singleton_iff.mp hzEdge
         exact False.elim (hmem (hzxy ▸ hz))
     exact hG (c.transfer G hedge_mem_G) (hc.transfer hedge_mem_G)
@@ -101,7 +101,7 @@ theorem edge_adj_iff_between (e : Edge V) {i j : V} :
   constructor
   · intro h
     rw [SimpleGraph.edge, SimpleGraph.fromEdgeSet_adj] at h
-    have hmk : Sym2.mk (i, j) = Sym2.mk (e.left, e.right) :=
+    have hmk : Sym2.mk i j = Sym2.mk e.left e.right :=
       Set.mem_singleton_iff.mp h.1
     exact e.mk_left_right_eq.symm.trans hmk.symm
   · intro h
@@ -186,7 +186,7 @@ theorem unique_of_isAcyclic {S : Finset (Edge V)}
     γ₁ = γ₂ := by
   rcases h₁.exists_graph_path_of_isAcyclic hG with ⟨p₁, hp₁⟩
   rcases h₂.exists_graph_path_of_isAcyclic hG with ⟨p₂, hp₂⟩
-  have hp : p₁ = p₂ := hG.path_unique p₁ p₂
+  have hp : p₁ = p₂ := (hG.subsingleton_path i j).allEq p₁ p₂
   have hedges :
       (p₁ : (edgeSetGraph S).Walk i j).edges =
         (p₂ : (edgeSetGraph S).Walk i j).edges := by
@@ -257,8 +257,9 @@ variable {V : Type*} [Fintype V] [DecidableEq V]
 theorem edgeSetGraph_isAcyclic
     {S : Finset (Edge V)} (data : AcyclicEdgeSetData S) :
     (EdgePath.edgeSetGraph S).IsAcyclic := by
-  apply SimpleGraph.isAcyclic_of_path_unique
-  intro i j p q
+  apply SimpleGraph.isAcyclic_iff_subsingleton_path.mpr
+  intro i j
+  refine ⟨fun p q => ?_⟩
   have hpLocal :
       EdgePath.IsSimplePath S
         (EdgePath.Walk.toEdgePath (p : (EdgePath.edgeSetGraph S).Walk i j))
@@ -320,7 +321,7 @@ theorem inSameComponent_iff_of_between
     {S : Finset (Edge V)} (data : AcyclicEdgeSetData S)
     {e : Edge V} {i j : V} (hbetween : e.Between i j) :
     data.inSameComponent e.left e.right ↔ data.inSameComponent i j := by
-  have hmk : Sym2.mk (e.left, e.right) = Sym2.mk (i, j) :=
+  have hmk : Sym2.mk e.left e.right = Sym2.mk i j :=
     e.mk_left_right_eq.trans hbetween
   rw [Sym2.eq_iff] at hmk
   rcases hmk with h | h

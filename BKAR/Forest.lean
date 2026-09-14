@@ -34,13 +34,13 @@ variable {V} [DecidableEq V]
 
 /-- The edge with endpoints `i` and `j`. -/
 def mk (i j : V) (hij : i ≠ j) : Edge V :=
-  ⟨Sym2.mk (i, j), by
+  ⟨Sym2.mk i j, by
     intro hdiag
-    exact hij ((Sym2.isDiag_iff_proj_eq (i, j)).mp hdiag)⟩
+    exact hij ((Sym2.mk_isDiag_iff).mp hdiag)⟩
 
 @[simp]
 theorem mk_val (i j : V) (hij : i ≠ j) :
-    (mk i j hij : Edge V).val = Sym2.mk (i, j) :=
+    (mk i j hij : Edge V).val = Sym2.mk i j :=
   rfl
 
 theorem not_isDiag (e : Edge V) : ¬ e.val.IsDiag :=
@@ -48,7 +48,7 @@ theorem not_isDiag (e : Edge V) : ¬ e.val.IsDiag :=
 
 /-- `e.Between i j` says that `e` is the unordered pair `{i, j}`. -/
 def Between (e : Edge V) (i j : V) : Prop :=
-  e.val = Sym2.mk (i, j)
+  e.val = Sym2.mk i j
 
 theorem mk_between (i j : V) (hij : i ≠ j) : (mk i j hij).Between i j :=
   rfl
@@ -67,9 +67,9 @@ noncomputable def right (e : Edge V) : V :=
   e.val.out.2
 
 theorem mk_left_right_eq (e : Edge V) :
-    Sym2.mk (e.left, e.right) = e.val := by
-  change Sym2.mk e.val.out = e.val
-  rw [Sym2.mk, e.val.out_eq]
+    Sym2.mk e.left e.right = e.val := by
+  change Sym2.mk e.val.out.1 e.val.out.2 = e.val
+  exact e.val.out_eq
 
 theorem between_left_right (e : Edge V) : e.Between e.left e.right :=
   (e.mk_left_right_eq).symm

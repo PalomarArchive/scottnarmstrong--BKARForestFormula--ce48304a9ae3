@@ -43,17 +43,17 @@ theory and cluster expansions:
 Repository statistics (all measured on this tree):
 
 - **55 Lean source files** in the library (54 modules under `BKAR/` plus the
-  root facade `BKAR.lean`), **18,242 lines**; the Mathlib-only comparator
-  audit in `Audit/` adds 3 files, 514 lines.
+  root facade `BKAR.lean`), **18,245 lines**; the Mathlib-only comparator
+  audit in `Audit/` adds 3 files, 513 lines.
 - **No `sorry`** in the library. The single intentional statement-level
   `sorry` in the repository is the theorem body of the comparator challenge
   `Audit/ForestFormula/Challenge.lean`, filled by
   `Audit/ForestFormula/Solution.lean` (see below).
-- **No custom `axiom`**, and no `set_option` anywhere. `#print axioms` on the
+- **No custom `axiom`**, and no `set_option` other than one linter silence (`warn.classDefReducibility`, in `BKAR/CubePartition/SimplexSector/Singleton.lean`). `#print axioms` on the
   flagship theorem and on the comparator endpoint reports exactly mathlib's
   three standard foundational axioms —
   `[propext, Classical.choice, Quot.sound]`.
-- Pinned to Lean `v4.26.0` and `mathlib` `v4.26.0`.
+- Pinned to Lean `v4.33.0` and `mathlib` `v4.33.0`.
 
 ## Main result
 
@@ -169,8 +169,8 @@ automatically.
 ```bash
 # from the repository root
 lake exe cache get      # download prebuilt mathlib oleans (avoids a multi-hour mathlib build)
-lake build              # the library (default target BKAR: 2,717 build jobs)
-lake build BKAR Audit   # library + comparator surface (7,802 build jobs)
+lake build              # the library (default target BKAR: 2,751 build jobs)
+lake build BKAR Audit   # library + comparator surface (8,763 build jobs)
 ```
 
 `lake exe cache get` requires the committed

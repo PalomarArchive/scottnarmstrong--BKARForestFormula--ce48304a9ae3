@@ -215,15 +215,14 @@ theorem thresholdGraph_eq (J : ForestIndex V)
   unfold thresholdGraph BKAR.EdgePath.edgeSetGraph
   congr 1
   ext x
-  simp only [Set.mem_setOf_eq]
+  simp only [Set.mem_ofPred_eq]
   constructor
   · rintro ⟨e, heJ, heq, hs⟩
     refine ⟨e, ?_, heq⟩
-    rw [BKAR.Forest.mem_thresholdEdges]
-    exact ⟨heJ, hs⟩
+    exact (BKAR.Forest.mem_thresholdEdges data.toForest u s e).mpr ⟨heJ, hs⟩
   · rintro ⟨e, hmem, heq⟩
-    rw [BKAR.Forest.mem_thresholdEdges] at hmem
-    exact ⟨e, hmem.1, heq, hmem.2⟩
+    have hmem' := (BKAR.Forest.mem_thresholdEdges data.toForest u s e).mp hmem
+    exact ⟨e, hmem'.1, heq, hmem'.2⟩
 
 /-- Threshold-graph reachability matches repository threshold connectivity. -/
 theorem reachable_thresholdGraph_iff (J : ForestIndex V)
@@ -233,7 +232,7 @@ theorem reachable_thresholdGraph_iff (J : ForestIndex V)
       (data.toForest).thresholdConnected u s e.left e.right := by
   rw [thresholdGraph_eq J data u s]
   rw [edgeSetGraph_reachable_iff_exists_isSimplePath]
-  rw [thresholdConnected_iff_exists_isSimplePath]
+  exact (thresholdConnected_iff_exists_isSimplePath data.toForest u s e.left e.right).symm
 
 /-- **Q2 bridge.**  The mirror threshold / `sSup` interpolation point agrees with
 the repository path-minimum `Forest.standardInterp`, on the unit cube. -/
